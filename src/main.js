@@ -193,24 +193,6 @@ const prizeEntries = projects.map((project, index) => {
   return { prize, body };
 });
 
-// Soft contact shadows under the pile. The directional light cannot reach most
-// of the interior, so these do the grounding work.
-const prizeShadowGeometry = new THREE.PlaneGeometry(0.5, 0.5);
-const prizeShadows = prizeEntries.map(({ body }) => {
-  const material = new THREE.MeshBasicMaterial({
-    map: shadowTexture,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    toneMapped: false,
-  });
-  const mesh = new THREE.Mesh(prizeShadowGeometry, material);
-  mesh.rotation.x = -Math.PI / 2;
-  mesh.position.set(body.pos.x, 0.947, body.pos.z);
-  machine.group.add(mesh);
-  return mesh;
-});
-
 // -----------------------------------------------------------------------------
 // Claw state
 // -----------------------------------------------------------------------------
@@ -617,22 +599,6 @@ function animate(timestamp) {
   }
 
   physics.step(dt);
-
-  for (let i = 0; i < prizeEntries.length; i += 1) {
-    const { body } = prizeEntries[i];
-    const shadow = prizeShadows[i];
-    if (body.removed || !body.mesh.visible) {
-      shadow.visible = false;
-      continue;
-    }
-    shadow.visible = true;
-    const height = Math.max(0, body.pos.y - 0.94);
-    const closeness = clamp(1 - height / 0.55, 0.08, 1);
-    shadow.position.x = body.pos.x;
-    shadow.position.z = body.pos.z;
-    shadow.material.opacity = 0.4 * closeness;
-    shadow.scale.setScalar(0.8 + (1 - closeness) * 1.6);
-  }
 
   const floatX = isMobile || reducedMotion ? 0 : pointer.x * 0.12;
   const floatY = isMobile || reducedMotion ? 0 : pointer.y * 0.06;
