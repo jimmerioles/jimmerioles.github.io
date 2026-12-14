@@ -436,19 +436,19 @@ export function createMachine({ noiseTexture }) {
   // The case is lit by a diffused strip along the top, like a real cabinet.
   // The wider soft source produces long, believable reflections on the prizes
   // instead of a single pinpoint highlight.
-  const interiorFill = new THREE.RectAreaLight(0xf8fbff, 12, 1.05, 0.2);
+  const interiorFill = new THREE.RectAreaLight(0xf8fbff, 6, 1.05, 0.2);
   interiorFill.position.set(0, 1.81, 0.2);
   interiorFill.lookAt(0, glassBottom, 0.1);
   group.add(interiorFill);
 
-  // A weaker, shadow-casting spot adds grounding without becoming the main
-  // reflection on glossy objects.
+  // A shadow-casting spot with enough intensity to show contact shadows. It is
+  // kept broad and soft so the strip light still leads the reflections.
   const interiorLight = new THREE.SpotLight(
     0xf7faff,
-    1.6,
+    4.5,
     2.4,
-    Math.PI / 3,
-    0.8,
+    Math.PI / 2.6,
+    0.9,
     2,
   );
   interiorLight.position.set(0, 1.76, 0.16);
@@ -651,8 +651,8 @@ export function createMachine({ noiseTexture }) {
       displayTexture = next;
     },
     setPower(on) {
-      interiorLight.intensity = on ? 1.6 : 0;
-      interiorFill.intensity = on ? 12 : 0;
+      interiorLight.intensity = on ? 4.5 : 0;
+      interiorFill.intensity = on ? 6 : 0;
     },
     floorY: glassBottom + 0.001,
   };
