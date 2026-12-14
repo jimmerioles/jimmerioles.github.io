@@ -80,10 +80,10 @@ scene.environmentIntensity = 0.62;
 environment.dispose?.();
 pmrem.dispose();
 
-const hemisphere = new THREE.HemisphereLight(0xfff6e8, 0x27251f, 0.4);
+const hemisphere = new THREE.HemisphereLight(0xf7faff, 0xb8bcc0, 0.5);
 scene.add(hemisphere);
 
-const key = new THREE.DirectionalLight(0xfff0dc, 2.4);
+const key = new THREE.DirectionalLight(0xffffff, 2.25);
 key.position.set(3.6, 6.2, 4.6);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
@@ -98,17 +98,17 @@ key.shadow.normalBias = 0.02;
 key.target.position.set(0.55, 1, 0);
 scene.add(key, key.target);
 
-const fill = new THREE.DirectionalLight(0xdfe8ff, 0.75);
+const fill = new THREE.DirectionalLight(0xeaf2ff, 0.65);
 fill.position.set(-4.5, 3.2, 3.4);
 scene.add(fill);
 
-const rim = new THREE.DirectionalLight(0xffd8ad, 1.15);
+const rim = new THREE.DirectionalLight(0xffffff, 1.0);
 rim.position.set(0, 3.8, -4.5);
 scene.add(rim);
 
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(20, 20),
-  new THREE.ShadowMaterial({ color: 0x171610, opacity: 0.27 }),
+  new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.24 }),
 );
 floor.rotation.x = -Math.PI / 2;
 floor.position.y = 0.001;

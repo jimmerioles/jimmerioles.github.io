@@ -75,41 +75,39 @@ export function createMachine({ noiseTexture }) {
   const group = new THREE.Group();
 
   const cabinetMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xe9e1d2,
-    roughness: 0.52,
-    metalness: 0.04,
-    clearcoat: 0.28,
-    clearcoatRoughness: 0.4,
-    bumpMap: noiseTexture,
-    bumpScale: 0.0025,
-    envMapIntensity: 0.8,
+    color: 0xf4f5f5,
+    roughness: 0.48,
+    metalness: 0.02,
+    clearcoat: 0.32,
+    clearcoatRoughness: 0.3,
+    envMapIntensity: 0.85,
   });
 
   const cabinetDark = new THREE.MeshPhysicalMaterial({
-    color: 0x1b1a16,
-    roughness: 0.42,
-    metalness: 0.18,
+    color: 0x151515,
+    roughness: 0.4,
+    metalness: 0.16,
     clearcoat: 0.35,
-    clearcoatRoughness: 0.35,
+    clearcoatRoughness: 0.32,
     envMapIntensity: 0.9,
   });
 
   const trim = new THREE.MeshStandardMaterial({
-    color: 0xbab7ad,
-    roughness: 0.34,
+    color: 0xb8bcc0,
+    roughness: 0.3,
     metalness: 0.92,
     envMapIntensity: 1.2,
   });
 
   const chrome = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    roughness: 0.08,
+    roughness: 0.06,
     metalness: 1,
     envMapIntensity: 1.5,
   });
 
   const rubber = new THREE.MeshStandardMaterial({
-    color: 0x10100e,
+    color: 0x0d0d0d,
     roughness: 0.92,
     metalness: 0,
   });
@@ -124,47 +122,45 @@ export function createMachine({ noiseTexture }) {
   });
 
   const cream = new THREE.MeshStandardMaterial({
-    color: 0xf8f3e8,
-    roughness: 0.72,
+    color: 0xf8f8f8,
+    roughness: 0.7,
     metalness: 0,
   });
 
   const interior = new THREE.MeshStandardMaterial({
-    color: 0xc7bcaa,
-    roughness: 0.94,
+    color: 0xeef0f2,
+    roughness: 0.9,
     metalness: 0,
-    bumpMap: noiseTexture,
-    bumpScale: 0.004,
   });
 
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     metalness: 0,
-    roughness: 0.03,
+    roughness: 0.02,
     transmission: 1,
-    thickness: 0.025,
-    ior: 1.5,
+    thickness: 0.01,
+    ior: 1.45,
     transparent: true,
     opacity: 1,
-    envMapIntensity: 1.5,
+    envMapIntensity: 1.25,
     side: THREE.FrontSide,
     depthWrite: false,
   });
 
   const sideGlass = new THREE.MeshPhysicalMaterial({
-    color: 0xdfe8e4,
+    color: 0xffffff,
     metalness: 0,
-    roughness: 0.08,
+    roughness: 0.04,
     transparent: true,
-    opacity: 0.17,
+    opacity: 0.09,
     clearcoat: 1,
-    clearcoatRoughness: 0.04,
+    clearcoatRoughness: 0.03,
     side: THREE.DoubleSide,
     depthWrite: false,
   });
 
   const led = new THREE.MeshBasicMaterial({ color: 0xff3b1f, toneMapped: false });
-  const warmStrip = new THREE.MeshBasicMaterial({ color: 0xffd7a3, toneMapped: false });
+  const lightStripMaterial = new THREE.MeshBasicMaterial({ color: 0xf1f5ff, toneMapped: false });
 
   // -------------------------------------------------------------------------
   // Base and cabinet
@@ -218,7 +214,7 @@ export function createMachine({ noiseTexture }) {
   group.add(flapPivot);
 
   const flap = box(0.365, 0.235, 0.012, new THREE.MeshPhysicalMaterial({
-    color: 0x2a2923,
+    color: 0x222222,
     roughness: 0.12,
     metalness: 0.2,
     clearcoat: 1,
@@ -435,11 +431,11 @@ export function createMachine({ noiseTexture }) {
   topPanel.position.y = 1.85;
   group.add(topPanel);
 
-  const lightStrip = box(1.0, 0.012, 0.03, warmStrip);
+  const lightStrip = box(1.0, 0.012, 0.03, lightStripMaterial);
   lightStrip.position.set(0, 1.82, 0.22);
   group.add(lightStrip);
 
-  const interiorLight = new THREE.PointLight(0xffd6a0, 5.2, 2.4, 2);
+  const interiorLight = new THREE.PointLight(0xf7faff, 4.8, 2.4, 2);
   interiorLight.position.set(0, 1.74, 0.12);
   group.add(interiorLight);
 
@@ -484,7 +480,7 @@ export function createMachine({ noiseTexture }) {
   carriage.add(cableGroup);
 
   const cableMaterial = new THREE.MeshStandardMaterial({
-    color: 0x2c2a25,
+    color: 0x2a2a2a,
     roughness: 0.55,
     metalness: 0.7,
   });
@@ -571,7 +567,7 @@ export function createMachine({ noiseTexture }) {
     group.add(bracket);
   }
 
-  const marqueeLight = new THREE.PointLight(0xffd7a3, 2.2, 1.6, 2);
+  const marqueeLight = new THREE.PointLight(0xffffff, 2.0, 1.6, 2);
   marqueeLight.position.set(0, 1.98, 0.34);
   group.add(marqueeLight);
 
@@ -635,8 +631,8 @@ export function createMachine({ noiseTexture }) {
       displayTexture = next;
     },
     setPower(on) {
-      interiorLight.intensity = on ? 5.2 : 0;
-      marqueeLight.intensity = on ? 2.2 : 0;
+      interiorLight.intensity = on ? 4.8 : 0;
+      marqueeLight.intensity = on ? 2.0 : 0;
     },
     floorY: glassBottom + 0.001,
   };

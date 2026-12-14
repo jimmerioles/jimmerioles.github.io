@@ -16,7 +16,7 @@ function makeMaterial(project, noiseTexture) {
 
   if (project.shape === 'torus') {
     return new THREE.MeshPhysicalMaterial({
-      color: 0x121210,
+      color: 0x121212,
       metalness: 0.35,
       roughness: 0.24,
       clearcoat: 0.7,
@@ -77,12 +77,12 @@ function makeGeometry(shape) {
 
 function addDetails(group, project, material) {
   const cream = new THREE.MeshStandardMaterial({
-    color: 0xf8f3e8,
+    color: 0xf5f5f5,
     roughness: 0.7,
     metalness: 0,
   });
   const dark = new THREE.MeshStandardMaterial({
-    color: 0x171610,
+    color: 0x141414,
     roughness: 0.5,
     metalness: 0.1,
   });
@@ -146,7 +146,7 @@ function addDetails(group, project, material) {
   if (project.shape === 'icosahedron') {
     const core = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.042, 0),
-      new THREE.MeshStandardMaterial({ color: 0x171610, roughness: 0.4 }),
+      new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.4 }),
     );
     core.castShadow = true;
     group.add(core);
@@ -180,7 +180,7 @@ function addDetails(group, project, material) {
   const halo = new THREE.Mesh(
     new THREE.CircleGeometry(0.14, 24),
     new THREE.MeshBasicMaterial({
-      color: 0x171610,
+      color: 0x000000,
       transparent: true,
       opacity: 0.06,
       depthWrite: false,

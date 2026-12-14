@@ -46,10 +46,11 @@ It includes:
 
 ## Art direction
 
-The machine is treated as a piece of furniture, not a carnival prop. Warm bone
-cabinet, black frame, brushed aluminium, one red accent. The marquee and the
-printed front are the only places where the machine raises its voice. The prizes
-are soft, collectible, and colour-coded so the pile reads as a set.
+The machine is treated as a piece of furniture, not a carnival prop. Clean white
+cabinet, black frame, brushed aluminium, clear neutral glass, one red accent. The
+marquee and the printed front are the only places where the machine raises its
+voice. The prizes are soft, collectible, and colour-coded so the pile reads as a
+set.
 
 The cover is designed as a poster: large editorial serif on the left, the object
 on the right, a small control block underneath, and a hairline grid over clean

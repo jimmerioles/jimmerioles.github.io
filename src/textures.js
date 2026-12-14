@@ -42,14 +42,14 @@ export function makeShadowTexture() {
 
 export function makeMarqueeTexture() {
   const { canvas, ctx } = canvas2d(1024, 220);
-  ctx.fillStyle = '#14130f';
+  ctx.fillStyle = '#111111';
   ctx.fillRect(0, 0, 1024, 220);
 
-  ctx.strokeStyle = 'rgba(248, 243, 232, 0.22)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
   ctx.lineWidth = 2;
   ctx.strokeRect(18, 18, 988, 184);
 
-  ctx.fillStyle = '#f8f3e8';
+  ctx.fillStyle = '#ffffff';
   ctx.font = '700 104px Georgia, "Times New Roman", serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -60,7 +60,7 @@ export function makeMarqueeTexture() {
   ctx.arc(330, 164, 6, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = 'rgba(248, 243, 232, 0.62)';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
   ctx.font = '500 24px "DM Mono", ui-monospace, monospace';
   ctx.textAlign = 'left';
   ctx.fillText('SELECTED WORK', 352, 170);
@@ -84,40 +84,40 @@ export function makeMarqueeTexture() {
 
 export function makeTagTexture(number) {
   const { canvas, ctx } = canvas2d(128, 160);
-  ctx.fillStyle = '#f3ecdd';
+  ctx.fillStyle = '#f5f5f5';
   ctx.fillRect(0, 0, 128, 160);
 
   ctx.fillStyle = '#d8442a';
   ctx.fillRect(0, 0, 10, 160);
 
-  ctx.strokeStyle = 'rgba(23, 22, 16, 0.28)';
+  ctx.strokeStyle = 'rgba(17, 17, 17, 0.25)';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(5, 5, 118, 150);
 
   // Punched hole.
-  ctx.fillStyle = '#171610';
+  ctx.fillStyle = '#111111';
   ctx.beginPath();
   ctx.arc(68, 26, 7, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = 'rgba(23, 22, 16, 0.5)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.5)';
   ctx.font = '500 10px "DM Mono", ui-monospace, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('NO.', 68, 52);
 
-  ctx.fillStyle = '#171610';
+  ctx.fillStyle = '#111111';
   ctx.font = '500 42px "DM Mono", ui-monospace, monospace';
   ctx.fillText(number, 68, 88);
 
-  ctx.strokeStyle = 'rgba(23, 22, 16, 0.22)';
+  ctx.strokeStyle = 'rgba(17, 17, 17, 0.22)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(34, 120);
   ctx.lineTo(102, 120);
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(23, 22, 16, 0.45)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.45)';
   ctx.font = '500 9px "DM Mono", ui-monospace, monospace';
   ctx.fillText('PRIZE', 68, 136);
 
@@ -131,7 +131,7 @@ export function makeFrontGraphicTexture() {
   const { canvas, ctx } = canvas2d(512, 512);
   ctx.clearRect(0, 0, 512, 512);
 
-  ctx.fillStyle = 'rgba(23, 22, 16, 0.92)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.92)';
   ctx.font = '400 330px Georgia, "Times New Roman", serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -140,7 +140,7 @@ export function makeFrontGraphicTexture() {
   ctx.fillStyle = '#d8442a';
   ctx.fillRect(154, 390, 204, 3);
 
-  ctx.fillStyle = 'rgba(23, 22, 16, 0.58)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.58)';
   ctx.font = '500 19px "DM Mono", ui-monospace, monospace';
   ctx.fillText('SERIES 01 / 2026', 256, 432);
 
@@ -222,14 +222,14 @@ export function makeDisplayTexture(value = 0, label = 'COLLECTED') {
 
 export function makeLabelTexture(lines = ['DRAG TO AIM', 'PRESS TO DROP']) {
   const { canvas, ctx } = canvas2d(512, 128);
-  ctx.fillStyle = '#e9e2d3';
+  ctx.fillStyle = '#f2f3f4';
   ctx.fillRect(0, 0, 512, 128);
 
-  ctx.strokeStyle = 'rgba(23, 22, 16, 0.22)';
+  ctx.strokeStyle = 'rgba(17, 17, 17, 0.2)';
   ctx.lineWidth = 2;
   ctx.strokeRect(6, 6, 500, 116);
 
-  ctx.fillStyle = 'rgba(23, 22, 16, 0.72)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.72)';
   ctx.font = '500 22px "DM Mono", ui-monospace, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -252,13 +252,13 @@ export function makeStickerTexture() {
   ctx.arc(128, 128, 108, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = 'rgba(248, 243, 232, 0.55)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(128, 128, 92, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = '#f8f3e8';
+  ctx.fillStyle = '#ffffff';
   ctx.font = '500 20px "DM Mono", ui-monospace, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
