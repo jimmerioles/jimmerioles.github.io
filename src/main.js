@@ -6,6 +6,7 @@ import { createPrize } from './prizes.js';
 import { PrizePhysics } from './physics.js';
 import { makeNoiseTexture, makeShadowTexture } from './textures.js';
 import { projects, totalProjects } from './projects.js';
+import { createStats } from './stats.js';
 import './style.css';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -52,6 +53,8 @@ renderer.toneMappingExposure = 1.12;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 stage.appendChild(renderer.domElement);
+
+const stats = createStats({ renderer });
 
 const scene = new THREE.Scene();
 
@@ -602,6 +605,7 @@ function animate(timestamp) {
   }
 
   renderer.render(scene, camera);
+  stats.sample(performance.now());
   requestAnimationFrame(animate);
 }
 

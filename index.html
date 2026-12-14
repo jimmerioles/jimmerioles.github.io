@@ -134,7 +134,21 @@
       </aside>
 
       <div class="hero__foot">
-        <p class="mono">Series 01 / Edition of 08</p>
+        <div class="hero__meta">
+          <p class="mono">Series 01 / Edition of 08</p>
+          <button
+            class="stats-toggle"
+            id="stats-toggle"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="stats-dialog"
+            aria-keyshortcuts="~"
+          >
+            <span class="stats-toggle__dot" aria-hidden="true"></span>
+            Stats for nerds
+          </button>
+        </div>
         <div class="counter" aria-live="polite">
           <span class="mono">Collected</span>
           <span class="counter__value" id="counter-value">00</span>
@@ -165,6 +179,94 @@
             Play again
           </button>
         </div>
+      </article>
+    </dialog>
+
+    <dialog
+      class="stats-dialog"
+      id="stats-dialog"
+      aria-labelledby="stats-title"
+      aria-describedby="stats-note"
+    >
+      <article class="stats-card">
+        <header class="stats-card__head">
+          <p class="mono">Diagnostics / Live session</p>
+          <button class="stats-card__close" id="stats-close" type="button" aria-label="Close stats">
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </header>
+
+        <div class="stats-card__intro">
+          <h2 id="stats-title">Stats for nerds.</h2>
+          <p class="stats-card__lede" id="stats-note">
+            A live readout of the render loop, the scene, and this page load. Everything stays on
+            your device.
+          </p>
+        </div>
+
+        <div class="stats-hero">
+          <div class="stats-hero__readout">
+            <span class="stats-label">Frame rate</span>
+            <p class="stats-hero__value">
+              <strong id="stats-fps">--</strong>
+              <span>fps</span>
+            </p>
+            <div class="stats-hero__sub">
+              <span id="stats-frame-time">--</span>
+              <span id="stats-low">--</span>
+              <span id="stats-jank">--</span>
+            </div>
+            <p class="stats-status" id="stats-status">Sampling</p>
+          </div>
+          <figure class="stats-chart">
+            <canvas id="stats-chart" aria-hidden="true"></canvas>
+            <figcaption class="stats-chart__caption">
+              <span>Last 60s</span>
+              <span id="stats-target">60 fps target</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="stats-grid">
+          <section class="stats-block" aria-labelledby="stats-render">
+            <h3 id="stats-render">Render</h3>
+            <dl class="stats-list">
+              <div><dt>Draw calls</dt><dd id="stats-calls">--</dd></div>
+              <div><dt>Triangles</dt><dd id="stats-triangles">--</dd></div>
+              <div><dt>Textures</dt><dd id="stats-textures">--</dd></div>
+              <div><dt>Programs</dt><dd id="stats-programs">--</dd></div>
+              <div><dt>Resolution</dt><dd id="stats-resolution">--</dd></div>
+            </dl>
+          </section>
+
+          <section class="stats-block" aria-labelledby="stats-page">
+            <h3 id="stats-page">Page</h3>
+            <dl class="stats-list">
+              <div><dt>LCP</dt><dd id="stats-lcp">--</dd></div>
+              <div><dt>INP (max)</dt><dd id="stats-inp">--</dd></div>
+              <div><dt>CLS</dt><dd id="stats-cls">--</dd></div>
+              <div><dt>Long tasks</dt><dd id="stats-longtasks">--</dd></div>
+              <div><dt>Transfer</dt><dd id="stats-transfer">--</dd></div>
+              <div><dt>JS heap</dt><dd id="stats-heap">--</dd></div>
+            </dl>
+          </section>
+
+          <section class="stats-block" aria-labelledby="stats-device">
+            <h3 id="stats-device">Device</h3>
+            <dl class="stats-list">
+              <div><dt>GPU</dt><dd id="stats-gpu">--</dd></div>
+              <div><dt>WebGL</dt><dd id="stats-webgl">--</dd></div>
+              <div><dt>DPR</dt><dd id="stats-dpr">--</dd></div>
+              <div><dt>Cores</dt><dd id="stats-cores">--</dd></div>
+              <div><dt>Motion</dt><dd id="stats-motion">--</dd></div>
+            </dl>
+          </section>
+        </div>
+
+        <footer class="stats-card__foot">
+          <p class="mono">Budget / 60 fps desktop · 30 fps mobile</p>
+          <p class="mono">Readings include this panel · Toggle with ~</p>
+        </footer>
       </article>
     </dialog>
 

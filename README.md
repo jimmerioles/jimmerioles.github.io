@@ -41,6 +41,8 @@ It includes:
   a replay action.
 - A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
 - A reduced-motion path.
+- A stats for nerds panel (footer link, `~`, or `?stats`) with frame pacing,
+  renderer counters, page vitals, transfer weight, and device details.
 - A responsive layout: two-column poster on desktop, stacked cover on mobile
   with a bottom drop control.
 
@@ -113,4 +115,5 @@ src/physics.js      the small pile solver
 src/textures.js     canvas textures: marquee, tags, display, print
 src/projects.js     placeholder project data
 src/style.css       layout, type, dialog, responsive rules
+src/stats.js        live frame, render, page, and device diagnostics
 ```
