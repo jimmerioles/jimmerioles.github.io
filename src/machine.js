@@ -43,6 +43,23 @@ function plane(width, height, material) {
   return mesh;
 }
 
+function capsuleBetween(start, end, radius, material) {
+  const direction = new THREE.Vector3().subVectors(end, start);
+  const distance = direction.length();
+  const capsule = new THREE.Mesh(
+    new THREE.CapsuleGeometry(radius, Math.max(0.001, distance - radius * 2), 6, 16),
+    material,
+  );
+  capsule.position.copy(start).add(end).multiplyScalar(0.5);
+  capsule.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    direction.normalize(),
+  );
+  capsule.castShadow = true;
+  capsule.receiveShadow = true;
+  return capsule;
+}
+
 function frame(width, height, thickness, depth, material) {
   const group = new THREE.Group();
   const top = box(width, thickness, depth, material);
@@ -522,6 +539,12 @@ export function createMachine({ noiseTexture }) {
   hub.castShadow = true;
   clawGroup.add(hub);
 
+  const hubRing = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.005, 10, 40), trim);
+  hubRing.rotation.x = Math.PI / 2;
+  hubRing.position.y = 0.01;
+  hubRing.castShadow = true;
+  clawGroup.add(hubRing);
+
   const collar = cylinder(0.038, 0.042, 0.035, 20, trim);
   collar.position.y = 0.065;
   collar.castShadow = true;
@@ -532,6 +555,9 @@ export function createMachine({ noiseTexture }) {
   clawGroup.add(clawLed);
 
   const prongs = [];
+  const shoulder = new THREE.Vector3(0.004, -0.004, 0);
+  const elbow = new THREE.Vector3(0.06, -0.064, 0);
+  const tip = new THREE.Vector3(0.032, -0.174, 0);
 
   for (let i = 0; i < 3; i += 1) {
     const arm = new THREE.Group();
@@ -543,27 +569,32 @@ export function createMachine({ noiseTexture }) {
     arm.add(pivot);
     prongs.push(pivot);
 
-    const upper = box(0.02, 0.12, 0.028, chrome);
-    upper.position.set(0.014, -0.056, 0);
-    upper.rotation.z = 0.2;
-    upper.castShadow = true;
-    pivot.add(upper);
+    const shoulderPin = cylinder(0.013, 0.013, 0.044, 16, trim);
+    shoulderPin.rotation.x = Math.PI / 2;
+    pivot.add(shoulderPin);
 
-    const lower = box(0.02, 0.1, 0.028, chrome);
-    lower.position.set(0.034, -0.145, 0);
-    lower.rotation.z = -0.62;
-    lower.castShadow = true;
-    pivot.add(lower);
+    const upperLink = capsuleBetween(shoulder, elbow, 0.0115, chrome);
+    pivot.add(upperLink);
 
-    const pad = new THREE.Mesh(new THREE.SphereGeometry(0.015, 12, 10), rubber);
-    pad.position.set(0.058, -0.183, 0);
+    const elbowPin = cylinder(0.011, 0.011, 0.038, 16, trim);
+    elbowPin.rotation.x = Math.PI / 2;
+    elbowPin.position.copy(elbow);
+    pivot.add(elbowPin);
+
+    const lowerLink = capsuleBetween(elbow, tip, 0.009, chrome);
+    pivot.add(lowerLink);
+
+    for (const z of [-0.023, 0.023]) {
+      const bolt = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), cabinetDark);
+      bolt.position.set(elbow.x, elbow.y, z);
+      pivot.add(bolt);
+    }
+
+    const pad = new THREE.Mesh(new THREE.SphereGeometry(0.012, 16, 12), rubber);
+    pad.position.set(tip.x - 0.004, tip.y - 0.007, 0);
+    pad.scale.set(1, 1.15, 0.9);
     pad.castShadow = true;
     pivot.add(pad);
-
-    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.026, 12), cabinetDark);
-    bolt.rotation.x = Math.PI / 2;
-    bolt.position.set(0.016, 0.006, 0);
-    pivot.add(bolt);
   }
 
   // -------------------------------------------------------------------------
@@ -630,7 +661,9 @@ export function createMachine({ noiseTexture }) {
       clawGroup.position.y = -clamped;
     },
     setProngs(openness) {
-      const rotation = THREE.MathUtils.lerp(0.12, -0.3, openness);
+      // Positive Z leans the finger outward. Closed brings the three tips
+      // together at the centre; open spreads them into a gripper.
+      const rotation = THREE.MathUtils.lerp(-0.18, 0.12, openness);
       for (const prong of prongs) {
         prong.rotation.z = rotation;
       }

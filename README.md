@@ -29,8 +29,8 @@ for the site, and the research lives in `docs/research/3d-landing-pages.md`.
 It includes:
 
 - A fully modelled machine built from primitives: powder-coated cabinet, glass
-  case, printed marquee, chrome gantry, three-prong claw, joystick, prize door,
-  coin slot, seven-segment prize counter.
+  case, printed marquee, chrome gantry, articulated three-prong claw with capsule
+  links and hinge pins, joystick, prize door, coin slot, seven-segment counter.
 - Eight procedural prize objects, each with its own material, shape, colour, and
   numbered hang tag.
 - A small custom solver for the prize pile: gravity, floor and wall collisions,
