@@ -143,25 +143,19 @@ export class PrizePhysics {
 
     for (const body of this.bodies) {
       if (body.removed || body.held) continue;
-      if (body.pos.y > y + 0.4) continue;
+
+      const dy = Math.abs(body.pos.y - y);
+      if (dy > body.radius + 0.12) continue;
+
       const dx = body.pos.x - x;
       const dz = body.pos.z - z;
       const distance = Math.hypot(dx, dz);
+      if (distance > 0.18) continue;
+
       if (distance < bestDistance) {
         best = body;
         bestDistance = distance;
       }
-    }
-
-    // Guaranteed win: if the claw is over empty floor, take the highest prize
-    // anyway. A portfolio should not punish a curious visitor.
-    if (!best || bestDistance > 0.34) {
-      let highest = null;
-      for (const body of this.bodies) {
-        if (body.removed || body.held) continue;
-        if (!highest || body.pos.y > highest.pos.y) highest = body;
-      }
-      best = highest;
     }
 
     if (best) {

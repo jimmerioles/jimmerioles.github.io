@@ -64,9 +64,8 @@ white. The machine is the only thing with weight.
    Z inside the case. Arrow keys and WASD move the same target.
 2. **Drop.** Press the red button in the UI, or the physical button in the scene,
    or Space.
-3. **Grab.** The claw descends, closes around the nearest prize, and lifts. If the
-   claw is over empty floor, it takes the highest prize anyway. A portfolio should
-   not punish curiosity.
+3. **Grab.** The claw descends and closes around a prize only if the prongs are
+   within reach. Over empty floor it comes up empty, so aiming matters.
 4. **Deliver.** The gantry travels to the prize door, the claw opens, the prize
    falls through the floor chute, the door pops, and the card appears.
 5. **Keep.** The prize is removed from the pile, the counter updates on the

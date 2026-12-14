@@ -283,6 +283,7 @@ const collected = new Set();
 const pointer = new THREE.Vector2();
 const gantryY = 1.7;
 const grip = new THREE.Vector3();
+const heldOffset = new THREE.Vector3();
 const heldQuat = new THREE.Quaternion().setFromEuler(
   new THREE.Euler(0.08, 0.5, -0.08),
 );
@@ -382,6 +383,7 @@ function resetMachine() {
     prize.group.quaternion.copy(body.homeQuat);
   }
   heldBody = null;
+  heldOffset.set(0, 0, 0);
   state = 'ready';
   dropButton.disabled = false;
   updateCounter();
@@ -459,8 +461,13 @@ function drop() {
   }, 0);
 
   timeline.call(() => {
-    heldBody = physics.grab(claw.x, claw.z, gantryY - claw.cable);
+    grip.set(claw.x, gantryY - claw.cable - 0.135, claw.z);
+    heldBody = physics.grab(grip.x, grip.z, grip.y);
+    heldOffset.set(0, 0, 0);
+
     if (heldBody) {
+      heldOffset.subVectors(heldBody.pos, grip);
+      if (heldOffset.length() > 0.07) heldOffset.setLength(0.07);
       heldBody.vel.set(0, 0, 0);
       heldBody.angVel.set(0, 0, 0);
     }
@@ -670,7 +677,7 @@ function animate(timestamp) {
   );
 
   if (heldBody) {
-    grip.set(claw.x, gantryY - claw.cable - 0.135, claw.z);
+    grip.set(claw.x, gantryY - claw.cable - 0.135, claw.z).add(heldOffset);
     heldBody.pos.lerp(grip, 1 - Math.exp(-14 * dt));
     heldBody.quat.slerp(heldQuat, 1 - Math.exp(-8 * dt));
   }
