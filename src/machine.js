@@ -394,10 +394,8 @@ export function createMachine({ noiseTexture }) {
     group.add(sidePanel);
   }
 
-  const interiorBack = plane(1.3, glassTop - glassBottom, interior);
-  interiorBack.position.set(0, (glassTop + glassBottom) / 2, -0.448);
-  group.add(interiorBack);
-
+  // No opaque back panel: the case stays transparent so the page grid and
+  // background show through the glass.
   const interiorFloor = plane(1.3, 0.9, interior);
   interiorFloor.rotation.x = -Math.PI / 2;
   interiorFloor.position.set(0, glassBottom + 0.001, 0);
