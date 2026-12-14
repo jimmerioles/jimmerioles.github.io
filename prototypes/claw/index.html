@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#efe9dd" />
+    <title>The Claw — Selected Work</title>
+    <meta
+      name="description"
+      content="A claw machine for the work. Eight objects, eight projects. Drag to aim, press to drop."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <section class="hero" id="top">
+      <header class="masthead">
+        <a class="wordmark" href="#top">
+          <span class="wordmark__mark" aria-hidden="true"></span>
+          <span>The Claw</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#index">Index</a>
+          <a href="#index">About</a>
+          <a href="#index">Contact</a>
+        </nav>
+        <p class="masthead__note">Cover experiment / 01</p>
+      </header>
+
+      <div class="hero__copy">
+        <p class="kicker">Selected work, 2026</p>
+        <h1>Pick your<br /><em>next favourite.</em></h1>
+        <p class="lede">
+          <span class="lede__desktop">Eight objects. Eight projects. Drag to aim, press to drop.</span>
+          <span class="lede__mobile">Drag to aim. Press to drop.</span>
+        </p>
+      </div>
+
+      <div class="stage" id="stage" aria-hidden="true"></div>
+
+      <div
+        class="drag-surface"
+        id="drag-surface"
+        tabindex="0"
+        role="application"
+        aria-label="Claw machine control. Drag to aim, or use the arrow keys. Press Space to drop, or use the Drop button."
+      ></div>
+      <aside class="controls" aria-label="Machine controls">
+        <div class="controls__row">
+          <span class="label">Aim</span>
+          <span class="value">drag / arrow keys</span>
+        </div>
+        <div class="controls__row">
+          <span class="label">Drop</span>
+          <span class="value">press the red button</span>
+        </div>
+        <button class="drop-button" id="drop-button" type="button">
+          <span class="drop-button__dot" aria-hidden="true"></span>
+          <span class="drop-button__text">Press to drop</span>
+          <span class="drop-button__arrow" aria-hidden="true">↓</span>
+        </button>
+        <p class="controls__fine">No coins. No losing.</p>
+      </aside>
+
+      <div class="hero__foot">
+        <p class="mono">Series 01 / Edition of 08</p>
+        <div class="counter" aria-live="polite">
+          <span class="mono">Collected</span>
+          <span class="counter__value" id="counter-value">00</span>
+          <span class="counter__slash">/</span>
+          <span class="mono">08</span>
+          <span class="counter__dots" id="counter-dots" aria-hidden="true"></span>
+        </div>
+        <a class="mono link" href="#index">
+          Browse all work <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="index" id="index">
+      <div class="index__head">
+        <p class="kicker">No claw required</p>
+        <h2>The whole archive.</h2>
+        <p class="index__lede">
+          Every prize, laid out in the open. Take one, or take all eight.
+        </p>
+      </div>
+      <div class="index__grid" id="index-grid"></div>
+      <footer class="index__foot">
+        <p class="mono">The Claw / A cover study</p>
+        <p class="mono">Built with three.js</p>
+      </footer>
+    </section>
+
+    <dialog class="prize-dialog" id="prize-dialog" aria-labelledby="prize-title">
+      <article class="prize-card">
+        <header class="prize-card__head">
+          <p class="mono" id="prize-number">Prize 00 / 08</p>
+          <button class="prize-card__close" id="prize-close" type="button" aria-label="Close prize card">
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="prize-card__swatch" id="prize-swatch" aria-hidden="true"></div>
+        <h2 class="prize-card__title" id="prize-title">Prize</h2>
+        <p class="prize-card__blurb" id="prize-blurb"></p>
+        <ul class="prize-card__tags" id="prize-tags"></ul>
+        <div class="prize-card__actions">
+          <a class="prize-card__link" id="prize-link" href="#">
+            View case study <span aria-hidden="true">↗</span>
+          </a>
+          <button class="prize-card__again" id="prize-again" type="button">
+            Play again
+          </button>
+        </div>
+      </article>
+    </dialog>
+
+    <noscript>
+      <div class="noscript">
+        <p>
+          The claw needs JavaScript. The whole archive is still readable below.
+        </p>
+        <a href="#index">Browse all work</a>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

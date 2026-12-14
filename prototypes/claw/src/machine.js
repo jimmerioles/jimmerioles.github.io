@@ -1,0 +1,643 @@
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {
+  makeDisplayTexture,
+  makeFrontGraphicTexture,
+  makeLabelTexture,
+  makeMarqueeTexture,
+  makeStickerTexture,
+} from './textures.js';
+
+const TAU = Math.PI * 2;
+
+function box(width, height, depth, material) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function rounded(width, height, depth, radius, material) {
+  const mesh = new THREE.Mesh(
+    new RoundedBoxGeometry(width, height, depth, 4, radius),
+    material,
+  );
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function cylinder(radiusTop, radiusBottom, height, segments, material) {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments),
+    material,
+  );
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function plane(width, height, material) {
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function frame(width, height, thickness, depth, material) {
+  const group = new THREE.Group();
+  const top = box(width, thickness, depth, material);
+  top.position.y = height / 2 - thickness / 2;
+  const bottom = box(width, thickness, depth, material);
+  bottom.position.y = -height / 2 + thickness / 2;
+  const left = box(thickness, height - thickness * 2, depth, material);
+  left.position.x = -width / 2 + thickness / 2;
+  const right = box(thickness, height - thickness * 2, depth, material);
+  right.position.x = width / 2 - thickness / 2;
+  group.add(top, bottom, left, right);
+  return group;
+}
+
+function flatFrame(width, depth, bar, height, material) {
+  const group = new THREE.Group();
+  const front = box(width, height, bar, material);
+  front.position.z = depth / 2 - bar / 2;
+  const back = box(width, height, bar, material);
+  back.position.z = -depth / 2 + bar / 2;
+  const left = box(bar, height, depth - bar * 2, material);
+  left.position.x = -width / 2 + bar / 2;
+  const right = box(bar, height, depth - bar * 2, material);
+  right.position.x = width / 2 - bar / 2;
+  group.add(front, back, left, right);
+  return group;
+}
+
+export function createMachine({ noiseTexture }) {
+  const group = new THREE.Group();
+
+  const cabinetMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xe9e1d2,
+    roughness: 0.52,
+    metalness: 0.04,
+    clearcoat: 0.28,
+    clearcoatRoughness: 0.4,
+    bumpMap: noiseTexture,
+    bumpScale: 0.0025,
+    envMapIntensity: 0.8,
+  });
+
+  const cabinetDark = new THREE.MeshPhysicalMaterial({
+    color: 0x1b1a16,
+    roughness: 0.42,
+    metalness: 0.18,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.35,
+    envMapIntensity: 0.9,
+  });
+
+  const trim = new THREE.MeshStandardMaterial({
+    color: 0xbab7ad,
+    roughness: 0.34,
+    metalness: 0.92,
+    envMapIntensity: 1.2,
+  });
+
+  const chrome = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.08,
+    metalness: 1,
+    envMapIntensity: 1.5,
+  });
+
+  const rubber = new THREE.MeshStandardMaterial({
+    color: 0x10100e,
+    roughness: 0.92,
+    metalness: 0,
+  });
+
+  const red = new THREE.MeshPhysicalMaterial({
+    color: 0xd8442a,
+    roughness: 0.3,
+    metalness: 0.08,
+    clearcoat: 1,
+    clearcoatRoughness: 0.16,
+    envMapIntensity: 1.1,
+  });
+
+  const cream = new THREE.MeshStandardMaterial({
+    color: 0xf8f3e8,
+    roughness: 0.72,
+    metalness: 0,
+  });
+
+  const interior = new THREE.MeshStandardMaterial({
+    color: 0xc7bcaa,
+    roughness: 0.94,
+    metalness: 0,
+    bumpMap: noiseTexture,
+    bumpScale: 0.004,
+  });
+
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    metalness: 0,
+    roughness: 0.03,
+    transmission: 1,
+    thickness: 0.025,
+    ior: 1.5,
+    transparent: true,
+    opacity: 1,
+    envMapIntensity: 1.5,
+    side: THREE.FrontSide,
+    depthWrite: false,
+  });
+
+  const sideGlass = new THREE.MeshPhysicalMaterial({
+    color: 0xdfe8e4,
+    metalness: 0,
+    roughness: 0.08,
+    transparent: true,
+    opacity: 0.17,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+
+  const led = new THREE.MeshBasicMaterial({ color: 0xff3b1f, toneMapped: false });
+  const warmStrip = new THREE.MeshBasicMaterial({ color: 0xffd7a3, toneMapped: false });
+
+  // -------------------------------------------------------------------------
+  // Base and cabinet
+  // -------------------------------------------------------------------------
+
+  const plinth = rounded(1.5, 0.08, 1.1, 0.015, cabinetDark);
+  plinth.position.y = 0.04;
+  group.add(plinth);
+
+  const cabinet = rounded(1.4, 0.84, 1.0, 0.025, cabinetMaterial);
+  cabinet.position.y = 0.5;
+  group.add(cabinet);
+
+  const frontPanel = rounded(1.34, 0.72, 0.02, 0.008, cabinetMaterial);
+  frontPanel.position.set(0, 0.52, 0.501);
+  group.add(frontPanel);
+
+  const kick = box(1.36, 0.1, 0.012, cabinetDark);
+  kick.position.set(0, 0.13, 0.512);
+  group.add(kick);
+
+  const topCap = box(1.44, 0.028, 1.04, cabinetDark);
+  topCap.position.y = 0.924;
+  group.add(topCap);
+
+  // Side reveal lines.
+  for (const side of [-1, 1]) {
+    const seam = box(0.008, 0.64, 0.86, cabinetDark);
+    seam.position.set(side * 0.701, 0.53, 0);
+    group.add(seam);
+  }
+
+  // -------------------------------------------------------------------------
+  // Chute, tray, coin slot, display, sticker
+  // -------------------------------------------------------------------------
+
+  const chute = rounded(0.4, 0.27, 0.03, 0.01, cabinetDark);
+  chute.position.set(-0.38, 0.4, 0.508);
+  group.add(chute);
+
+  const chuteRim = frame(0.43, 0.3, 0.012, 0.035, trim);
+  chuteRim.position.set(-0.38, 0.4, 0.515);
+  group.add(chuteRim);
+
+  const chuteRing = frame(0.49, 0.36, 0.012, 0.008, red);
+  chuteRing.position.set(-0.38, 0.4, 0.513);
+  group.add(chuteRing);
+
+  const flapPivot = new THREE.Group();
+  flapPivot.position.set(-0.38, 0.525, 0.522);
+  group.add(flapPivot);
+
+  const flap = box(0.365, 0.235, 0.012, new THREE.MeshPhysicalMaterial({
+    color: 0x2a2923,
+    roughness: 0.12,
+    metalness: 0.2,
+    clearcoat: 1,
+    transparent: true,
+    opacity: 0.72,
+  }));
+  flap.position.y = -0.1175;
+  flapPivot.add(flap);
+
+  const tray = box(0.44, 0.018, 0.16, trim);
+  tray.position.set(-0.38, 0.255, 0.57);
+  group.add(tray);
+
+  const trayLip = box(0.44, 0.035, 0.012, trim);
+  trayLip.position.set(-0.38, 0.268, 0.65);
+  group.add(trayLip);
+
+  const handle = box(0.12, 0.014, 0.016, chrome);
+  handle.position.set(-0.38, 0.315, 0.546);
+  group.add(handle);
+
+  for (const x of [-0.428, -0.332]) {
+    const post = box(0.012, 0.03, 0.012, chrome);
+    post.position.set(x, 0.329, 0.539);
+    group.add(post);
+  }
+
+  const coinBezel = rounded(0.13, 0.19, 0.012, 0.008, trim);
+  coinBezel.position.set(0.44, 0.64, 0.512);
+  group.add(coinBezel);
+
+  const coinSlot = rounded(0.07, 0.13, 0.014, 0.005, rubber);
+  coinSlot.position.set(0.44, 0.64, 0.52);
+  group.add(coinSlot);
+
+  const coinLed = new THREE.Mesh(new THREE.SphereGeometry(0.008, 12, 8), led);
+  coinLed.position.set(0.44, 0.735, 0.522);
+  group.add(coinLed);
+
+  const displayBezel = rounded(0.24, 0.14, 0.012, 0.006, cabinetDark);
+  displayBezel.position.set(0.44, 0.47, 0.512);
+  group.add(displayBezel);
+
+  const displayMaterial = new THREE.MeshBasicMaterial({
+    map: makeDisplayTexture(0),
+    toneMapped: false,
+  });
+  const display = plane(0.21, 0.105, displayMaterial);
+  display.position.set(0.44, 0.47, 0.52);
+  group.add(display);
+
+  const label = plane(
+    0.37,
+    0.092,
+    new THREE.MeshBasicMaterial({
+      map: makeLabelTexture(['DRAG TO AIM', 'PRESS TO DROP']),
+      toneMapped: false,
+    }),
+  );
+  label.position.set(-0.38, 0.68, 0.515);
+  group.add(label);
+
+  const stickerMaterial = new THREE.MeshBasicMaterial({
+    map: makeStickerTexture(),
+    transparent: true,
+    toneMapped: false,
+    depthWrite: false,
+  });
+  const sticker = new THREE.Mesh(new THREE.CircleGeometry(0.072, 40), stickerMaterial);
+  sticker.position.set(0.59, 0.79, 0.516);
+  group.add(sticker);
+
+  const frontGraphic = plane(
+    0.34,
+    0.34,
+    new THREE.MeshBasicMaterial({
+      map: makeFrontGraphicTexture(),
+      transparent: true,
+      toneMapped: false,
+      depthWrite: false,
+    }),
+  );
+  frontGraphic.position.set(0.06, 0.52, 0.515);
+  group.add(frontGraphic);
+
+  // -------------------------------------------------------------------------
+  // Control panel
+  // -------------------------------------------------------------------------
+
+  const panel = rounded(0.92, 0.05, 0.3, 0.015, cabinetMaterial);
+  panel.position.set(0, 0.895, 0.55);
+  panel.rotation.x = -0.24;
+  group.add(panel);
+
+  const panelLip = box(0.92, 0.018, 0.014, trim);
+  panelLip.position.set(0, 0.875, 0.7);
+  panelLip.rotation.x = -0.24;
+  group.add(panelLip);
+
+  const joystickBase = cylinder(0.07, 0.078, 0.035, 32, cabinetDark);
+  joystickBase.position.set(-0.22, 0.93, 0.55);
+  group.add(joystickBase);
+
+  const joystick = new THREE.Group();
+  joystick.position.set(-0.22, 0.945, 0.55);
+  group.add(joystick);
+
+  const shaft = cylinder(0.008, 0.011, 0.13, 12, chrome);
+  shaft.position.y = 0.065;
+  joystick.add(shaft);
+
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 18), red);
+  knob.position.y = 0.145;
+  knob.castShadow = true;
+  joystick.add(knob);
+
+  const buttonBase = cylinder(0.085, 0.09, 0.035, 32, trim);
+  buttonBase.position.set(0.22, 0.93, 0.55);
+  group.add(buttonBase);
+
+  const buttonGroup = new THREE.Group();
+  buttonGroup.position.set(0.22, 0.95, 0.55);
+  group.add(buttonGroup);
+
+  const buttonCap = cylinder(0.06, 0.062, 0.035, 32, red);
+  buttonCap.position.y = 0.018;
+  buttonGroup.add(buttonCap);
+
+  const buttonTop = new THREE.Mesh(new THREE.SphereGeometry(0.058, 24, 12), red);
+  buttonTop.scale.y = 0.32;
+  buttonTop.position.y = 0.038;
+  buttonTop.castShadow = true;
+  buttonGroup.add(buttonTop);
+
+  const buttonRing = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.005, 10, 40), chrome);
+  buttonRing.rotation.x = Math.PI / 2;
+  buttonRing.position.y = 0.03;
+  buttonGroup.add(buttonRing);
+
+  // -------------------------------------------------------------------------
+  // Glass case
+  // -------------------------------------------------------------------------
+
+  const glassBottom = 0.938;
+  const glassTop = 1.826;
+
+  const baseFrame = flatFrame(1.34, 0.98, 0.035, 0.04, cabinetDark);
+  baseFrame.position.set(0, glassBottom, 0);
+  group.add(baseFrame);
+
+  const topFrame = flatFrame(1.34, 0.98, 0.035, 0.04, cabinetDark);
+  topFrame.position.set(0, glassTop, 0);
+  group.add(topFrame);
+
+  for (const x of [-0.672, 0.672]) {
+    for (const z of [-0.452, 0.452]) {
+      const post = box(0.032, glassTop - glassBottom, 0.032, cabinetDark);
+      post.position.set(x, (glassTop + glassBottom) / 2, z);
+      group.add(post);
+    }
+  }
+
+  const frontGlass = plane(1.3, glassTop - glassBottom, glass);
+  frontGlass.position.set(0, (glassTop + glassBottom) / 2, 0.464);
+  frontGlass.castShadow = false;
+  group.add(frontGlass);
+
+  const backGlass = plane(1.3, glassTop - glassBottom, sideGlass);
+  backGlass.position.set(0, (glassTop + glassBottom) / 2, -0.464);
+  backGlass.rotation.y = Math.PI;
+  group.add(backGlass);
+
+  for (const side of [-1, 1]) {
+    const sidePanel = plane(0.9, glassTop - glassBottom, sideGlass);
+    sidePanel.position.set(side * 0.665, (glassTop + glassBottom) / 2, 0);
+    sidePanel.rotation.y = (side * Math.PI) / 2;
+    group.add(sidePanel);
+  }
+
+  const interiorBack = plane(1.3, glassTop - glassBottom, interior);
+  interiorBack.position.set(0, (glassTop + glassBottom) / 2, -0.448);
+  group.add(interiorBack);
+
+  const interiorFloor = plane(1.3, 0.9, interior);
+  interiorFloor.rotation.x = -Math.PI / 2;
+  interiorFloor.position.set(0, glassBottom + 0.001, 0);
+  interiorFloor.receiveShadow = true;
+  group.add(interiorFloor);
+
+  const hole = rounded(0.26, 0.006, 0.2, 0.02, rubber);
+  hole.position.set(-0.38, glassBottom + 0.004, 0.24);
+  group.add(hole);
+
+  const holeRim = flatFrame(0.3, 0.24, 0.008, 0.012, trim);
+  holeRim.position.set(-0.38, glassBottom + 0.009, 0.24);
+  group.add(holeRim);
+
+  const pitRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.36, 0.373, 80),
+    new THREE.MeshBasicMaterial({
+      color: 0xd8442a,
+      transparent: true,
+      opacity: 0.3,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+  );
+  pitRing.rotation.x = -Math.PI / 2;
+  pitRing.position.set(0, glassBottom + 0.003, 0);
+  group.add(pitRing);
+
+  const topPanel = rounded(1.38, 0.035, 0.98, 0.012, cabinetMaterial);
+  topPanel.position.y = 1.85;
+  group.add(topPanel);
+
+  const lightStrip = box(1.0, 0.012, 0.03, warmStrip);
+  lightStrip.position.set(0, 1.82, 0.22);
+  group.add(lightStrip);
+
+  const interiorLight = new THREE.PointLight(0xffd6a0, 5.2, 2.4, 2);
+  interiorLight.position.set(0, 1.74, 0.12);
+  group.add(interiorLight);
+
+  // -------------------------------------------------------------------------
+  // Gantry and claw
+  // -------------------------------------------------------------------------
+
+  const gantryY = 1.76;
+
+  for (const z of [-0.3, 0.3]) {
+    const rail = box(1.22, 0.022, 0.022, trim);
+    rail.position.set(0, gantryY, z);
+    group.add(rail);
+  }
+
+  const bridgeGroup = new THREE.Group();
+  bridgeGroup.position.set(0, gantryY, 0);
+  group.add(bridgeGroup);
+
+  const bridge = box(0.03, 0.03, 0.68, trim);
+  bridgeGroup.add(bridge);
+
+  for (const z of [-0.34, 0.34]) {
+    const end = box(0.05, 0.045, 0.05, cabinetDark);
+    end.position.set(0, 0, z);
+    bridgeGroup.add(end);
+  }
+
+  const carriage = new THREE.Group();
+  carriage.position.set(0, -0.02, 0);
+  bridgeGroup.add(carriage);
+
+  const carriageBody = rounded(0.12, 0.07, 0.12, 0.015, cabinetDark);
+  carriage.add(carriageBody);
+
+  const carriageLed = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 8), led);
+  carriageLed.position.set(0, 0.01, 0.062);
+  carriage.add(carriageLed);
+
+  const cableGroup = new THREE.Group();
+  cableGroup.position.set(0, -0.04, 0);
+  carriage.add(cableGroup);
+
+  const cableMaterial = new THREE.MeshStandardMaterial({
+    color: 0x2c2a25,
+    roughness: 0.55,
+    metalness: 0.7,
+  });
+  const cableMesh = cylinder(0.008, 0.008, 1, 8, cableMaterial);
+  cableMesh.castShadow = true;
+  cableMesh.position.y = -0.5;
+  cableGroup.add(cableMesh);
+
+  const clawGroup = new THREE.Group();
+  cableGroup.add(clawGroup);
+
+  const hub = cylinder(0.068, 0.058, 0.058, 28, chrome);
+  hub.position.y = 0.028;
+  hub.castShadow = true;
+  clawGroup.add(hub);
+
+  const collar = cylinder(0.038, 0.042, 0.035, 20, trim);
+  collar.position.y = 0.065;
+  collar.castShadow = true;
+  clawGroup.add(collar);
+
+  const clawLed = new THREE.Mesh(new THREE.SphereGeometry(0.011, 16, 12), led);
+  clawLed.position.set(0, 0.085, 0.028);
+  clawGroup.add(clawLed);
+
+  const prongs = [];
+
+  for (let i = 0; i < 3; i += 1) {
+    const arm = new THREE.Group();
+    arm.rotation.y = (i / 3) * TAU;
+    clawGroup.add(arm);
+
+    const pivot = new THREE.Group();
+    pivot.position.set(0.052, 0, 0);
+    arm.add(pivot);
+    prongs.push(pivot);
+
+    const upper = box(0.02, 0.12, 0.028, chrome);
+    upper.position.set(0.014, -0.056, 0);
+    upper.rotation.z = 0.2;
+    upper.castShadow = true;
+    pivot.add(upper);
+
+    const lower = box(0.02, 0.1, 0.028, chrome);
+    lower.position.set(0.034, -0.145, 0);
+    lower.rotation.z = -0.62;
+    lower.castShadow = true;
+    pivot.add(lower);
+
+    const pad = new THREE.Mesh(new THREE.SphereGeometry(0.015, 12, 10), rubber);
+    pad.position.set(0.058, -0.183, 0);
+    pad.castShadow = true;
+    pivot.add(pad);
+
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.026, 12), cabinetDark);
+    bolt.rotation.x = Math.PI / 2;
+    bolt.position.set(0.016, 0.006, 0);
+    pivot.add(bolt);
+  }
+
+  // -------------------------------------------------------------------------
+  // Marquee
+  // -------------------------------------------------------------------------
+
+  const marqueeCase = rounded(1.38, 0.28, 0.16, 0.02, cabinetDark);
+  marqueeCase.position.set(0, 2.0, 0.06);
+  group.add(marqueeCase);
+
+  const marqueeFrame = frame(1.34, 0.24, 0.012, 0.02, trim);
+  marqueeFrame.position.set(0, 2.0, 0.142);
+  group.add(marqueeFrame);
+
+  const marqueeMaterial = new THREE.MeshBasicMaterial({
+    map: makeMarqueeTexture(),
+    toneMapped: false,
+  });
+  const marquee = plane(1.3, 0.2, marqueeMaterial);
+  marquee.position.set(0, 2.0, 0.143);
+  group.add(marquee);
+
+  for (const x of [-0.58, 0.58]) {
+    const bracket = box(0.03, 0.06, 0.06, trim);
+    bracket.position.set(x, 1.89, 0.06);
+    group.add(bracket);
+  }
+
+  const marqueeLight = new THREE.PointLight(0xffd7a3, 2.2, 1.6, 2);
+  marqueeLight.position.set(0, 1.98, 0.34);
+  group.add(marqueeLight);
+
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), led);
+  beacon.position.set(0.62, 2.16, 0.06);
+  group.add(beacon);
+
+  // -------------------------------------------------------------------------
+  // API
+  // -------------------------------------------------------------------------
+
+  let displayTexture = displayMaterial.map;
+
+  return {
+    group,
+    parts: {
+      bridgeGroup,
+      carriage,
+      cableMesh,
+      clawGroup,
+      prongs,
+      joystick,
+      buttonGroup,
+      flapPivot,
+      displayMaterial,
+      interiorLight,
+      marqueeLight,
+      beacon,
+    },
+    setClaw(x, z) {
+      bridgeGroup.position.x = x;
+      carriage.position.z = z;
+    },
+    setCable(length) {
+      const clamped = Math.max(0.12, length);
+      cableMesh.scale.y = clamped;
+      cableMesh.position.y = -clamped / 2;
+      clawGroup.position.y = -clamped;
+    },
+    setProngs(openness) {
+      const rotation = THREE.MathUtils.lerp(0.12, -0.3, openness);
+      for (const prong of prongs) {
+        prong.rotation.z = rotation;
+      }
+    },
+    setJoystick(x, z) {
+      joystick.rotation.z = THREE.MathUtils.lerp(joystick.rotation.z, x, 0.15);
+      joystick.rotation.x = THREE.MathUtils.lerp(joystick.rotation.x, z, 0.15);
+    },
+    pressButton(down) {
+      buttonGroup.position.y = down ? 0.936 : 0.95;
+    },
+    openFlap(open) {
+      flapPivot.rotation.x = open ? -0.95 : 0;
+    },
+    setDisplay(value) {
+      const next = makeDisplayTexture(value);
+      displayMaterial.map = next;
+      displayMaterial.needsUpdate = true;
+      displayTexture?.dispose();
+      displayTexture = next;
+    },
+    setPower(on) {
+      interiorLight.intensity = on ? 5.2 : 0;
+      marqueeLight.intensity = on ? 2.2 : 0;
+    },
+    floorY: glassBottom + 0.001,
+  };
+}

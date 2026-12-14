@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1e9da" />
+    <title>The Pachinko — Selected Work</title>
+    <meta
+      name="description"
+      content="A pachinko machine for the work. Eight projects, one ball. Pull the plunger and let the cabinet decide."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <section class="cover" id="top">
+      <header class="masthead">
+        <a class="wordmark" href="#top">
+          <span class="wordmark__dot" aria-hidden="true"></span>
+          <span>The Pachinko</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#index">Index</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <p class="masthead__note mono">Cover experiment / 02</p>
+      </header>
+
+      <div class="poster">
+        <p class="kicker mono">Selected work, 2026</p>
+        <h1>A little<br /><em>luck.</em><br />A lot of work.</h1>
+        <p class="lede">
+          Eight projects, one ball. Pull the plunger and let the cabinet decide.
+        </p>
+        <div class="howto mono" aria-label="How to play">
+          <span>01 / drag the plunger down</span>
+          <span>02 / let go</span>
+          <span>03 / whatever it finds is yours</span>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div
+          class="stage__hit"
+          id="stage-hit"
+          tabindex="0"
+          role="application"
+          aria-label="Pachinko machine. Drag down on the machine to pull the plunger, then release to launch. Press the left and right arrow keys to nudge. Hold Space to charge, release to launch."
+        ></div>
+        <div class="stage__hint" id="hint" aria-hidden="true">
+          <span class="stage__hint-line"></span>
+          <span class="mono">Pull</span>
+        </div>
+        <div class="stage__fallback" id="fallback" hidden>
+          <p>The cabinet needs WebGL. The whole archive is below.</p>
+        </div>
+      </div>
+
+      <aside class="controls" aria-label="Machine controls">
+        <div class="controls__row">
+          <span class="mono">Pull</span>
+          <span>drag down or hold space</span>
+        </div>
+        <div class="controls__row">
+          <span class="mono">Nudge</span>
+          <span>arrow keys</span>
+        </div>
+        <button class="launch" id="launch" type="button">
+          <span class="launch__dot" aria-hidden="true"></span>
+          <span class="launch__text">Pull the plunger</span>
+          <span class="launch__arrow" aria-hidden="true">↓</span>
+        </button>
+        <div class="controls__sub">
+          <button class="ghost mono" id="sound" type="button" aria-pressed="false">
+            Sound off
+          </button>
+          <a class="ghost mono" href="#index">Skip the machine</a>
+        </div>
+      </aside>
+
+      <div class="meter" id="meter" aria-hidden="true">
+        <span class="meter__label mono">Power</span>
+        <span class="meter__track"><span class="meter__fill" id="meter-fill"></span></span>
+      </div>
+
+      <div class="score" aria-live="polite">
+        <span class="mono">Collected</span>
+        <span class="score__value" id="score-value">00</span>
+        <span class="score__slash mono">/ 08</span>
+      </div>
+
+      <footer class="cover__foot">
+        <p class="mono">Series 02 / Edition of 08</p>
+        <p class="mono">Built with three.js</p>
+      </footer>
+    </section>
+
+    <div class="ticket" id="ticket" role="status" aria-live="polite" hidden>
+      <div class="ticket__perf" aria-hidden="true"></div>
+      <p class="ticket__eyebrow mono" id="ticket-eyebrow">Pocket 01 / 08</p>
+      <h3 class="ticket__title" id="ticket-title">Meridian</h3>
+      <p class="ticket__blurb" id="ticket-blurb"></p>
+      <div class="ticket__foot">
+        <span class="ticket__tags mono" id="ticket-tags"></span>
+        <button class="ticket__open" id="ticket-open" type="button">
+          Open the case <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <button class="ticket__close" id="ticket-close" type="button" aria-label="Dismiss ticket">
+        ×
+      </button>
+    </div>
+
+    <section class="index" id="index">
+      <div class="index__head" id="about">
+        <p class="kicker mono">No luck required</p>
+        <h2>The whole cabinet.</h2>
+        <p class="index__lede">
+          Every pocket, laid out in the open. Take one, or take all eight.
+        </p>
+      </div>
+      <div class="index__grid" id="index-grid"></div>
+      <ul class="index__fallback-list" id="index-fallback" hidden>
+        <li>01 / Meridian</li>
+        <li>02 / Halftone</li>
+        <li>03 / Cinder</li>
+        <li>04 / Tessera</li>
+        <li>05 / Nocturne</li>
+        <li>06 / Marlin</li>
+        <li>07 / Quarry</li>
+        <li>08 / Aperture</li>
+      </ul>
+      <noscript>
+        <ul class="index__noscript">
+          <li>01 / Meridian</li>
+          <li>02 / Halftone</li>
+          <li>03 / Cinder</li>
+          <li>04 / Tessera</li>
+          <li>05 / Nocturne</li>
+          <li>06 / Marlin</li>
+          <li>07 / Quarry</li>
+          <li>08 / Aperture</li>
+        </ul>
+      </noscript>
+      <footer class="index__foot" id="contact">
+        <p class="mono">The Pachinko / A cover study</p>
+        <a class="mono" href="#top">Back to the machine <span aria-hidden="true">↑</span></a>
+      </footer>
+    </section>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title">
+      <article class="project-card">
+        <header class="project-card__head">
+          <p class="mono" id="project-number">01 / 08</p>
+          <button class="project-card__close" id="project-close" type="button" aria-label="Close project">
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="project-card__swatch" id="project-swatch" aria-hidden="true"></div>
+        <h2 class="project-card__title" id="project-title">Project</h2>
+        <p class="project-card__blurb" id="project-blurb"></p>
+        <ul class="project-card__tags" id="project-tags"></ul>
+        <div class="project-card__actions">
+          <a class="project-card__link" id="project-link" href="#">View case study <span aria-hidden="true">↗</span></a>
+          <button class="project-card__again" id="project-again" type="button">Play again</button>
+        </div>
+      </article>
+    </dialog>
+
+    <a class="skip" href="#index">Skip to the index</a>
+  </body>
+</html>

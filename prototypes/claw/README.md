@@ -1,0 +1,113 @@
+# The Claw
+
+A working cover-page prototype: a precision-built claw machine for a portfolio.
+Eight objects, eight projects. Drag to aim, press to drop, and whatever comes
+out is yours.
+
+![The Claw preview](./preview.webp)
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:4322](http://localhost:4322).
+
+```bash
+npm run build
+npm run preview
+```
+
+## What is here
+
+This is a vertical slice, not the final site. It is built to answer one question:
+does the claw machine feel good enough to carry a cover?
+
+It includes:
+
+- A fully modelled machine built from primitives: powder-coated cabinet, glass
+  case, printed marquee, chrome gantry, three-prong claw, joystick, prize door,
+  coin slot, seven-segment prize counter.
+- Eight procedural prize objects, each with its own material, shape, colour, and
+  numbered hang tag.
+- A small custom solver for the prize pile: gravity, floor and wall collisions,
+  pairwise separation, rolling, sleep, and a held state for the claw.
+- A complete grab sequence: aim, descend, close, lift, travel, release, prize
+  door, project card.
+- A native `<dialog>` prize card with the project title, blurb, tags, link, and
+  a replay action.
+- A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
+- A reduced-motion path and a complete no-canvas index below the fold.
+- A responsive layout: two-column poster on desktop, stacked cover on mobile
+  with a bottom drop control.
+
+## Art direction
+
+The machine is treated as a piece of furniture, not a carnival prop. Warm bone
+cabinet, black frame, brushed aluminium, one red accent. The marquee and the
+printed front are the only places where the machine raises its voice. The prizes
+are soft, collectible, and colour-coded so the pile reads as a set.
+
+The cover is designed as a poster: large editorial serif on the left, the object
+on the right, a small control block underneath, and a hairline grid over warm
+paper. The machine is the only thing with weight.
+
+## How the interaction works
+
+1. **Aim.** Drag anywhere over the machine. The pointer maps to the claw's X and
+   Z inside the case. Arrow keys and WASD move the same target.
+2. **Drop.** Press the red button in the UI, or the physical button in the scene,
+   or Space.
+3. **Grab.** The claw descends, closes around the nearest prize, and lifts. If the
+   claw is over empty floor, it takes the highest prize anyway. A portfolio should
+   not punish curiosity.
+4. **Deliver.** The gantry travels to the prize door, the claw opens, the prize
+   falls through the floor chute, the door pops, and the card appears.
+5. **Keep.** The prize is removed from the pile, the counter updates on the
+   machine and in the page, and the card links to the case study.
+6. **Reset.** After all eight are collected, the button becomes a reset and the
+   pile drops back in.
+
+## Technical notes
+
+- three.js r187, vanilla, one canvas. No React and no R3F.
+- GSAP for the grab timeline and the card entrance.
+- Custom physics, not Rapier. Eight bodies in a box do not justify 3 MB of wasm.
+- Procedural geometry only. No GLB, no KTX2, no external textures. The next pass
+  should introduce those only if real models earn their place.
+- Canvas textures for the marquee, prize tags, front print, label, sticker, and
+  seven-segment display.
+- One transmissive front glass panel for the case. The sides use a cheaper
+  transparent material. This is the main GPU cost.
+- Pixel ratio capped at 2. Shadows at 2048. One directional shadow caster.
+- `prefers-reduced-motion` disables the camera float and shortens transitions.
+- Native `<dialog>`, real buttons, real links, and a full index below the fold so
+  the content is never trapped in the canvas.
+
+## What the next pass needs
+
+- Real project content, links, and OG image.
+- Sound design, off by default: motor, cable, grip, chute thud, marquee hum.
+- A proper device tier: drop transmission and shadows on low-end mobile, cap at
+  30fps, and swap to a still poster if WebGL is unavailable.
+- Mobile drag QA on iOS Safari and Android Chrome. The current touch path maps
+  horizontal drag to X and keeps Z centered so vertical scrolling still works.
+- A collectible shelf or a "your prizes" strip that persists across the session.
+- A small intro: coin drop, marquee flicker, prizes settling.
+- A production accessibility pass: live region for the prize reveal, focus return
+  after the dialog, and a visible "skip the machine" link at the top.
+
+## Files
+
+```
+index.html          page structure, copy, dialog, index
+src/main.js         renderer, scene, camera, input, sequence, UI wiring
+src/machine.js      the machine model and its moving parts
+src/prizes.js       the eight prize objects
+src/physics.js      the small pile solver
+src/textures.js     canvas textures: marquee, tags, display, print
+src/projects.js     placeholder project data
+src/style.css       layout, type, dialog, responsive rules
+```

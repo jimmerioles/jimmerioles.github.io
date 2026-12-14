@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0b09" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>The Zoetrope — Cover Study</title>
+    <meta
+      name="description"
+      content="A zoetrope for a portfolio. Spin the drum, catch a frame, and follow it into the work."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=DM+Mono:wght@400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#index">Skip to the index</a>
+
+    <canvas
+      id="stage"
+      aria-label="A brass and walnut zoetrope. Drag to spin the drum, or use the left and right arrow keys. Press Enter to draw a card."
+    >
+      <p>
+        A zoetrope with twenty-four frames. Drag to spin, or use the arrow keys. The full index
+        is below.
+      </p>
+    </canvas>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="loading" id="loading">
+      <span class="loading__ring" aria-hidden="true"></span>
+      <span class="loading__label mono">Winding the drum</span>
+    </div>
+
+    <div class="fallback" id="fallback" hidden>
+      <p class="mono">WebGL is unavailable</p>
+      <p>The cover is a 3D zoetrope. The work is still here.</p>
+      <a class="mono" href="#index">Go to the index ↓</a>
+    </div>
+
+    <header class="masthead">
+      <a class="wordmark" href="#top">
+        <span class="wordmark__dot" aria-hidden="true"></span>
+        <span>The Zoetrope</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#index">Index</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="masthead__note mono">Cover study / 03</p>
+    </header>
+
+    <main class="cover" id="top">
+      <div class="cover__copy">
+        <p class="kicker mono">Selected work / 2026</p>
+        <h1>See the work<br /><em>in motion.</em></h1>
+        <p class="lede">
+          A zoetrope for a portfolio. Spin the drum, catch a frame, and follow it into the work.
+        </p>
+        <div class="cover__actions">
+          <button class="btn btn--primary" id="spin" type="button">
+            <span>Spin the drum</span>
+            <span class="btn__icon" aria-hidden="true">↻</span>
+          </button>
+          <a class="link mono" href="#index">Skip to the index <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="stage-ui">
+        <div class="reel-plate">
+          <span class="reel-plate__label mono" id="reel-label">Reel 01</span>
+          <span class="reel-plate__name" id="reel-name">The Runner</span>
+          <span class="reel-plate__meta mono" id="reel-meta">24 frames / motion study</span>
+        </div>
+
+        <div class="frame-readout">
+          <span class="mono">Frame</span>
+          <span class="frame-readout__value" id="frame-value">01</span>
+          <span class="mono">/ 24</span>
+        </div>
+
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+
+      <div
+        class="drag-surface"
+        id="drag-surface"
+        tabindex="0"
+        role="application"
+        aria-label="Zoetrope control. Drag left or right to spin the drum. Use the left and right arrow keys. Press Enter to draw a card."
+      ></div>
+    </main>
+
+    <footer class="controls">
+      <div class="controls__group">
+        <span class="mono controls__label">Spin</span>
+        <span class="controls__value">drag / ← →</span>
+      </div>
+      <div class="controls__group">
+        <span class="mono controls__label">Catch</span>
+        <span class="controls__value">slow the drum</span>
+      </div>
+      <div class="controls__actions">
+        <button class="action mono" id="reel" type="button">Change reel</button>
+        <button class="action mono" id="draw" type="button">Draw a card</button>
+        <button class="action mono" id="sound" type="button" aria-pressed="false">Sound off</button>
+        <a class="action action--primary mono" href="#index">Enter the work <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+
+    <dialog class="card" id="card" aria-labelledby="card-title">
+      <div class="card__inner">
+        <div class="card__top">
+          <span class="mono" id="card-kicker">Case study / 01</span>
+          <button class="card__close" id="card-close" type="button" aria-label="Close the card">
+            ×
+          </button>
+        </div>
+
+        <div class="card__stamp" aria-hidden="true">
+          <span>SELECTED</span>
+          <span>2026</span>
+        </div>
+
+        <h2 class="card__title" id="card-title">Aperture</h2>
+        <p class="card__meta mono" id="card-meta">2026 / Product</p>
+        <p class="card__blurb" id="card-blurb"></p>
+        <ul class="card__tags" id="card-tags"></ul>
+
+        <div class="card__actions">
+          <a class="card__link" id="card-link" href="#index">View in the index <span aria-hidden="true">↗</span></a>
+          <button class="card__back mono" id="card-back" type="button">Back to the drum</button>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="index" id="index" aria-labelledby="index-title">
+      <div class="index__head">
+        <div>
+          <p class="kicker mono">The index</p>
+          <h2 id="index-title">Six projects,<br /><em>one thread.</em></h2>
+        </div>
+        <p class="index__note mono">2024 / 2026</p>
+      </div>
+
+      <div class="index__grid">
+        <article class="index__item" id="project-aperture">
+          <div class="index__top"><span class="mono">01</span><span class="mono">2026</span></div>
+          <h3>Aperture</h3>
+          <p class="index__discipline mono">Product / AI</p>
+          <p class="index__blurb">
+            A product surface for a camera that reads the room. Interface, motion, and a little
+            machine vision.
+          </p>
+          <ul class="index__tags"><li>Product</li><li>AI</li><li>Interface</li></ul>
+          <button class="index__open mono" type="button" data-project="aperture">
+            Open case study <span aria-hidden="true">↗</span>
+          </button>
+        </article>
+
+        <article class="index__item" id="project-northline">
+          <div class="index__top"><span class="mono">02</span><span class="mono">2026</span></div>
+          <h3>Northline</h3>
+          <p class="index__discipline mono">Platform</p>
+          <p class="index__blurb">
+            A platform for field teams who work without a signal. Offline-first, map-first, calm.
+          </p>
+          <ul class="index__tags"><li>Platform</li><li>Offline</li><li>Maps</li></ul>
+          <button class="index__open mono" type="button" data-project="northline">
+            Open case study <span aria-hidden="true">↗</span>
+          </button>
+        </article>
+
+        <article class="index__item" id="project-halcyon">
+          <div class="index__top"><span class="mono">03</span><span class="mono">2025</span></div>
+          <h3>Halcyon</h3>
+          <p class="index__discipline mono">Brand / Web</p>
+          <p class="index__blurb">
+            A brand and site for a small studio with a long memory. Type, light, and a slow reveal.
+          </p>
+          <ul class="index__tags"><li>Brand</li><li>WebGL</li><li>Identity</li></ul>
+          <button class="index__open mono" type="button" data-project="halcyon">
+            Open case study <span aria-hidden="true">↗</span>
+          </button>
+        </article>
+
+        <article class="index__item" id="project-fieldwork">
+          <div class="index__top"><span class="mono">04</span><span class="mono">2025</span></div>
+          <h3>Fieldwork</h3>
+          <p class="index__discipline mono">Editorial</p>
+          <p class="index__blurb">
+            An editorial system for a research practice. Notes, plates, and a search that behaves.
+          </p>
+          <ul class="index__tags"><li>Editorial</li><li>CMS</li><li>Search</li></ul>
+          <button class="index__open mono" type="button" data-project="fieldwork">
+            Open case study <span aria-hidden="true">↗</span>
+          </button>
+        </article>
+
+        <article class="index__item" id="project-relay">
+          <div class="index__top"><span class="mono">05</span><span class="mono">2024</span></div>
+          <h3>Relay</h3>
+          <p class="index__discipline mono">Tooling</p>
+          <p class="index__blurb">
+            A developer tool for handing work between agents. Legible state, small surface.
+          </p>
+          <ul class="index__tags"><li>Tooling</li><li>DX</li><li>Agents</li></ul>
+          <button class="index__open mono" type="button" data-project="relay">
+            Open case study <span aria-hidden="true">↗</span>
+          </button>
+        </article>
+
+        <article class="index__item" id="project-monument">
+          <div class="index__top"><span class="mono">06</span><span class="mono">2024</span></div>
+          <h3>Monument</h3>
+          <p class="index__discipline mono">Archive</p>
+          <p class="index__blurb">
+            An archive of a building that no longer exists. Photogrammetry, memory, and a browser.
+          </p>
+          <ul class="index__tags"><li>Archive</li><li>3D</li><li>Memory</li></ul>
+          <button class="index__open mono" type="button" data-project="monument">
+            Open case study <span aria-hidden="true">↗</span>
+          </button>
+        </article>
+      </div>
+
+      <div class="about" id="about">
+        <p class="kicker mono">About the study</p>
+        <p class="about__copy">
+          The zoetrope is the first moving image: a ring of stills, a shutter, and a viewer willing
+          to spin it. This cover treats a portfolio the same way. Twenty-four frames, one drum, and
+          a door into the work.
+        </p>
+        <p class="about__fine mono">
+          Built with three.js r187. No framework. No models. Sound off by default.
+        </p>
+      </div>
+
+      <footer class="colophon" id="contact">
+        <p class="mono">The Zoetrope / A cover study</p>
+        <p class="mono">Available for select work</p>
+        <a class="mono" href="#top">Back to the top ↑</a>
+      </footer>
+    </section>
+
+    <noscript>
+      <div class="noscript">
+        <p class="mono">This cover uses JavaScript and WebGL.</p>
+        <p>The index above is the work. Everything is readable without the drum.</p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
