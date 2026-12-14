@@ -50,7 +50,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -85,16 +85,6 @@ scene.add(hemisphere);
 
 const key = new THREE.DirectionalLight(0xffffff, 2.25);
 key.position.set(3.6, 6.2, 4.6);
-key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
-key.shadow.camera.left = -3;
-key.shadow.camera.right = 3;
-key.shadow.camera.top = 4;
-key.shadow.camera.bottom = -2;
-key.shadow.camera.near = 0.5;
-key.shadow.camera.far = 16;
-key.shadow.bias = -0.0004;
-key.shadow.normalBias = 0.02;
 key.target.position.set(0.55, 1, 0);
 scene.add(key, key.target);
 
@@ -106,15 +96,6 @@ const rim = new THREE.DirectionalLight(0xffffff, 1.0);
 rim.position.set(0, 3.8, -4.5);
 scene.add(rim);
 
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(20, 20),
-  new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.24 }),
-);
-floor.rotation.x = -Math.PI / 2;
-floor.position.y = 0.001;
-floor.receiveShadow = true;
-scene.add(floor);
-
 const noiseTexture = makeNoiseTexture();
 const shadowTexture = makeShadowTexture();
 
@@ -122,12 +103,14 @@ const machine = createMachine({ noiseTexture });
 machine.group.position.set(0.55, 0, 0);
 scene.add(machine.group);
 
+// Soft studio contact shadow. The machine is lit by the key, fill, and rim,
+// while its interior spotlight handles real shadows inside the case.
 const contactShadow = new THREE.Mesh(
-  new THREE.PlaneGeometry(2.9, 2.15),
+  new THREE.PlaneGeometry(2.7, 1.95),
   new THREE.MeshBasicMaterial({
     map: shadowTexture,
     transparent: true,
-    opacity: 0.52,
+    opacity: 0.42,
     depthWrite: false,
   }),
 );

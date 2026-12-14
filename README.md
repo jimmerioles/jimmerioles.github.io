@@ -83,7 +83,8 @@ white. The machine is the only thing with weight.
   seven-segment display.
 - One transmissive front glass panel for the case. The sides use a cheaper
   transparent material. This is the main GPU cost.
-- Pixel ratio capped at 2. Shadows at 2048. One directional shadow caster.
+- Pixel ratio capped at 2. One 1024 shadow-casting interior spotlight for the
+  prizes, plus a soft studio contact shadow under the cabinet.
 - `prefers-reduced-motion` disables the camera float and shortens transitions.
 - Native `<dialog>`, real buttons, and real links so the content is never trapped
   in the canvas.
