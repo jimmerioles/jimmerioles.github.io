@@ -52,8 +52,8 @@ printed front are the only places where the machine raises its voice. The prizes
 are soft, collectible, and colour-coded so the pile reads as a set.
 
 The cover is designed as a poster: large editorial serif on the left, the object
-on the right, a small control block underneath, and a hairline grid over warm
-paper. The machine is the only thing with weight.
+on the right, a small control block underneath, and a hairline grid over clean
+white. The machine is the only thing with weight.
 
 ## How the interaction works
 
