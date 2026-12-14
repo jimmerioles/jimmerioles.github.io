@@ -24,8 +24,7 @@ npm run preview
 
 It began as a prototype built to answer one question: does the claw machine feel
 good enough to carry a cover? It now lives at the repository root as the base
-for the site. The other cover studies stay under `prototypes/` for reference,
-and the research lives in `docs/research/3d-landing-pages.md`.
+for the site, and the research lives in `docs/research/3d-landing-pages.md`.
 
 It includes:
 
