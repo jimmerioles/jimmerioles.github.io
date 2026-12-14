@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { createMachine } from './machine.js';
 import { createPrize } from './prizes.js';
 import { PrizePhysics } from './physics.js';
@@ -8,6 +9,8 @@ import { makeNoiseTexture, makeShadowTexture } from './textures.js';
 import { projects, totalProjects } from './projects.js';
 import { createStats } from './stats.js';
 import './style.css';
+
+RectAreaLightUniformsLib.init();
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const damp = (current, target, lambda, dt) => THREE.MathUtils.lerp(
@@ -598,10 +601,10 @@ function animate(timestamp) {
     machine.parts.beacon.scale.setScalar(1 + Math.sin(now * 2.1) * 0.06);
   }
   if (machine.parts.interiorLight) {
-    machine.parts.interiorLight.intensity = 4.8 + Math.sin(now * 1.7) * 0.1;
+    machine.parts.interiorLight.intensity = 1.6 + Math.sin(now * 1.7) * 0.04;
   }
-  if (machine.parts.marqueeLight) {
-    machine.parts.marqueeLight.intensity = 2.0 + Math.sin(now * 1.3) * 0.05;
+  if (machine.parts.interiorFill) {
+    machine.parts.interiorFill.intensity = 12 + Math.sin(now * 1.3) * 0.15;
   }
 
   renderer.render(scene, camera);

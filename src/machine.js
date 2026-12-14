@@ -433,15 +433,25 @@ export function createMachine({ noiseTexture }) {
   lightStrip.position.set(0, 1.82, 0.22);
   group.add(lightStrip);
 
+  // The case is lit by a diffused strip along the top, like a real cabinet.
+  // The wider soft source produces long, believable reflections on the prizes
+  // instead of a single pinpoint highlight.
+  const interiorFill = new THREE.RectAreaLight(0xf8fbff, 12, 1.05, 0.2);
+  interiorFill.position.set(0, 1.81, 0.2);
+  interiorFill.lookAt(0, glassBottom, 0.1);
+  group.add(interiorFill);
+
+  // A weaker, shadow-casting spot adds grounding without becoming the main
+  // reflection on glossy objects.
   const interiorLight = new THREE.SpotLight(
     0xf7faff,
-    4.8,
+    1.6,
     2.4,
     Math.PI / 3,
-    0.55,
+    0.8,
     2,
   );
-  interiorLight.position.set(0, 1.74, 0.12);
+  interiorLight.position.set(0, 1.76, 0.16);
   interiorLight.target.position.set(0, glassBottom, 0);
   interiorLight.castShadow = true;
   interiorLight.shadow.mapSize.set(1024, 1024);
@@ -579,10 +589,6 @@ export function createMachine({ noiseTexture }) {
     group.add(bracket);
   }
 
-  const marqueeLight = new THREE.PointLight(0xffffff, 2.0, 1.6, 2);
-  marqueeLight.position.set(0, 1.98, 0.34);
-  group.add(marqueeLight);
-
   const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), led);
   beacon.position.set(0.62, 2.16, 0.06);
   group.add(beacon);
@@ -606,7 +612,7 @@ export function createMachine({ noiseTexture }) {
       flapPivot,
       displayMaterial,
       interiorLight,
-      marqueeLight,
+      interiorFill,
       beacon,
     },
     setClaw(x, z) {
@@ -645,8 +651,8 @@ export function createMachine({ noiseTexture }) {
       displayTexture = next;
     },
     setPower(on) {
-      interiorLight.intensity = on ? 4.8 : 0;
-      marqueeLight.intensity = on ? 2.0 : 0;
+      interiorLight.intensity = on ? 1.6 : 0;
+      interiorFill.intensity = on ? 12 : 0;
     },
     floorY: glassBottom + 0.001,
   };
