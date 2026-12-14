@@ -20,7 +20,6 @@ const dragSurface = document.getElementById('drag-surface');
 const dropButton = document.getElementById('drop-button');
 const counterValue = document.getElementById('counter-value');
 const counterDots = document.getElementById('counter-dots');
-const indexGrid = document.getElementById('index-grid');
 const prizeDialog = document.getElementById('prize-dialog');
 const prizeCard = prizeDialog.querySelector('.prize-card');
 const prizeNumber = document.getElementById('prize-number');
@@ -259,31 +258,6 @@ function updateCounter() {
   } else {
     dropButton.querySelector('.drop-button__text').textContent = 'Press to drop';
     dropButton.querySelector('.drop-button__arrow').textContent = '↓';
-  }
-}
-
-function renderIndex() {
-  for (const project of projects) {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'project-card';
-    card.setAttribute('aria-label', `Open ${project.title} case study`);
-    card.innerHTML = `
-      <span class="project-card__top">
-        <span class="project-card__number">${project.number} / ${project.tags[0]}</span>
-        <span class="project-card__swatch" style="background:${project.color}"></span>
-      </span>
-      <span class="project-card__title">${project.title}</span>
-      <span class="project-card__blurb">${project.blurb}</span>
-      <span class="project-card__tags">
-        ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
-      </span>
-    `;
-    card.addEventListener('click', () => {
-      if (state === 'dropping') return;
-      showPrize(project);
-    });
-    indexGrid.appendChild(card);
   }
 }
 
@@ -683,7 +657,6 @@ function animate(timestamp) {
 }
 
 renderDots();
-renderIndex();
 updateCounter();
 dropButton.disabled = true;
 

@@ -41,7 +41,7 @@ It includes:
 - A native `<dialog>` prize card with the project title, blurb, tags, link, and
   a replay action.
 - A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
-- A reduced-motion path and a complete no-canvas index below the fold.
+- A reduced-motion path.
 - A responsive layout: two-column poster on desktop, stacked cover on mobile
   with a bottom drop control.
 
@@ -85,8 +85,8 @@ paper. The machine is the only thing with weight.
   transparent material. This is the main GPU cost.
 - Pixel ratio capped at 2. Shadows at 2048. One directional shadow caster.
 - `prefers-reduced-motion` disables the camera float and shortens transitions.
-- Native `<dialog>`, real buttons, real links, and a full index below the fold so
-  the content is never trapped in the canvas.
+- Native `<dialog>`, real buttons, and real links so the content is never trapped
+  in the canvas.
 
 ## What the next pass needs
 
@@ -104,7 +104,7 @@ paper. The machine is the only thing with weight.
 ## Files
 
 ```
-index.html          page structure, copy, dialog, index
+index.html          page structure, copy, dialog
 src/main.js         renderer, scene, camera, input, sequence, UI wiring
 src/machine.js      the machine model and its moving parts
 src/prizes.js       the eight prize objects
