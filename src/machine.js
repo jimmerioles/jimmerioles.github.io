@@ -626,7 +626,9 @@ export function createMachine({ noiseTexture }) {
       }
     },
     setJoystick(x, z) {
-      joystick.rotation.z = THREE.MathUtils.lerp(joystick.rotation.z, x, 0.15);
+      // Positive rotation around Z leans the stick toward -X, so invert the
+      // horizontal offset to make it lean in the claw's travel direction.
+      joystick.rotation.z = THREE.MathUtils.lerp(joystick.rotation.z, -x, 0.15);
       joystick.rotation.x = THREE.MathUtils.lerp(joystick.rotation.x, z, 0.15);
     },
     pressButton(down) {
