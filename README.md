@@ -1,6 +1,6 @@
 # The Claw
 
-A working cover-page prototype: a precision-built claw machine for a portfolio.
+The project base for the portfolio cover: a precision-built claw machine.
 Eight objects, eight projects. Drag to aim, press to drop, and whatever comes
 out is yours.
 
@@ -22,8 +22,10 @@ npm run preview
 
 ## What is here
 
-This is a vertical slice, not the final site. It is built to answer one question:
-does the claw machine feel good enough to carry a cover?
+It began as a prototype built to answer one question: does the claw machine feel
+good enough to carry a cover? It now lives at the repository root as the base
+for the site. The other cover studies stay under `prototypes/` for reference,
+and the research lives in `docs/research/3d-landing-pages.md`.
 
 It includes:
 
