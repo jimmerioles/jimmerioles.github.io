@@ -50,7 +50,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -612,10 +612,10 @@ function animate(timestamp) {
     machine.parts.beacon.scale.setScalar(1 + Math.sin(now * 2.1) * 0.06);
   }
   if (machine.parts.interiorLight) {
-    machine.parts.interiorLight.intensity = 5.2 + Math.sin(now * 1.7) * 0.1;
+    machine.parts.interiorLight.intensity = 4.8 + Math.sin(now * 1.7) * 0.1;
   }
   if (machine.parts.marqueeLight) {
-    machine.parts.marqueeLight.intensity = 2.2 + Math.sin(now * 1.3) * 0.05;
+    machine.parts.marqueeLight.intensity = 2.0 + Math.sin(now * 1.3) * 0.05;
   }
 
   renderer.render(scene, camera);

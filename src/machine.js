@@ -433,9 +433,23 @@ export function createMachine({ noiseTexture }) {
   lightStrip.position.set(0, 1.82, 0.22);
   group.add(lightStrip);
 
-  const interiorLight = new THREE.PointLight(0xf7faff, 4.8, 2.4, 2);
+  const interiorLight = new THREE.SpotLight(
+    0xf7faff,
+    4.8,
+    2.4,
+    Math.PI / 3,
+    0.55,
+    2,
+  );
   interiorLight.position.set(0, 1.74, 0.12);
-  group.add(interiorLight);
+  interiorLight.target.position.set(0, glassBottom, 0);
+  interiorLight.castShadow = true;
+  interiorLight.shadow.mapSize.set(1024, 1024);
+  interiorLight.shadow.camera.near = 0.2;
+  interiorLight.shadow.camera.far = 2.4;
+  interiorLight.shadow.bias = -0.0004;
+  interiorLight.shadow.normalBias = 0.01;
+  group.add(interiorLight, interiorLight.target);
 
   // -------------------------------------------------------------------------
   // Gantry and claw

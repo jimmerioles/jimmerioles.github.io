@@ -75,7 +75,7 @@ function makeGeometry(shape) {
   }
 }
 
-function addDetails(group, project, material) {
+function addDetails(group, project) {
   const cream = new THREE.MeshStandardMaterial({
     color: 0xf5f5f5,
     roughness: 0.7,
@@ -176,21 +176,6 @@ function addDetails(group, project, material) {
   string.rotation.x = 0.4;
   group.add(string);
 
-  // Give every prize a soft contact ring so the pile reads even in shadow.
-  const halo = new THREE.Mesh(
-    new THREE.CircleGeometry(0.14, 24),
-    new THREE.MeshBasicMaterial({
-      color: 0x000000,
-      transparent: true,
-      opacity: 0.06,
-      depthWrite: false,
-    }),
-  );
-  halo.rotation.x = -Math.PI / 2;
-  halo.position.y = -0.12;
-  group.add(halo);
-
-  return material;
 }
 
 export function createPrize(project, { noiseTexture }) {
@@ -201,7 +186,7 @@ export function createPrize(project, { noiseTexture }) {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   group.add(mesh);
-  addDetails(group, project, material);
+  addDetails(group, project);
 
   let radius = 0.12;
   if (project.shape === 'cube') radius = 0.135;
