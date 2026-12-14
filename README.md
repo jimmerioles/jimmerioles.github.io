@@ -81,6 +81,8 @@ white. The machine is the only thing with weight.
 - Custom physics, not Rapier. Eight bodies in a box do not justify 3 MB of wasm.
 - Procedural geometry only. No GLB, no KTX2, no external textures. The next pass
   should introduce those only if real models earn their place.
+- Reflective prizes sample a live 128px or 256px cube probe of the actual case,
+  refreshed only while the claw or prize pile is moving.
 - Canvas textures for the marquee, prize tags, front print, label, sticker, and
   seven-segment display.
 - One transmissive front glass panel for the case. The sides use a cheaper

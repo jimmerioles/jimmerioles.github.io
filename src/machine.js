@@ -387,11 +387,14 @@ export function createMachine({ noiseTexture }) {
   backGlass.rotation.y = Math.PI;
   group.add(backGlass);
 
+  const glassPanels = [frontGlass, backGlass];
+
   for (const side of [-1, 1]) {
     const sidePanel = plane(0.9, glassTop - glassBottom, sideGlass);
     sidePanel.position.set(side * 0.665, (glassTop + glassBottom) / 2, 0);
     sidePanel.rotation.y = (side * Math.PI) / 2;
     group.add(sidePanel);
+    glassPanels.push(sidePanel);
   }
 
   // No opaque back panel: the case stays transparent so the page grid and
@@ -613,6 +616,7 @@ export function createMachine({ noiseTexture }) {
       displayMaterial,
       interiorLight,
       interiorFill,
+      glassPanels,
       beacon,
     },
     setClaw(x, z) {

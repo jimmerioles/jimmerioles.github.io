@@ -7,10 +7,10 @@ function makeMaterial(project, noiseTexture) {
 
   if (project.shape === 'sphere') {
     return new THREE.MeshStandardMaterial({
-      color: 0xffffff,
+      color: 0xc6ced8,
       metalness: 1,
-      roughness: 0.1,
-      envMapIntensity: 1.5,
+      roughness: 0.14,
+      envMapIntensity: 1.2,
     });
   }
 

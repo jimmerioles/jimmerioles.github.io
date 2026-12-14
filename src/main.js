@@ -182,6 +182,73 @@ const prizeEntries = projects.map((project, index) => {
   return { prize, body };
 });
 
+// A tiny interior reflection probe. A perfect metallic sphere cannot show
+// movement from its own rotation, so the reflective prizes sample the actual
+// claw, gantry, and light strip instead of the static room environment.
+const reflectionTarget = new THREE.WebGLCubeRenderTarget(coarsePointer ? 128 : 256, {
+  type: THREE.HalfFloatType,
+  generateMipmaps: true,
+  minFilter: THREE.LinearMipmapLinearFilter,
+});
+const reflectionCamera = new THREE.CubeCamera(0.05, 5, reflectionTarget);
+reflectionCamera.position.set(0, 1.45, 0.18);
+machine.group.add(reflectionCamera);
+
+for (const { prize } of prizeEntries) {
+  prize.group.traverse((child) => {
+    if (!child.isMesh || !child.material) return;
+    const materials = Array.isArray(child.material) ? child.material : [child.material];
+    for (const material of materials) {
+      if (!material || (!material.isMeshStandardMaterial && !material.isMeshPhysicalMaterial)) {
+        continue;
+      }
+      if (material.metalness < 0.2 && !material.transmission) continue;
+      material.envMap = reflectionTarget.texture;
+      material.envMapIntensity = Math.max(material.envMapIntensity ?? 0, 1.2);
+      material.needsUpdate = true;
+    }
+  });
+}
+
+// Capture the studio room once so chrome prizes keep some contrast even when
+// the case is very brightly lit.
+const reflectionRoom = new RoomEnvironment();
+const reflectionBackgroundTarget = new THREE.WebGLCubeRenderTarget(256);
+const reflectionBackgroundCamera = new THREE.CubeCamera(
+  0.1,
+  100,
+  reflectionBackgroundTarget,
+);
+reflectionBackgroundCamera.update(renderer, reflectionRoom);
+reflectionRoom.dispose?.();
+const reflectionBackground = reflectionBackgroundTarget.texture;
+
+let reflectionDirty = true;
+let lastReflectionAt = 0;
+const reflectionInterval = coarsePointer ? 180 : 90;
+
+function updateReflections(now) {
+  if (!reflectionDirty || now - lastReflectionAt < reflectionInterval) return;
+
+  reflectionDirty = false;
+  lastReflectionAt = now;
+
+  const previousBackground = scene.background;
+  const shadowAutoUpdate = renderer.shadowMap.autoUpdate;
+  const glassPanels = machine.parts.glassPanels ?? [];
+
+  scene.background = reflectionBackground;
+  renderer.shadowMap.autoUpdate = false;
+  for (const panel of glassPanels) panel.visible = false;
+
+  machine.group.updateMatrixWorld(true);
+  reflectionCamera.update(renderer, scene);
+
+  for (const panel of glassPanels) panel.visible = true;
+  renderer.shadowMap.autoUpdate = shadowAutoUpdate;
+  scene.background = previousBackground;
+}
+
 // Soft floor shadows under the pile. Unlike the old halo, these stay flat on
 // the floor and never rotate with the prize.
 const prizeShadowGeometry = new THREE.PlaneGeometry(0.42, 0.42);
@@ -207,6 +274,7 @@ const prizeShadows = prizeEntries.map(({ body }) => {
 // -----------------------------------------------------------------------------
 
 const claw = { x: 0.38, z: -0.22, cable: 0.34, open: 1 };
+const reflectionClaw = { x: claw.x, z: claw.z, cable: claw.cable, open: claw.open };
 let targetX = 0;
 let targetZ = 0;
 let state = 'intro';
@@ -625,6 +693,24 @@ function animate(timestamp) {
     const baseScale = 0.9 + body.radius * 1.4;
     shadow.scale.setScalar(baseScale * (1 + (1 - closeness) * 0.8));
   }
+
+  const clawMoved =
+    Math.abs(claw.x - reflectionClaw.x) > 0.0005 ||
+    Math.abs(claw.z - reflectionClaw.z) > 0.0005 ||
+    Math.abs(claw.cable - reflectionClaw.cable) > 0.0005 ||
+    Math.abs(claw.open - reflectionClaw.open) > 0.001;
+  const prizesMoving = prizeEntries.some(
+    ({ body }) =>
+      !body.removed && (body.held || !body.asleep || body.vel.lengthSq() > 0.0001),
+  );
+
+  reflectionClaw.x = claw.x;
+  reflectionClaw.z = claw.z;
+  reflectionClaw.cable = claw.cable;
+  reflectionClaw.open = claw.open;
+
+  if (clawMoved || prizesMoving || state !== 'ready') reflectionDirty = true;
+  updateReflections(performance.now());
 
   const floatX = isMobile || reducedMotion ? 0 : pointer.x * 0.12;
   const floatY = isMobile || reducedMotion ? 0 : pointer.y * 0.06;
