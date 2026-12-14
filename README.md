@@ -41,7 +41,7 @@ It includes:
   a replay action.
 - A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
 - A reduced-motion path.
-- A stats for nerds panel (footer link, `~`, or `?stats`) with frame pacing,
+- A toggleable right-edge stats rail (`~` or `?stats`) with frame pacing,
   renderer counters, page vitals, transfer weight, and device details.
 - A responsive layout: two-column poster on desktop, stacked cover on mobile
   with a bottom drop control.

@@ -33,13 +33,13 @@ function getGpuName(gl) {
 }
 
 export function createStats({ renderer }) {
-  const dialog = byId('stats-dialog');
-  if (!dialog) return { sample() {} };
+  const panel = byId('stats-panel');
+  if (!panel) return { sample() {} };
 
   const trigger = byId('stats-toggle');
-  const closeButton = byId('stats-close');
   const chart = byId('stats-chart');
   const chartContext = chart?.getContext('2d');
+  let isOpen = false;
 
   const refs = {
     fps: byId('stats-fps'),
@@ -229,7 +229,7 @@ export function createStats({ renderer }) {
       pushHistory();
     }
 
-    if (dialog.open && now - lastPanelAt >= PANEL_INTERVAL) {
+    if (isOpen && now - lastPanelAt >= PANEL_INTERVAL) {
       lastPanelAt = now;
       computeFrameStats();
       updatePanel();
@@ -339,7 +339,7 @@ export function createStats({ renderer }) {
     const targetY = yFor(targetFps);
     context.save();
     context.setLineDash([3, 4]);
-    context.strokeStyle = 'rgba(23, 22, 16, 0.18)';
+    context.strokeStyle = 'rgba(255, 255, 255, 0.22)';
     context.lineWidth = 1;
     context.beginPath();
     context.moveTo(padding, targetY);
@@ -358,13 +358,13 @@ export function createStats({ renderer }) {
     context.lineWidth = 1.5;
     context.lineJoin = 'round';
     context.lineCap = 'round';
-    context.strokeStyle = '#171610';
+    context.strokeStyle = '#ffffff';
     context.stroke();
 
     context.lineTo(padding + plotWidth, padding + plotHeight);
     context.lineTo(padding, padding + plotHeight);
     context.closePath();
-    context.fillStyle = 'rgba(23, 22, 16, 0.045)';
+    context.fillStyle = 'rgba(255, 255, 255, 0.06)';
     context.fill();
 
     const lastX = xFor(values.length - 1);
@@ -375,41 +375,40 @@ export function createStats({ renderer }) {
     context.fill();
   }
 
-  function open() {
-    if (dialog.open) return;
+  function setOpen(next) {
+    if (next === isOpen) return;
+    isOpen = next;
 
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
-    }
+    panel.classList.toggle('is-open', isOpen);
+    panel.setAttribute('aria-hidden', String(!isOpen));
+    trigger?.setAttribute('aria-expanded', String(isOpen));
 
-    trigger?.setAttribute('aria-expanded', 'true');
+    const label = trigger?.querySelector('.stats-tab__label');
+    if (label) label.textContent = isOpen ? 'Close' : 'Stats';
+
+    if (!isOpen) return;
+
     computeFrameStats();
     updatePanel();
     lastPanelAt = performance.now();
   }
 
-  function close() {
-    if (!dialog.open) return;
-    if (typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
+  function toggle() {
+    setOpen(!isOpen);
   }
 
-  trigger?.addEventListener('click', open);
-  closeButton?.addEventListener('click', close);
-
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) close();
-  });
-
-  dialog.addEventListener('close', () => {
-    trigger?.setAttribute('aria-expanded', 'false');
-    trigger?.focus({ preventScroll: true });
-  });
+  trigger?.addEventListener('click', toggle);
 
   window.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+    if (event.key === 'Escape' && isOpen) {
+      event.preventDefault();
+      setOpen(false);
+      trigger?.focus({ preventScroll: true });
+      return;
+    }
+
     if (event.key !== '`' && event.key !== '~') return;
 
     const active = document.activeElement;
@@ -424,12 +423,11 @@ export function createStats({ renderer }) {
     }
 
     event.preventDefault();
-    if (dialog.open) close();
-    else open();
+    toggle();
   });
 
   if (new URLSearchParams(window.location.search).has('stats')) {
-    requestAnimationFrame(open);
+    requestAnimationFrame(() => setOpen(true));
   }
 
   return { sample };
