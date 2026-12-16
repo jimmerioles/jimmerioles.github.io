@@ -52,10 +52,12 @@ export function makeMarqueeTexture() {
     ctx.fillStyle = '#111111';
     ctx.fillRect(0, 0, width, height);
 
-    const logoSize = 124;
-    const gap = 32;
+    const logoSize = 112;
+    const logoY = 18;
+    const gap = 30;
     const name = 'JIM MERIOLES';
-    ctx.font = '700 78px Georgia, "Times New Roman", serif';
+    ctx.letterSpacing = '0px';
+    ctx.font = '700 72px Georgia, "Times New Roman", serif';
     const nameWidth = ctx.measureText(name).width;
     const totalWidth = logoSize + gap + nameWidth;
     const startX = (width - totalWidth) / 2;
@@ -63,13 +65,19 @@ export function makeMarqueeTexture() {
     if (logo) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(logo, startX, (height - logoSize) / 2, logoSize, logoSize);
+      ctx.drawImage(logo, startX, logoY, logoSize, logoSize);
     }
 
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(name, startX + logoSize + gap, height / 2);
+    ctx.fillText(name, startX + logoSize + gap, 74);
+
+    ctx.letterSpacing = '2px';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+    ctx.font = '500 30px "DM Mono", ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER', width / 2, 166);
   }
 
   draw(null);
