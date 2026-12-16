@@ -63,11 +63,11 @@ export function makeMarqueeTexture() {
       ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
     }
 
-    ctx.letterSpacing = '0px';
+    ctx.letterSpacing = '1.5px';
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.font = '700 84px Georgia, "Times New Roman", serif';
+    ctx.font = '400 100px "Instrument Serif", Georgia, "Times New Roman", serif';
     ctx.fillText('JIM MERIOLES', textX, 77);
 
     ctx.letterSpacing = '2px';
@@ -85,6 +85,16 @@ export function makeMarqueeTexture() {
     texture.needsUpdate = true;
   };
   logo.src = `${import.meta.env.BASE_URL}logo-v1-2.svg`;
+
+  if (document.fonts?.load) {
+    Promise.all([
+      document.fonts.load('400 100px "Instrument Serif"'),
+      document.fonts.load('500 31px "DM Mono"'),
+    ]).then(() => {
+      draw(logo.complete ? logo : null);
+      texture.needsUpdate = true;
+    });
+  }
 
   return texture;
 }
