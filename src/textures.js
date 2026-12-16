@@ -41,44 +41,83 @@ export function makeShadowTexture() {
 }
 
 export function makeMarqueeTexture() {
-  const { canvas, ctx } = canvas2d(1024, 220);
-  ctx.fillStyle = '#111111';
-  ctx.fillRect(0, 0, 1024, 220);
-
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(18, 18, 988, 184);
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '700 104px Georgia, "Times New Roman", serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('THE CLAW', 512, 100);
-
-  ctx.fillStyle = '#d8442a';
-  ctx.beginPath();
-  ctx.arc(330, 164, 6, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
-  ctx.font = '500 24px "DM Mono", ui-monospace, monospace';
-  ctx.textAlign = 'left';
-  ctx.fillText('SELECTED WORK', 352, 170);
-
-  ctx.textAlign = 'right';
-  ctx.fillText('SERIES 01 / 2026', 908, 170);
-
-  // Faint scanlines, so the marquee reads as a lightbox rather than a flat image.
-  ctx.globalAlpha = 0.08;
-  ctx.fillStyle = '#000';
-  for (let y = 0; y < 220; y += 4) {
-    ctx.fillRect(0, y, 1024, 1);
-  }
-  ctx.globalAlpha = 1;
-
+  const width = 1300;
+  const height = 200;
+  const { canvas, ctx } = canvas2d(width, height);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = SRGB;
   texture.anisotropy = 8;
+
+  function draw(logo) {
+    const backlight = ctx.createRadialGradient(
+      width / 2,
+      height / 2,
+      30,
+      width / 2,
+      height / 2,
+      width * 0.56,
+    );
+    backlight.addColorStop(0, '#202020');
+    backlight.addColorStop(0.55, '#141414');
+    backlight.addColorStop(1, '#0c0c0c');
+    ctx.fillStyle = backlight;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(14, 14, width - 28, height - 28);
+
+    const logoSize = 124;
+    const logoY = 24;
+    const gap = 30;
+    const name = 'JIM MERIOLES';
+    ctx.font = '700 78px Georgia, "Times New Roman", serif';
+    const nameWidth = ctx.measureText(name).width;
+    const totalWidth = logoSize + gap + nameWidth;
+    const startX = (width - totalWidth) / 2;
+
+    if (logo) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(logo, startX, logoY, logoSize, logoSize);
+    }
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(name, startX + logoSize + gap, 86);
+
+    ctx.fillStyle = '#d8442a';
+    ctx.beginPath();
+    ctx.arc(92, 170, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+    ctx.font = '500 20px "DM Mono", ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('SELECTED WORK', 108, 171);
+    ctx.textAlign = 'right';
+    ctx.fillText('SERIES 01 / 2026', width - 92, 171);
+
+    // Faint scanlines, so the marquee reads as a lightbox rather than a flat image.
+    ctx.globalAlpha = 0.06;
+    ctx.fillStyle = '#000';
+    for (let y = 0; y < height; y += 4) {
+      ctx.fillRect(0, y, width, 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  draw(null);
+
+  const logo = new Image();
+  logo.decoding = 'async';
+  logo.onload = () => {
+    draw(logo);
+    texture.needsUpdate = true;
+  };
+  logo.src = `${import.meta.env.BASE_URL}logo-v1-2.svg`;
+
   return texture;
 }
 

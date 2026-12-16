@@ -51,8 +51,9 @@ It includes:
 The machine is treated as a piece of furniture, not a carnival prop. Clean white
 cabinet, black frame, brushed aluminium, clear neutral glass, one red accent. The
 marquee and the printed front are the only places where the machine raises its
-voice. The prizes are soft, collectible, and colour-coded so the pile reads as a
-set.
+voice. The marquee carries the Jim Merioles v1.2 monogram in white on black,
+keeping the logo monochrome and the red accent for the hardware. The prizes are
+soft, collectible, and colour-coded so the pile reads as a set.
 
 The cover is designed as a poster: large editorial serif on the left, the object
 on the right, a small control block underneath, and a hairline grid over clean
