@@ -53,9 +53,22 @@ export function makeMarqueeTexture() {
     ctx.fillRect(0, 0, width, height);
 
     const logoSize = 144;
-    const logoX = 30;
     const logoY = 28;
-    const textX = logoX + logoSize + 36;
+    const gap = 36;
+    const name = 'JIM MERIOLES';
+    const role = 'SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER';
+
+    ctx.letterSpacing = '0.5px';
+    ctx.font = '500 70px "DM Mono", ui-monospace, monospace';
+    const nameWidth = ctx.measureText(name).width;
+
+    ctx.letterSpacing = '2px';
+    ctx.font = '400 30px "DM Mono", ui-monospace, monospace';
+    const roleWidth = ctx.measureText(role).width;
+
+    const contentWidth = logoSize + gap + Math.max(nameWidth, roleWidth);
+    const logoX = (width - contentWidth) / 2;
+    const textX = logoX + logoSize + gap;
 
     if (logo) {
       ctx.imageSmoothingEnabled = true;
@@ -63,17 +76,17 @@ export function makeMarqueeTexture() {
       ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
     }
 
-    ctx.letterSpacing = '0.5px';
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
+    ctx.letterSpacing = '0.5px';
     ctx.font = '500 70px "DM Mono", ui-monospace, monospace';
-    ctx.fillText('JIM MERIOLES', textX, 77);
+    ctx.fillText(name, textX, 77);
 
     ctx.letterSpacing = '2px';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
     ctx.font = '400 30px "DM Mono", ui-monospace, monospace';
-    ctx.fillText('SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER', textX, 136);
+    ctx.fillText(role, textX, 136);
   }
 
   draw(null);
