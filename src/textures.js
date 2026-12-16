@@ -52,32 +52,28 @@ export function makeMarqueeTexture() {
     ctx.fillStyle = '#111111';
     ctx.fillRect(0, 0, width, height);
 
-    const logoSize = 112;
-    const logoY = 18;
-    const gap = 30;
-    const name = 'JIM MERIOLES';
-    ctx.letterSpacing = '0px';
-    ctx.font = '700 72px Georgia, "Times New Roman", serif';
-    const nameWidth = ctx.measureText(name).width;
-    const totalWidth = logoSize + gap + nameWidth;
-    const startX = (width - totalWidth) / 2;
+    const logoSize = 176;
+    const logoX = 24;
+    const logoY = 12;
+    const textX = logoX + logoSize + 36;
 
     if (logo) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(logo, startX, logoY, logoSize, logoSize);
+      ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
     }
 
+    ctx.letterSpacing = '0px';
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(name, startX + logoSize + gap, 74);
+    ctx.font = '700 84px Georgia, "Times New Roman", serif';
+    ctx.fillText('JIM MERIOLES', textX, 76);
 
     ctx.letterSpacing = '2px';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
-    ctx.font = '500 30px "DM Mono", ui-monospace, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER', width / 2, 166);
+    ctx.font = '500 31px "DM Mono", ui-monospace, monospace';
+    ctx.fillText('SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER', textX, 142);
   }
 
   draw(null);
