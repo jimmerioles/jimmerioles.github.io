@@ -63,17 +63,17 @@ export function makeMarqueeTexture() {
       ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
     }
 
-    ctx.letterSpacing = '1.5px';
+    ctx.letterSpacing = '0.5px';
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.font = '400 100px "Instrument Serif", Georgia, "Times New Roman", serif';
+    ctx.font = '500 70px "DM Mono", ui-monospace, monospace';
     ctx.fillText('JIM MERIOLES', textX, 77);
 
     ctx.letterSpacing = '2px';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
-    ctx.font = '500 31px "DM Mono", ui-monospace, monospace';
-    ctx.fillText('SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER', textX, 142);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+    ctx.font = '400 30px "DM Mono", ui-monospace, monospace';
+    ctx.fillText('SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER', textX, 136);
   }
 
   draw(null);
@@ -88,8 +88,8 @@ export function makeMarqueeTexture() {
 
   if (document.fonts?.load) {
     Promise.all([
-      document.fonts.load('400 100px "Instrument Serif"'),
-      document.fonts.load('500 31px "DM Mono"'),
+      document.fonts.load('500 70px "DM Mono"'),
+      document.fonts.load('400 30px "DM Mono"'),
     ]).then(() => {
       draw(logo.complete ? logo : null);
       texture.needsUpdate = true;
