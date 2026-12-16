@@ -52,9 +52,9 @@ export function makeMarqueeTexture() {
     ctx.fillStyle = '#111111';
     ctx.fillRect(0, 0, width, height);
 
-    const logoSize = 176;
-    const logoX = 24;
-    const logoY = 12;
+    const logoSize = 144;
+    const logoX = 30;
+    const logoY = 28;
     const textX = logoX + logoSize + 36;
 
     if (logo) {
@@ -68,7 +68,7 @@ export function makeMarqueeTexture() {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.font = '700 84px Georgia, "Times New Roman", serif';
-    ctx.fillText('JIM MERIOLES', textX, 76);
+    ctx.fillText('JIM MERIOLES', textX, 77);
 
     ctx.letterSpacing = '2px';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
