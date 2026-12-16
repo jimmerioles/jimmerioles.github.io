@@ -49,27 +49,11 @@ export function makeMarqueeTexture() {
   texture.anisotropy = 8;
 
   function draw(logo) {
-    const backlight = ctx.createRadialGradient(
-      width / 2,
-      height / 2,
-      30,
-      width / 2,
-      height / 2,
-      width * 0.56,
-    );
-    backlight.addColorStop(0, '#202020');
-    backlight.addColorStop(0.55, '#141414');
-    backlight.addColorStop(1, '#0c0c0c');
-    ctx.fillStyle = backlight;
+    ctx.fillStyle = '#111111';
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(14, 14, width - 28, height - 28);
-
     const logoSize = 124;
-    const logoY = 24;
-    const gap = 30;
+    const gap = 32;
     const name = 'JIM MERIOLES';
     ctx.font = '700 78px Georgia, "Times New Roman", serif';
     const nameWidth = ctx.measureText(name).width;
@@ -79,33 +63,13 @@ export function makeMarqueeTexture() {
     if (logo) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(logo, startX, logoY, logoSize, logoSize);
+      ctx.drawImage(logo, startX, (height - logoSize) / 2, logoSize, logoSize);
     }
 
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(name, startX + logoSize + gap, 86);
-
-    ctx.fillStyle = '#d8442a';
-    ctx.beginPath();
-    ctx.arc(92, 170, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
-    ctx.font = '500 20px "DM Mono", ui-monospace, monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText('SELECTED WORK', 108, 171);
-    ctx.textAlign = 'right';
-    ctx.fillText('SERIES 01 / 2026', width - 92, 171);
-
-    // Faint scanlines, so the marquee reads as a lightbox rather than a flat image.
-    ctx.globalAlpha = 0.06;
-    ctx.fillStyle = '#000';
-    for (let y = 0; y < height; y += 4) {
-      ctx.fillRect(0, y, width, 1);
-    }
-    ctx.globalAlpha = 1;
+    ctx.fillText(name, startX + logoSize + gap, height / 2);
   }
 
   draw(null);
