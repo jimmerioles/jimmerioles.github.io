@@ -22,6 +22,8 @@ const damp = (current, target, lambda, dt) => THREE.MathUtils.lerp(
 const stage = document.getElementById('stage');
 const heroCopy = document.querySelector('.hero__copy');
 const controls = document.querySelector('.controls');
+const masthead = document.querySelector('.masthead');
+const nav = document.querySelector('.nav');
 const dragSurface = document.getElementById('drag-surface');
 const dropButton = document.getElementById('drop-button');
 const counterValue = document.getElementById('counter-value');
@@ -619,20 +621,13 @@ for (const x of [-0.76, 0.76]) {
 
 const fitProjection = new THREE.Vector3();
 
-function fitMobileCamera(width, height) {
-  const copyBottom = heroCopy.getBoundingClientRect().bottom;
-  const controlsTop = controls.offsetTop;
-  const topGap = clamp(height * 0.022, 14, 22);
-  const bottomGap = clamp(height * 0.018, 10, 16);
-  const sideMargin = Math.max(14, width * 0.04);
-  const box = {
-    left: sideMargin,
-    right: width - sideMargin,
-    top: copyBottom + topGap,
-    bottom: controlsTop - bottomGap,
-  };
+const MOBILE_MIN_GAP = 24;
 
+function solveMobileCamera(width, height, box) {
   const fov = 30;
+  camera.fov = fov;
+  camera.updateProjectionMatrix();
+
   let tx = 0;
   let ty = 1.78;
   let tz = 0;
@@ -665,20 +660,9 @@ function fitMobileCamera(width, height) {
     return { minX, maxX, minY, maxY };
   }
 
-  if (box.bottom - box.top < 120) {
-    cameraGoal.x = 1.55;
-    cameraGoal.y = 2.7;
-    cameraGoal.z = 8.9;
-    cameraGoal.tx = 0;
-    cameraGoal.ty = 1.78;
-    cameraGoal.tz = 0;
-    camera.fov = fov;
-    return;
-  }
-
   const focal = (height / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
 
-  for (let i = 0; i < 8; i += 1) {
+  for (let i = 0; i < 10; i += 1) {
     const bounds = measure();
     const boundsWidth = Math.max(1, bounds.maxX - bounds.minX);
     const boundsHeight = Math.max(1, bounds.maxY - bounds.minY);
@@ -701,6 +685,7 @@ function fitMobileCamera(width, height) {
     ty += (targetY - centerY) / pixelsPerWorld;
   }
 
+  const bounds = measure();
   cameraGoal.x = tx + mobileViewDirection.x * distance;
   cameraGoal.y = ty + mobileViewDirection.y * distance;
   cameraGoal.z = tz + mobileViewDirection.z * distance;
@@ -708,6 +693,59 @@ function fitMobileCamera(width, height) {
   cameraGoal.ty = ty;
   cameraGoal.tz = tz;
   camera.fov = fov;
+
+  return bounds;
+}
+
+function fitMobileCamera(width, height) {
+  const copyStyle = getComputedStyle(heroCopy);
+  const currentPadding = parseFloat(copyStyle.paddingTop) || 0;
+  const copyHeight = heroCopy.getBoundingClientRect().height - currentPadding;
+  const navBottom = masthead.offsetTop + nav.offsetTop + nav.offsetHeight;
+  const controlsTop = controls.offsetTop;
+  const bottomGap = clamp(height * 0.018, 12, 16);
+  const sideMargin = Math.max(14, width * 0.04);
+  const available = controlsTop - bottomGap - navBottom - copyHeight;
+
+  const provisionalBox = {
+    left: sideMargin,
+    right: width - sideMargin,
+    top: navBottom + copyHeight + MOBILE_MIN_GAP * 2,
+    bottom: controlsTop - bottomGap,
+  };
+
+  if (available - MOBILE_MIN_GAP * 2 < 80) {
+    heroCopy.style.removeProperty('padding-top');
+    cameraGoal.x = 1.55;
+    cameraGoal.y = 2.7;
+    cameraGoal.z = 8.9;
+    cameraGoal.tx = 0;
+    cameraGoal.ty = 1.78;
+    cameraGoal.tz = 0;
+    camera.fov = 30;
+    return;
+  }
+
+  const provisionalBounds = solveMobileCamera(width, height, provisionalBox);
+  const provisionalHeight = provisionalBounds.maxY - provisionalBounds.minY;
+  const provisionalBoxHeight = provisionalBox.bottom - provisionalBox.top;
+
+  let gap = MOBILE_MIN_GAP;
+  if (provisionalHeight < provisionalBoxHeight - 0.5) {
+    gap = Math.max(MOBILE_MIN_GAP, (available - provisionalHeight) / 2);
+  }
+
+  const paddingTop = navBottom + gap;
+  if (Math.abs(paddingTop - currentPadding) > 0.2) {
+    heroCopy.style.paddingTop = `${paddingTop}px`;
+  }
+
+  solveMobileCamera(width, height, {
+    left: sideMargin,
+    right: width - sideMargin,
+    top: navBottom + copyHeight + gap * 2,
+    bottom: controlsTop - bottomGap,
+  });
 }
 
 function applyLayout() {
@@ -725,6 +763,7 @@ function applyLayout() {
     camera.updateProjectionMatrix();
     fitMobileCamera(width, height);
   } else if (isTablet) {
+    heroCopy.style.removeProperty('padding-top');
     machine.group.position.x = 0.35;
     contactShadow.position.x = 0.35;
     cameraGoal.x = 2.5;
@@ -735,6 +774,7 @@ function applyLayout() {
     cameraGoal.tz = 0;
     camera.fov = 28;
   } else {
+    heroCopy.style.removeProperty('padding-top');
     machine.group.position.x = 0.55;
     contactShadow.position.x = 0.55;
     cameraGoal.x = 2.8;
