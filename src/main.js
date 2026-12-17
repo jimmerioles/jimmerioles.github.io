@@ -808,6 +808,8 @@ applyLayout();
 // -----------------------------------------------------------------------------
 
 const timer = new THREE.Timer();
+let previousClawX = claw.x;
+let previousClawZ = claw.z;
 
 function animate(timestamp) {
   timer.update(timestamp);
@@ -824,9 +826,19 @@ function animate(timestamp) {
   machine.setClaw(claw.x, claw.z);
   machine.setCable(claw.cable);
   machine.setProngs(claw.open);
+
+  const clawVX = dt > 0 ? (claw.x - previousClawX) / dt : 0;
+  const clawVZ = dt > 0 ? (claw.z - previousClawZ) / dt : 0;
+  previousClawX = claw.x;
+  previousClawZ = claw.z;
+
   machine.setJoystick(
-    clamp((targetX - claw.x) * 2.2, -0.35, 0.35),
-    clamp((targetZ - claw.z) * 2.2, -0.35, 0.35),
+    state === 'ready'
+      ? clamp((targetX - claw.x) * 2.2, -0.35, 0.35)
+      : clamp(clawVX * 0.28, -0.35, 0.35),
+    state === 'ready'
+      ? clamp((targetZ - claw.z) * 2.2, -0.35, 0.35)
+      : clamp(clawVZ * 0.28, -0.35, 0.35),
   );
 
   if (heldBody) {
