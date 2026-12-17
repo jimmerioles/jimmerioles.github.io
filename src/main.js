@@ -20,6 +20,8 @@ const damp = (current, target, lambda, dt) => THREE.MathUtils.lerp(
 );
 
 const stage = document.getElementById('stage');
+const heroCopy = document.querySelector('.hero__copy');
+const controls = document.querySelector('.controls');
 const dragSurface = document.getElementById('drag-surface');
 const dropButton = document.getElementById('drop-button');
 const counterValue = document.getElementById('counter-value');
@@ -602,21 +604,126 @@ window.addEventListener('pointermove', (event) => {
 
 let isMobile = false;
 
-function applyLayout() {
-  const width = window.innerWidth;
-  isMobile = width <= 820;
-  const isTablet = width > 820 && width <= 1100;
+const mobileViewDirection = new THREE.Vector3(1.55, 0.92, 8.9);
+const mobileViewDistance = mobileViewDirection.length();
+mobileViewDirection.normalize();
 
-  if (isMobile) {
-    machine.group.position.x = 0;
-    contactShadow.position.x = 0;
+const machineFitPoints = [];
+for (const x of [-0.76, 0.76]) {
+  for (const y of [-0.02, 2.18]) {
+    for (const z of [-0.56, 0.56]) {
+      machineFitPoints.push(new THREE.Vector3(x, y, z));
+    }
+  }
+}
+
+const fitProjection = new THREE.Vector3();
+
+function fitMobileCamera(width, height) {
+  const copyBottom = heroCopy.getBoundingClientRect().bottom;
+  const controlsTop = controls.offsetTop;
+  const topGap = clamp(height * 0.022, 14, 22);
+  const bottomGap = clamp(height * 0.018, 10, 16);
+  const sideMargin = Math.max(14, width * 0.04);
+  const box = {
+    left: sideMargin,
+    right: width - sideMargin,
+    top: copyBottom + topGap,
+    bottom: controlsTop - bottomGap,
+  };
+
+  const fov = 30;
+  let tx = 0;
+  let ty = 1.78;
+  let tz = 0;
+  let distance = mobileViewDistance;
+
+  function measure() {
+    camera.position.set(
+      tx + mobileViewDirection.x * distance,
+      ty + mobileViewDirection.y * distance,
+      tz + mobileViewDirection.z * distance,
+    );
+    camera.lookAt(tx, ty, tz);
+    camera.updateMatrixWorld(true);
+
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+
+    for (const point of machineFitPoints) {
+      fitProjection.copy(point).project(camera);
+      const px = ((fitProjection.x + 1) / 2) * width;
+      const py = ((1 - fitProjection.y) / 2) * height;
+      minX = Math.min(minX, px);
+      maxX = Math.max(maxX, px);
+      minY = Math.min(minY, py);
+      maxY = Math.max(maxY, py);
+    }
+
+    return { minX, maxX, minY, maxY };
+  }
+
+  if (box.bottom - box.top < 120) {
     cameraGoal.x = 1.55;
     cameraGoal.y = 2.7;
     cameraGoal.z = 8.9;
     cameraGoal.tx = 0;
     cameraGoal.ty = 1.78;
     cameraGoal.tz = 0;
+    camera.fov = fov;
+    return;
+  }
+
+  const focal = (height / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
+
+  for (let i = 0; i < 8; i += 1) {
+    const bounds = measure();
+    const boundsWidth = Math.max(1, bounds.maxX - bounds.minX);
+    const boundsHeight = Math.max(1, bounds.maxY - bounds.minY);
+    const fit = Math.min(
+      (box.right - box.left) / boundsWidth,
+      (box.bottom - box.top) / boundsHeight,
+    );
+
+    if (!Number.isFinite(fit) || fit <= 0) break;
+    distance /= fit;
+
+    const fitted = measure();
+    const centerX = (fitted.minX + fitted.maxX) / 2;
+    const centerY = (fitted.minY + fitted.maxY) / 2;
+    const targetX = (box.left + box.right) / 2;
+    const targetY = (box.top + box.bottom) / 2;
+    const pixelsPerWorld = focal / distance;
+
+    tx -= (targetX - centerX) / pixelsPerWorld;
+    ty += (targetY - centerY) / pixelsPerWorld;
+  }
+
+  cameraGoal.x = tx + mobileViewDirection.x * distance;
+  cameraGoal.y = ty + mobileViewDirection.y * distance;
+  cameraGoal.z = tz + mobileViewDirection.z * distance;
+  cameraGoal.tx = tx;
+  cameraGoal.ty = ty;
+  cameraGoal.tz = tz;
+  camera.fov = fov;
+}
+
+function applyLayout() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  isMobile = width <= 820;
+  const isTablet = width > 820 && width <= 1100;
+
+  camera.aspect = width / height;
+
+  if (isMobile) {
+    machine.group.position.x = 0;
+    contactShadow.position.x = 0;
     camera.fov = 30;
+    camera.updateProjectionMatrix();
+    fitMobileCamera(width, height);
   } else if (isTablet) {
     machine.group.position.x = 0.35;
     contactShadow.position.x = 0.35;
@@ -641,13 +748,23 @@ function applyLayout() {
 
   key.target.position.x = machine.group.position.x;
 
-  camera.aspect = width / window.innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(width, window.innerHeight);
+  camera.position.set(cameraGoal.x, cameraGoal.y, cameraGoal.z);
+  camera.lookAt(cameraGoal.tx, cameraGoal.ty, cameraGoal.tz);
+  renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 }
 
 window.addEventListener('resize', applyLayout);
+window.addEventListener('load', applyLayout, { once: true });
+document.fonts?.ready.then(applyLayout);
+
+if (typeof ResizeObserver !== 'undefined') {
+  const layoutObserver = new ResizeObserver(applyLayout);
+  if (heroCopy) layoutObserver.observe(heroCopy);
+  if (controls) layoutObserver.observe(controls);
+}
+
 applyLayout();
 
 // -----------------------------------------------------------------------------
