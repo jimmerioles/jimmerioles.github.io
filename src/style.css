@@ -601,6 +601,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 0.55rem;
     padding: 0.85rem 0.45rem;
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -639,6 +640,7 @@
 
   .stats-tab__label {
     writing-mode: vertical-rl;
+    line-height: 1;
   }
 
   .stats-panel {
@@ -1069,23 +1071,23 @@
 
 @media (max-width: 720px) {
   .stats-tab {
-    top: auto;
-    bottom: 6.5rem;
-    transform: none;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
     padding: 0.7rem 0.4rem;
   }
 
   .stats-panel {
-    top: auto;
-    bottom: 6.5rem;
+    top: 50%;
+    bottom: auto;
     right: 2.2rem;
     width: calc(100vw - 3.5rem);
     max-height: calc(100svh - 9rem);
-    transform: translate(0.8rem, 0.8rem);
+    transform: translate(0.8rem, -50%);
   }
 
   .stats-panel.is-open {
-    transform: none;
+    transform: translate(0, -50%);
   }
 
   .stats-panel__head h2 {
