@@ -111,17 +111,14 @@
         aria-label="Claw machine control. Drag to aim, or use the arrow keys. Press Space to drop, or use the Drop button."
       ></div>
       <aside class="controls" aria-label="Machine controls">
-        <div class="controls__row">
+        <div class="controls__hint">
           <span class="label">Aim</span>
-          <span class="value">drag / arrow keys</span>
-        </div>
-        <div class="controls__row">
-          <span class="label">Drop</span>
-          <span class="value">press the red button</span>
+          <span class="value">drag or arrow keys</span>
         </div>
         <button class="drop-button" id="drop-button" type="button">
           <span class="drop-button__dot" aria-hidden="true"></span>
           <span class="drop-button__text">Press to drop</span>
+          <kbd class="drop-button__key" aria-hidden="true">Space</kbd>
           <span class="drop-button__arrow" aria-hidden="true">↓</span>
         </button>
         <p class="controls__fine">No coins. Aim true.</p>
