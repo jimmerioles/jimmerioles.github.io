@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 @layer reset, base, layout, components, utilities;
 
 @layer reset {
@@ -69,7 +85,7 @@
     --blue: #2f4bd8;
     --chrome: #c9c6bc;
 
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
     --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -303,14 +319,15 @@
   .hero__copy h1 {
     margin: 1.2rem 0 1.6rem;
     font-family: var(--serif);
-    font-size: clamp(3.5rem, 6.5vw, 7rem);
-    font-weight: 400;
-    line-height: 0.85;
-    letter-spacing: -0.05em;
+    font-size: clamp(3.25rem, 6vw, 6.6rem);
+    font-weight: 430;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
   }
 
   .hero__copy h1 em {
     font-style: italic;
+    font-weight: 470;
   }
 
   .lede {
