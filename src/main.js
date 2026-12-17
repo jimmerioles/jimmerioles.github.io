@@ -532,6 +532,17 @@ function drop() {
 
 let dragging = false;
 
+const buttonRaycaster = new THREE.Raycaster();
+const buttonPointer = new THREE.Vector2();
+
+function isOverMachineButton(event) {
+  const target = renderer.domElement.getBoundingClientRect();
+  buttonPointer.x = ((event.clientX - target.left) / target.width) * 2 - 1;
+  buttonPointer.y = -((event.clientY - target.top) / target.height) * 2 + 1;
+  buttonRaycaster.setFromCamera(buttonPointer, camera);
+  return buttonRaycaster.intersectObjects(machine.parts.buttonTargets, false).length > 0;
+}
+
 function setTargetFromEvent(event) {
   const rect = dragSurface.getBoundingClientRect();
   const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -543,6 +554,13 @@ function setTargetFromEvent(event) {
 
 dragSurface.addEventListener('pointerdown', (event) => {
   if (state !== 'ready') return;
+
+  if (isOverMachineButton(event)) {
+    event.preventDefault();
+    drop();
+    return;
+  }
+
   dragging = true;
   dragSurface.setPointerCapture(event.pointerId);
   dragSurface.classList.add('is-dragging');
@@ -550,8 +568,18 @@ dragSurface.addEventListener('pointerdown', (event) => {
 });
 
 dragSurface.addEventListener('pointermove', (event) => {
+  if (state === 'ready') {
+    dragSurface.classList.toggle(
+      'is-button-hover',
+      !dragging && isOverMachineButton(event),
+    );
+  }
   if (!dragging || state !== 'ready') return;
   setTargetFromEvent(event);
+});
+
+dragSurface.addEventListener('pointerleave', () => {
+  dragSurface.classList.remove('is-button-hover');
 });
 
 function endDrag(event) {

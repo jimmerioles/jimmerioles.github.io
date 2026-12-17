@@ -233,6 +233,10 @@
     cursor: grabbing;
   }
 
+  .drag-surface.is-button-hover:not(.is-dragging) {
+    cursor: pointer;
+  }
+
   .drag-surface:focus-visible {
     outline-offset: -2px;
   }

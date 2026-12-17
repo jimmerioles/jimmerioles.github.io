@@ -371,6 +371,15 @@ export function createMachine({ noiseTexture }) {
   buttonRing.position.y = 0.03;
   buttonGroup.add(buttonRing);
 
+  // Invisible tap target so the scene button is comfortable to press, especially
+  // on touch screens where the visible cap is only a few pixels wide.
+  const buttonHitArea = new THREE.Mesh(
+    new THREE.SphereGeometry(0.105, 12, 8),
+    new THREE.MeshBasicMaterial({ visible: false }),
+  );
+  buttonHitArea.position.set(0.22, 0.99, 0.55);
+  group.add(buttonHitArea);
+
   // -------------------------------------------------------------------------
   // Glass case
   // -------------------------------------------------------------------------
@@ -643,6 +652,7 @@ export function createMachine({ noiseTexture }) {
       prongs,
       joystick,
       buttonGroup,
+      buttonTargets: [buttonBase, buttonCap, buttonTop, buttonRing, buttonHitArea],
       flapPivot,
       displayMaterial,
       interiorLight,
