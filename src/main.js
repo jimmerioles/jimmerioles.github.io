@@ -388,6 +388,8 @@ function resetMachine() {
   }
   heldBody = null;
   heldOffset.set(0, 0, 0);
+  targetX = 0;
+  targetZ = 0;
   state = 'ready';
   dropButton.disabled = false;
   updateCounter();
@@ -448,6 +450,8 @@ function drop() {
   state = 'dropping';
   dropButton.disabled = true;
   dragSurface.classList.add('has-played');
+  targetX = 0;
+  targetZ = 0;
 
   machine.pressButton(true);
   gsap.delayedCall(0.18, () => machine.pressButton(false));
@@ -825,8 +829,8 @@ function animate(timestamp) {
   machine.setCable(claw.cable);
   machine.setProngs(claw.open);
   machine.setJoystick(
-    clamp((targetX - claw.x) * 2.2, -0.35, 0.35),
-    clamp((targetZ - claw.z) * 2.2, -0.35, 0.35),
+    state === 'ready' ? clamp((targetX - claw.x) * 2.2, -0.35, 0.35) : 0,
+    state === 'ready' ? clamp((targetZ - claw.z) * 2.2, -0.35, 0.35) : 0,
   );
 
   if (heldBody) {
