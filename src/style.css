@@ -1054,7 +1054,7 @@
     width: auto;
     max-width: none;
     transform: none;
-    padding: 7.5rem var(--gutter) 0;
+    padding: 7rem var(--gutter) 0;
   }
 
   .hero__copy h1 {
@@ -1150,9 +1150,33 @@
   }
 }
 
-@media (max-width: 480px) {
-  .hero__copy {
-    padding-top: 8.5rem;
+@media (max-width: 380px) {
+  .masthead {
+    gap: 0.4rem;
+    padding: 0.75rem 0.875rem;
+  }
+
+  .nav {
+    gap: 0.05rem 0.3rem;
+    font-size: 0.7rem;
+  }
+
+  .nav a {
+    padding: 0.45rem 0.15rem;
+  }
+
+  .profiles {
+    gap: 0.05rem;
+  }
+
+  .profile-link {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .profile-link svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
