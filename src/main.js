@@ -538,11 +538,7 @@ function setTargetFromEvent(event) {
   const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
 
   targetX = clamp(nx * 0.58, -0.45, 0.45);
-  if (event.pointerType === 'touch' || coarsePointer) {
-    targetZ = 0;
-  } else {
-    targetZ = clamp(ny * 0.42, -0.27, 0.27);
-  }
+  targetZ = clamp(ny * 0.42, -0.27, 0.27);
 }
 
 dragSurface.addEventListener('pointerdown', (event) => {
