@@ -80,7 +80,7 @@ export function makeMarqueeTexture() {
     const role = 'SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER';
 
     ctx.letterSpacing = '0.5px';
-    ctx.font = '500 70px "DM Mono", ui-monospace, monospace';
+    ctx.font = '400 84px "DM Serif Display", Georgia, serif';
     const nameWidth = ctx.measureText(name).width;
 
     ctx.letterSpacing = '2px';
@@ -101,8 +101,8 @@ export function makeMarqueeTexture() {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.letterSpacing = '0.5px';
-    ctx.font = '500 70px "DM Mono", ui-monospace, monospace';
-    ctx.fillText(name, textX, 77);
+    ctx.font = '400 84px "DM Serif Display", Georgia, serif';
+    ctx.fillText(name, textX, 74);
 
     ctx.letterSpacing = '2px';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
@@ -122,7 +122,7 @@ export function makeMarqueeTexture() {
 
   if (document.fonts?.load) {
     Promise.all([
-      document.fonts.load('500 70px "DM Mono"'),
+      document.fonts.load('400 84px "DM Serif Display"'),
       document.fonts.load('400 30px "DM Mono"'),
     ]).then(() => {
       draw(logo.complete ? logo : null);
