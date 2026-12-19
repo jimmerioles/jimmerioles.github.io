@@ -759,7 +759,7 @@
   .stats-tab {
     position: fixed;
     z-index: 30;
-    top: 54%;
+    top: 50%;
     right: 0;
     display: flex;
     flex-direction: column;
@@ -811,7 +811,7 @@
   .stats-panel {
     position: fixed;
     z-index: 29;
-    top: 54%;
+    top: 50%;
     right: 2.2rem;
     width: min(18.5rem, calc(100vw - 5rem));
     max-height: min(52rem, calc(100svh - 5rem));
