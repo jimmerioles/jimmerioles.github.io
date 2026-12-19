@@ -962,12 +962,14 @@ applyLayout();
 const timer = new THREE.Timer();
 let previousClawX = claw.x;
 let previousClawZ = claw.z;
+let dialogPaused = false;
 
 function animate(timestamp) {
   timer.update(timestamp);
-  if (prizeDialog.open) {
-    // The modal owns the screen; keep the main thread free for its media and
-    // controls and resume the scene cleanly when it closes.
+  const shouldPause = prizeDialog.open && clawSettled;
+  if (!shouldPause) {
+    dialogPaused = false;
+  } else if (dialogPaused) {
     requestAnimationFrame(animate);
     return;
   }
@@ -1069,7 +1071,7 @@ function animate(timestamp) {
   reflectionClaw.open = claw.open;
 
   if (clawMoved || prizesMoving || state !== 'ready') reflectionDirty = true;
-  updateReflections(performance.now());
+  if (!prizeDialog.open) updateReflections(performance.now());
 
   const floatX = isMobile || reducedMotion ? 0 : pointer.x * 0.12;
   const floatY = isMobile || reducedMotion ? 0 : pointer.y * 0.06;
@@ -1093,6 +1095,7 @@ function animate(timestamp) {
   if (!(chromeHover && state === 'ready')) {
     renderer.render(scene, camera);
   }
+  if (shouldPause) dialogPaused = true;
   stats.sample(performance.now());
   requestAnimationFrame(animate);
 }
