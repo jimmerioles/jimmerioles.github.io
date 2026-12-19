@@ -546,6 +546,8 @@ function drop() {
   }, 4.36);
 
   timeline.call(() => {
+    targetX = 0;
+    targetZ = 0;
     clawSettled = true;
     if (state === 'dropping' || (state === 'reveal' && !prizeDialog.open)) {
       state = 'ready';
