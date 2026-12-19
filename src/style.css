@@ -364,7 +364,7 @@
 
   .theme-toggle {
     position: absolute;
-    z-index: 5;
+    z-index: 6;
     right: var(--gutter);
     bottom: 1.25rem;
     display: grid;
