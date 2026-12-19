@@ -273,6 +273,32 @@ export function makeLabelTexture(lines = ['DRAG TO AIM', 'PRESS TO DROP']) {
   return texture;
 }
 
+export function makeBeaconHighlightTexture() {
+  const { canvas, ctx } = canvas2d(64, 64);
+  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gradient.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+  gradient.addColorStop(0.35, 'rgba(255, 248, 240, 0.66)');
+  gradient.addColorStop(1, 'rgba(255, 240, 226, 0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 64, 64);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = SRGB;
+  return texture;
+}
+
+export function makeBeaconGlowTexture() {
+  const { canvas, ctx } = canvas2d(128, 128);
+  const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gradient.addColorStop(0, 'rgba(211, 117, 32, 0.5)');
+  gradient.addColorStop(0.35, 'rgba(211, 117, 32, 0.24)');
+  gradient.addColorStop(1, 'rgba(211, 117, 32, 0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 128, 128);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = SRGB;
+  return texture;
+}
+
 export function makeStickerTexture() {
   const { canvas, ctx } = canvas2d(256, 256);
   ctx.clearRect(0, 0, 256, 256);

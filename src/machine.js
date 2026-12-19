@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {
+  makeBeaconGlowTexture,
+  makeBeaconHighlightTexture,
   makeDisplayTexture,
   makeFrontGraphicTexture,
   makeLabelTexture,
@@ -640,9 +642,59 @@ export function createMachine({ noiseTexture }) {
     group.add(bracket);
   }
 
-  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), led);
-  beacon.position.set(0.62, 2.16, 0.06);
+  // Marquee pilot lamp: a low accent dome seated in a machined collar, with a
+  // soft halo so it reads as a glowing indicator rather than a loose ball.
+  const beaconSeat = cylinder(0.032, 0.036, 0.014, 28, trim);
+  beaconSeat.position.set(0.62, 2.147, 0.06);
+  group.add(beaconSeat);
+
+  const beaconBezel = new THREE.Mesh(
+    new THREE.TorusGeometry(0.029, 0.0035, 10, 32),
+    chrome,
+  );
+  beaconBezel.rotation.x = Math.PI / 2;
+  beaconBezel.position.set(0.62, 2.154, 0.06);
+  group.add(beaconBezel);
+
+  const beacon = new THREE.Group();
+  beacon.position.set(0.62, 2.154, 0.06);
   group.add(beacon);
+
+  const beaconLensMaterial = new THREE.MeshBasicMaterial({
+    color: 0xd37520,
+    toneMapped: false,
+  });
+  const beaconLens = new THREE.Mesh(
+    new THREE.SphereGeometry(0.026, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+    beaconLensMaterial,
+  );
+  beaconLens.scale.y = 0.82;
+  beaconLens.castShadow = true;
+  beacon.add(beaconLens);
+
+  const beaconGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: makeBeaconGlowTexture(),
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    opacity: 0.85,
+  }));
+  beaconGlow.scale.set(0.16, 0.16, 1);
+  beaconGlow.position.y = 0.01;
+  beaconGlow.renderOrder = 3;
+  beacon.add(beaconGlow);
+
+  const beaconHighlight = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: makeBeaconHighlightTexture(),
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    opacity: 0.85,
+  }));
+  beaconHighlight.scale.set(0.018, 0.018, 1);
+  beaconHighlight.position.set(-0.007, 0.017, 0.032);
+  beaconHighlight.renderOrder = 4;
+  beacon.add(beaconHighlight);
 
   // -------------------------------------------------------------------------
   // API
