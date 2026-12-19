@@ -268,12 +268,8 @@
     z-index: 5;
     left: var(--gutter);
     bottom: 11rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
     width: min(37vw, 460px);
-    padding-top: 0.75rem;
+    padding-top: 0.7rem;
     border-top: 1px solid var(--line);
   }
 
@@ -402,32 +398,38 @@
     box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.12);
   }
 
-  .controls__hint {
-    display: flex;
+  .controls__keys {
+    display: grid;
+    gap: 0.34rem;
+    margin: 0;
+    font-family: var(--mono);
+  }
+
+  .controls__row {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
     align-items: baseline;
-    gap: 0.55rem;
-    min-width: 0;
+    gap: 0.75rem;
   }
 
-  .controls .label {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .controls__keys dt {
     color: var(--muted);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
-  .controls .value {
-    font-family: var(--mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.03em;
+  .controls__keys dd {
+    margin: 0;
     color: var(--ink-soft);
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+    line-height: 1.45;
     white-space: nowrap;
   }
 
   .drop-button {
-    display: inline-flex;
-    flex: none;
+    display: none;
     align-items: center;
     gap: 0.55rem;
     padding: 0.62rem 0.7rem;
@@ -1111,11 +1113,12 @@
     border-top: 0;
   }
 
-  .controls__hint {
+  .controls__keys {
     display: none;
   }
 
   .drop-button {
+    display: flex;
     justify-content: center;
     width: 100%;
   }

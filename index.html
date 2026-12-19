@@ -111,13 +111,19 @@
         id="drag-surface"
         tabindex="0"
         role="application"
-        aria-label="Claw machine control. Drag to aim, or use the arrow keys. Press Space to drop, or use the Drop button."
+        aria-label="Claw machine control. Drag to aim, or use the arrow keys or WASD. Press Space to drop."
       ></div>
       <aside class="controls" aria-label="Machine controls">
-        <div class="controls__hint">
-          <span class="label">Aim</span>
-          <span class="value">drag or arrow keys</span>
-        </div>
+        <dl class="controls__keys">
+          <div class="controls__row">
+            <dt>Aim</dt>
+            <dd>Drag claw or arrows / WASD</dd>
+          </div>
+          <div class="controls__row">
+            <dt>Drop</dt>
+            <dd>Press button or Space</dd>
+          </div>
+        </dl>
         <button class="drop-button" id="drop-button" type="button">
           <span class="drop-button__dot" aria-hidden="true"></span>
           <span class="drop-button__text">Press to drop</span>
