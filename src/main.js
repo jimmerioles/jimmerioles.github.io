@@ -942,7 +942,7 @@ updateCounter();
 dropButton.disabled = true;
 
 if (!reducedMotion) {
-  gsap.from('.masthead, .hero__copy > *, .controls, .hero__foot', {
+  gsap.from('.masthead, .hero__copy > *, .controls, .theme-toggle, .hero__foot', {
     y: 14,
     opacity: 0,
     duration: 0.9,
