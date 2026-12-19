@@ -48,9 +48,30 @@ export function makeMarqueeTexture() {
   texture.colorSpace = SRGB;
   texture.anisotropy = 8;
 
-  function draw(logo) {
-    ctx.fillStyle = '#111111';
+  function paintPanel() {
+    const panel = ctx.createLinearGradient(0, 0, 0, height);
+    panel.addColorStop(0, '#202020');
+    panel.addColorStop(0.55, '#1e1e1e');
+    panel.addColorStop(1, '#1b1b1b');
+    ctx.fillStyle = panel;
     ctx.fillRect(0, 0, width, height);
+
+    // Fine powder-coat grain keeps the panel matte instead of flat glossy black.
+    let seed = 0x9e3779b9;
+    for (let i = 0; i < 4200; i += 1) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const x = seed % width;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const y = seed % height;
+      ctx.fillStyle = (seed & 1) === 0
+        ? 'rgba(255, 255, 255, 0.022)'
+        : 'rgba(0, 0, 0, 0.07)';
+      ctx.fillRect(x, y, 2, 2);
+    }
+  }
+
+  function draw(logo) {
+    paintPanel();
 
     const logoSize = 144;
     const logoY = 28;
