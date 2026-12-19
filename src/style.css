@@ -372,11 +372,11 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    color: var(--accent);
+    color: var(--ink);
   }
 
   .theme-toggle:hover {
-    color: var(--ink);
+    color: var(--accent);
   }
 
   .theme-toggle svg {
