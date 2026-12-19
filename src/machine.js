@@ -129,13 +129,20 @@ export function createMachine({ noiseTexture }) {
     metalness: 0,
   });
 
-  const red = new THREE.MeshPhysicalMaterial({
+  const accentFlat = new THREE.MeshBasicMaterial({
     color: 0xd37520,
-    roughness: 0.3,
-    metalness: 0.08,
-    clearcoat: 1,
-    clearcoatRoughness: 0.16,
-    envMapIntensity: 1.1,
+    toneMapped: false,
+  });
+
+  // Lit accent plastic: a deeper base color keeps the rendered midtone close
+  // to the flat accent after tone mapping and clearcoat highlights.
+  const accentPlastic = new THREE.MeshPhysicalMaterial({
+    color: 0xaa5409,
+    roughness: 0.46,
+    metalness: 0.02,
+    clearcoat: 0.32,
+    clearcoatRoughness: 0.24,
+    envMapIntensity: 0.38,
   });
 
   const cream = new THREE.MeshStandardMaterial({
@@ -222,7 +229,7 @@ export function createMachine({ noiseTexture }) {
   chuteRim.position.set(-0.38, 0.4, 0.515);
   group.add(chuteRim);
 
-  const chuteRing = frame(0.49, 0.36, 0.012, 0.008, red);
+  const chuteRing = frame(0.49, 0.36, 0.012, 0.008, accentFlat);
   chuteRing.position.set(-0.38, 0.4, 0.513);
   group.add(chuteRing);
 
@@ -343,7 +350,7 @@ export function createMachine({ noiseTexture }) {
   shaft.position.y = 0.065;
   joystick.add(shaft);
 
-  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 18), red);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 18), accentPlastic);
   knob.position.y = 0.145;
   knob.castShadow = true;
   joystick.add(knob);
@@ -356,11 +363,11 @@ export function createMachine({ noiseTexture }) {
   buttonGroup.position.set(0.22, 0.95, 0.55);
   group.add(buttonGroup);
 
-  const buttonCap = cylinder(0.06, 0.062, 0.035, 32, red);
+  const buttonCap = cylinder(0.06, 0.062, 0.035, 32, accentPlastic);
   buttonCap.position.y = 0.018;
   buttonGroup.add(buttonCap);
 
-  const buttonTop = new THREE.Mesh(new THREE.SphereGeometry(0.058, 24, 12), red);
+  const buttonTop = new THREE.Mesh(new THREE.SphereGeometry(0.058, 24, 12), accentPlastic);
   buttonTop.scale.y = 0.32;
   buttonTop.position.y = 0.038;
   buttonTop.castShadow = true;
