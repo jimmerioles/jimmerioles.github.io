@@ -319,7 +319,7 @@
     justify-content: space-between;
     gap: 1.5rem;
     padding-top: 1rem;
-    padding-left: 2.65rem;
+    padding-right: 2.65rem;
     color: var(--muted);
   }
 
@@ -365,7 +365,7 @@
   .theme-toggle {
     position: absolute;
     z-index: 5;
-    left: var(--gutter);
+    right: var(--gutter);
     bottom: 1.25rem;
     display: grid;
     place-items: center;
