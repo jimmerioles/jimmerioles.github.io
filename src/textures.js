@@ -50,9 +50,9 @@ export function makeMarqueeTexture() {
 
   function paintPanel() {
     const panel = ctx.createLinearGradient(0, 0, 0, height);
-    panel.addColorStop(0, '#202020');
-    panel.addColorStop(0.55, '#1e1e1e');
-    panel.addColorStop(1, '#1b1b1b');
+    panel.addColorStop(0, '#2b2b2b');
+    panel.addColorStop(0.55, '#282828');
+    panel.addColorStop(1, '#252525');
     ctx.fillStyle = panel;
     ctx.fillRect(0, 0, width, height);
 
