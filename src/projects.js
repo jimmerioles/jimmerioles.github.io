@@ -2,6 +2,7 @@ export const projects = [
   {
     id: 'throughline',
     number: '01',
+    collection: 'work',
     title: 'Throughline',
     blurb:
       'A spatial narrative board where live HTML cards turn a launch story into a place you can move through.',
@@ -17,6 +18,7 @@ export const projects = [
   {
     id: 'wave',
     number: '02',
+    collection: 'lab',
     title: 'Wave',
     blurb:
       'A playable browser synthesizer where every key, orb, ring, and meter answers the live audio.',
@@ -32,6 +34,7 @@ export const projects = [
   {
     id: 'cinnabar-gba',
     number: '03',
+    collection: 'work',
     title: 'Cinnabar GBA',
     blurb:
       'A clean-room Game Boy Advance emulator in Rust with a native app, debugger, and browser arcade.',
@@ -47,6 +50,7 @@ export const projects = [
   {
     id: 'paperproof',
     number: '04',
+    collection: 'work',
     title: 'Paperproof',
     blurb:
       'Document intelligence that pulls lease terms with page-checked quotes, source highlights, and evals.',
@@ -59,6 +63,7 @@ export const projects = [
   {
     id: 'progressive-weather-app',
     number: '05',
+    collection: 'work',
     title: 'Progressive Weather App',
     blurb:
       'A local weather PWA that works offline, follows day and night, and stays light on data.',
@@ -72,6 +77,7 @@ export const projects = [
   {
     id: 'bitcoin-currency-converter-php',
     number: '06',
+    collection: 'work',
     title: 'Bitcoin Currency Converter',
     blurb:
       'A lightweight PHP library for converting bitcoin to fiat or crypto through your chosen rate provider.',
@@ -84,6 +90,7 @@ export const projects = [
   {
     id: 'run',
     number: '07',
+    collection: 'work',
     title: 'Run',
     blurb:
       'A terminal-native coding agent landing page where one command runs a fully scripted repo fix.',
@@ -99,6 +106,7 @@ export const projects = [
   {
     id: 'screen-print',
     number: '08',
+    collection: 'lab',
     title: 'Screen Print',
     blurb:
       'A screen-printing cover study: drag the squeegee, pull a cobalt print, and lift the screen.',
@@ -112,6 +120,7 @@ export const projects = [
   {
     id: 'kaiju-pinball',
     number: '09',
+    collection: 'lab',
     title: 'Kaiju Pinball',
     blurb:
       'A tiny city and one very large ball: a seeded Three.js pinball game with custom physics and synthesized audio.',
@@ -127,6 +136,7 @@ export const projects = [
   {
     id: 'morph',
     number: '10',
+    collection: 'work',
     title: 'Morph',
     blurb:
       'File alchemy in the browser: a local-first converter for images, tables, JSON, and PDF with no uploads.',
@@ -142,6 +152,7 @@ export const projects = [
   {
     id: 'papercoaster',
     number: '11',
+    collection: 'lab',
     title: 'Papercoaster',
     blurb:
       'Draw one line and ride it: a Three.js paper rollercoaster that turns a single stroke into a first-person track.',
@@ -157,6 +168,7 @@ export const projects = [
   {
     id: 'capture',
     number: '12',
+    collection: 'work',
     title: 'Capture',
     blurb:
       'A local-first screenshot and annotation tool whose canvas-drawn demo captures itself in the browser.',

@@ -52,6 +52,10 @@ It includes:
   mobile.
 - A responsive layout: two-column poster on desktop with quiet control
   instructions, stacked cover on mobile with a bottom drop button.
+- Four static interior pages: `/work/` for selected projects, `/lab/` for
+  playground experiments, `/notes/` for case-study writing, and `/about/` for
+  profile and focus. All share the cover's typography, themes, header, and
+  footer.
 
 ## Art direction
 
@@ -142,14 +146,21 @@ warm `#171610` ink.
 ## Files
 
 ```
-index.html          page structure, copy, dialog
+index.html          claw cover, page structure, copy, dialog
+work/index.html     selected project index
+lab/index.html      experiment index
+notes/index.html    case-study notes index
+about/index.html    profile and focus
+vite.config.js      multi-page build entries
 src/main.js         renderer, scene, camera, input, sequence, UI wiring
 src/machine.js      the machine model and its moving parts
 src/prizes.js       the twelve prize objects
 src/physics.js      the small pile solver
 src/textures.js     canvas textures: marquee, tags, display, print
 src/projects.js     real project data, links, posters, and explainer videos
-src/style.css       layout, type, dialog, responsive rules
+src/notes.js        case-study note index data
+src/pages.js        interior page rendering for work, lab, and notes
+src/style.css       layout, type, dialog, interior pages, responsive rules
 src/stats.js        live frame, render, page, and device diagnostics
 src/theme.js        system, light, and dark theme switching and persistence
 public/media/       project posters and compressed explainer videos
