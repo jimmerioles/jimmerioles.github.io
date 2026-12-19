@@ -43,8 +43,8 @@ It includes:
 - A reduced-motion path.
 - A toggleable right-edge stats rail (`~` or `?stats`) with frame pacing,
   renderer counters, page vitals, transfer weight, and device details.
-- Light and deep-black themes with a minimal bottom toggle that remembers the
-  choice, defaulting to light.
+- Light, deep-black, and system themes with a minimal lower-left icon toggle
+  that remembers the choice.
 - A responsive layout: two-column poster on desktop, stacked cover on mobile
   with a bottom drop control.
 

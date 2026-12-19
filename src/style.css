@@ -319,6 +319,7 @@
     justify-content: space-between;
     gap: 1.5rem;
     padding-top: 1rem;
+    padding-left: 2.65rem;
     color: var(--muted);
   }
 
@@ -364,39 +365,27 @@
   .theme-toggle {
     position: absolute;
     z-index: 5;
-    left: 50%;
-    bottom: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    height: 1.9rem;
-    padding: 0 0.65rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 0.54rem;
-    letter-spacing: 0.1em;
-    line-height: 1;
-    text-transform: uppercase;
-    transform: translateX(-50%);
-    transition:
-      background-color 0.25s var(--ease-out),
-      border-color 0.25s var(--ease-out),
-      color 0.25s var(--ease-out);
+    left: var(--gutter);
+    bottom: 0.8rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--accent);
+    transition: color 0.25s var(--ease-out);
   }
 
   .theme-toggle:hover {
-    border-color: var(--line-strong);
     color: var(--ink);
   }
 
   .theme-toggle svg {
     display: none;
-    width: 13px;
-    height: 13px;
-    color: var(--accent);
+    width: 14px;
+    height: 14px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
@@ -404,15 +393,9 @@
     stroke-linejoin: round;
   }
 
-  .theme-toggle .theme-toggle__icon--light {
-    display: block;
-  }
-
-  :root[data-theme='dark'] .theme-toggle__icon--light {
-    display: none;
-  }
-
-  :root[data-theme='dark'] .theme-toggle__icon--dark {
+  :root[data-theme-mode='system'] .theme-toggle__icon--system,
+  :root[data-theme-mode='light'] .theme-toggle__icon--light,
+  :root[data-theme-mode='dark'] .theme-toggle__icon--dark {
     display: block;
   }
 
@@ -1195,8 +1178,8 @@
   }
 
   .controls {
-    left: var(--gutter);
-    right: calc(var(--gutter) + 2.875rem);
+    left: calc(var(--gutter) + 2.875rem);
+    right: var(--gutter);
     bottom: 0.9rem;
     width: auto;
     padding-top: 0;
@@ -1223,23 +1206,18 @@
   }
 
   .theme-toggle {
-    left: auto;
-    right: var(--gutter);
+    left: var(--gutter);
+    right: auto;
     bottom: 0.9rem;
     width: 2.375rem;
     height: 2.375rem;
-    padding: 0;
+    border: 1px solid var(--line);
     border-radius: 5px;
-    transform: none;
   }
 
   .theme-toggle svg {
     width: 16px;
     height: 16px;
-  }
-
-  .theme-toggle__label {
-    display: none;
   }
 
   .hero__foot {
