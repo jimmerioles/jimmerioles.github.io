@@ -791,21 +791,22 @@ function applyLayout() {
     machine.group.position.x = 0.35;
     contactShadow.position.x = 0.35;
     cameraGoal.x = 2.5;
-    cameraGoal.y = 2.45;
+    cameraGoal.y = 2.25;
     cameraGoal.z = 6.1;
     cameraGoal.tx = 0.1;
-    cameraGoal.ty = 1.3;
+    cameraGoal.ty = 1.1;
     cameraGoal.tz = 0;
     camera.fov = 28;
   } else {
     heroCopy.style.removeProperty('padding-top');
     machine.group.position.x = 0.55;
     contactShadow.position.x = 0.55;
-    cameraGoal.x = 2.8;
-    cameraGoal.y = 2.5;
-    cameraGoal.z = 5.55;
+    // Framed so the full plinth and floor shadow clear the bottom edge.
+    cameraGoal.x = 2.88;
+    cameraGoal.y = 2.29;
+    cameraGoal.z = 5.72;
     cameraGoal.tx = 0.1;
-    cameraGoal.ty = 1.16;
+    cameraGoal.ty = 0.91;
     cameraGoal.tz = 0;
     camera.fov = 27;
   }
