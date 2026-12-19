@@ -1,64 +1,51 @@
 const STORAGE_KEY = 'jm-theme-mode';
-const MODES = ['system', 'light', 'dark'];
 const root = document.documentElement;
 const toggle = document.getElementById('theme-toggle');
-const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const label = document.getElementById('theme-toggle-label');
 
-function readMode() {
+function readTheme() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (MODES.includes(stored)) return stored;
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
   } catch {
-    // Storage can be unavailable in privacy modes.
+    return 'light';
   }
-  return 'system';
 }
 
-function resolveTheme(mode) {
-  if (mode === 'system') return darkQuery.matches ? 'dark' : 'light';
-  return mode;
-}
-
-function writeMode(mode) {
+function writeTheme(theme) {
   try {
-    localStorage.setItem(STORAGE_KEY, mode);
+    localStorage.setItem(STORAGE_KEY, theme);
   } catch {
     // Ignore storage failures; the current session still updates.
   }
 }
 
-function applyTheme(mode) {
-  const resolved = resolveTheme(mode);
-  root.dataset.themeMode = mode;
-  root.dataset.theme = resolved;
-  root.style.colorScheme = resolved;
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 
+  const isDark = theme === 'dark';
+  if (label) label.textContent = isDark ? 'Dark' : 'Light';
   if (!toggle) return;
-  const next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
-  const label = mode === 'system'
-    ? `Theme: System (${resolved}). Switch to light.`
-    : `Theme: ${mode[0].toUpperCase()}${mode.slice(1)}. Switch to ${next}.`;
-  toggle.setAttribute('aria-label', label);
-  toggle.title = label;
+
+  const description = isDark
+    ? 'Theme: Dark. Switch to light.'
+    : 'Theme: Light. Switch to dark.';
+  toggle.setAttribute('aria-label', description);
+  toggle.title = description;
 }
 
-let currentMode = readMode();
+let currentTheme = readTheme();
 
 toggle?.addEventListener('click', () => {
-  const next = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
-  currentMode = next;
-  applyTheme(next);
-  writeMode(next);
-});
-
-darkQuery.addEventListener('change', () => {
-  if (currentMode === 'system') applyTheme('system');
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  applyTheme(currentTheme);
+  writeTheme(currentTheme);
 });
 
 window.addEventListener('storage', (event) => {
   if (event.key !== STORAGE_KEY) return;
-  currentMode = readMode();
-  applyTheme(currentMode);
+  currentTheme = readTheme();
+  applyTheme(currentTheme);
 });
 
-applyTheme(currentMode);
+applyTheme(currentTheme);

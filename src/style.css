@@ -364,22 +364,26 @@
     color: var(--accent-on-light);
   }
 
-  .masthead__tools {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 0.15rem;
-  }
-
   .theme-toggle {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-right: 0.35rem;
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 1.9rem;
+    padding: 0 0.65rem;
     border: 1px solid var(--line);
-    border-radius: 5px;
-    color: var(--ink);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: translateX(-50%);
     transition:
       background-color 0.25s var(--ease-out),
       border-color 0.25s var(--ease-out),
@@ -387,25 +391,31 @@
   }
 
   .theme-toggle:hover {
-    background: var(--inverse-bg);
-    border-color: var(--inverse-bg);
-    color: var(--inverse-fg);
+    border-color: var(--line-strong);
+    color: var(--ink);
   }
 
   .theme-toggle svg {
     display: none;
-    width: 18px;
-    height: 18px;
+    width: 13px;
+    height: 13px;
+    color: var(--accent);
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.7;
+    stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  :root[data-theme-mode='system'] .theme-toggle__icon--system,
-  :root[data-theme-mode='light'] .theme-toggle__icon--light,
-  :root[data-theme-mode='dark'] .theme-toggle__icon--dark {
+  .theme-toggle .theme-toggle__icon--light {
+    display: block;
+  }
+
+  :root[data-theme='dark'] .theme-toggle__icon--light {
+    display: none;
+  }
+
+  :root[data-theme='dark'] .theme-toggle__icon--dark {
     display: block;
   }
 
@@ -1139,39 +1149,24 @@
   }
 
   .nav {
-    gap: 0.05rem 0.38rem;
+    gap: 0.05rem 0.5rem;
     margin-left: -0.25rem;
-    font-size: 0.74rem;
+    font-size: 0.8rem;
   }
 
   .nav a {
     min-height: 2.5rem;
-    padding: 0.45rem 0.2rem;
-  }
-
-  .masthead__tools {
-    gap: 0.1rem;
-  }
-
-  .theme-toggle {
-    width: 2rem;
-    height: 2rem;
-    margin-right: 0.15rem;
-  }
-
-  .theme-toggle svg {
-    width: 17px;
-    height: 17px;
+    padding: 0.45rem 0.25rem;
   }
 
   .profile-link {
-    width: 2rem;
-    height: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
   .profile-link svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 
   .hero__copy {
@@ -1204,7 +1199,7 @@
 
   .controls {
     left: var(--gutter);
-    right: var(--gutter);
+    right: calc(var(--gutter) + 2.875rem);
     bottom: 0.9rem;
     width: auto;
     padding-top: 0;
@@ -1219,6 +1214,7 @@
     display: flex;
     justify-content: center;
     width: 100%;
+    min-height: 2.375rem;
   }
 
   .drop-button__key {
@@ -1227,6 +1223,26 @@
 
   .drop-button__arrow {
     display: inline;
+  }
+
+  .theme-toggle {
+    left: auto;
+    right: var(--gutter);
+    bottom: 0.9rem;
+    width: 2.375rem;
+    height: 2.375rem;
+    padding: 0;
+    border-radius: 5px;
+    transform: none;
+  }
+
+  .theme-toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .theme-toggle__label {
+    display: none;
   }
 
   .hero__foot {
@@ -1279,12 +1295,12 @@
   }
 
   .nav {
-    gap: 0.05rem 0.22rem;
-    font-size: 0.66rem;
+    gap: 0.05rem 0.3rem;
+    font-size: 0.7rem;
   }
 
   .nav a {
-    padding: 0.45rem 0.12rem;
+    padding: 0.45rem 0.15rem;
   }
 
   .profiles {
@@ -1292,23 +1308,8 @@
   }
 
   .profile-link {
-    width: 1.875rem;
-    height: 1.875rem;
-  }
-
-  .profile-link svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .theme-toggle {
-    width: 1.875rem;
-    height: 1.875rem;
-  }
-
-  .profile-link svg {
-    width: 18px;
-    height: 18px;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }
 
