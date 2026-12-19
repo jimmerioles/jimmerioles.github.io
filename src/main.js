@@ -31,6 +31,9 @@ const counterValue = document.getElementById('counter-value');
 const counterDots = document.getElementById('counter-dots');
 const prizeDialog = document.getElementById('prize-dialog');
 const prizeCard = prizeDialog.querySelector('.prize-card');
+const prizePoster = document.getElementById('prize-poster');
+const prizeVideo = document.getElementById('prize-video');
+const prizePlay = document.getElementById('prize-play');
 const prizeNumber = document.getElementById('prize-number');
 const prizeTitle = document.getElementById('prize-title');
 const prizeBlurb = document.getElementById('prize-blurb');
@@ -336,11 +339,37 @@ function updateCounter() {
   }
 }
 
+let activePrizeProject = null;
+
+function resetPrizeMedia() {
+  prizeVideo.pause();
+  if (prizeVideo.hasAttribute('src')) {
+    prizeVideo.removeAttribute('src');
+    prizeVideo.load();
+  }
+  prizeVideo.hidden = true;
+  prizePoster.hidden = false;
+  prizePlay.hidden = !activePrizeProject?.video;
+}
+
 function showPrize(project) {
+  activePrizeProject = project;
   prizeNumber.textContent = `Prize ${project.number} / ${String(totalProjects).padStart(2, '0')}`;
   prizeTitle.textContent = project.title;
   prizeBlurb.textContent = project.blurb;
   prizeSwatch.style.background = project.color;
+
+  prizeVideo.pause();
+  if (prizeVideo.hasAttribute('src')) {
+    prizeVideo.removeAttribute('src');
+    prizeVideo.load();
+  }
+  prizeVideo.hidden = true;
+  prizePoster.src = project.poster;
+  prizePoster.alt = `${project.title} project preview`;
+  prizePoster.hidden = false;
+  prizePlay.hidden = !project.video;
+  prizePlay.setAttribute('aria-label', `Play explainer video for ${project.title}`);
 
   const links = [];
   if (project.live) {
@@ -389,11 +418,26 @@ function closePrize() {
 
 prizeClose.addEventListener('click', closePrize);
 prizeAgain.addEventListener('click', closePrize);
+prizeDialog.addEventListener('click', (event) => {
+  if (event.target === prizeDialog) closePrize();
+});
+prizePlay.addEventListener('click', () => {
+  const project = activePrizeProject;
+  if (!project?.video) return;
+  prizeVideo.src = project.video;
+  prizeVideo.poster = project.poster;
+  prizeVideo.setAttribute('aria-label', `${project.title} explainer video`);
+  prizeVideo.hidden = false;
+  prizePoster.hidden = true;
+  prizePlay.hidden = true;
+  prizeVideo.play()?.catch(() => {});
+});
 prizeDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
   closePrize();
 });
 prizeDialog.addEventListener('close', () => {
+  resetPrizeMedia();
   if (state === 'reveal' && clawSettled) {
     state = 'ready';
     dropButton.disabled = false;

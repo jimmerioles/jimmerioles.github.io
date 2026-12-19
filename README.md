@@ -38,8 +38,9 @@ It includes:
   pairwise separation, rolling, sleep, and a held state for the claw.
 - A complete grab sequence: aim, descend, close, lift, travel, release, prize
   door, project card.
-- A native `<dialog>` prize card with the project title, blurb, tags, live
-  demo, case study, and source links, and a replay action.
+- A media-led `<dialog>` prize card with a project poster, optional local
+  explainer video, title, blurb, tags, live demo, case study, and source links,
+  and a replay action.
 - A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
 - A reduced-motion path.
 - A toggleable right-edge stats rail (`~` or `?stats`) with frame pacing,
@@ -131,7 +132,8 @@ src/machine.js      the machine model and its moving parts
 src/prizes.js       the eight prize objects
 src/physics.js      the small pile solver
 src/textures.js     canvas textures: marquee, tags, display, print
-src/projects.js     placeholder project data
+src/projects.js     real project data, links, posters, and explainer videos
 src/style.css       layout, type, dialog, responsive rules
 src/stats.js        live frame, render, page, and device diagnostics
+public/media/       project posters and compressed explainer videos
 ```

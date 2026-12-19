@@ -181,21 +181,31 @@
 
     <dialog class="prize-dialog" id="prize-dialog" aria-labelledby="prize-title">
       <article class="prize-card">
-        <header class="prize-card__head">
-          <p class="mono" id="prize-number">Prize 00 / 08</p>
+        <div class="prize-card__media">
+          <img class="prize-card__poster" id="prize-poster" alt="" decoding="async" />
+          <video class="prize-card__video" id="prize-video" controls playsinline preload="metadata" hidden></video>
+          <button class="prize-card__play" id="prize-play" type="button" hidden>
+            <span class="prize-card__play-icon" aria-hidden="true"></span>
+            Play explainer
+          </button>
           <button class="prize-card__close" id="prize-close" type="button" aria-label="Close prize card">
             Close <span aria-hidden="true">×</span>
           </button>
-        </header>
-        <div class="prize-card__swatch" id="prize-swatch" aria-hidden="true"></div>
-        <h2 class="prize-card__title" id="prize-title">Prize</h2>
-        <p class="prize-card__blurb" id="prize-blurb"></p>
-        <ul class="prize-card__tags" id="prize-tags"></ul>
-        <div class="prize-card__actions">
-          <div class="prize-card__links" id="prize-links"></div>
-          <button class="prize-card__again" id="prize-again" type="button">
-            Play again
-          </button>
+        </div>
+        <div class="prize-card__content">
+          <header class="prize-card__head">
+            <span class="prize-card__swatch" id="prize-swatch" aria-hidden="true"></span>
+            <p class="mono" id="prize-number">Prize 00 / 08</p>
+          </header>
+          <h2 class="prize-card__title" id="prize-title">Prize</h2>
+          <p class="prize-card__blurb" id="prize-blurb"></p>
+          <ul class="prize-card__tags" id="prize-tags"></ul>
+          <div class="prize-card__actions">
+            <div class="prize-card__links" id="prize-links"></div>
+            <button class="prize-card__again" id="prize-again" type="button">
+              Play again
+            </button>
+          </div>
         </div>
       </article>
     </dialog>
