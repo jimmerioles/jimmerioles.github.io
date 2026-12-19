@@ -636,7 +636,6 @@
 
   .prize-dialog::backdrop {
     background: var(--scrim);
-    backdrop-filter: blur(5px);
   }
 
   .prize-card {
@@ -701,10 +700,6 @@
     line-height: 1;
     text-transform: uppercase;
     backdrop-filter: blur(8px);
-    transition:
-      background-color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out),
-      color 0.2s var(--ease-out);
   }
 
   .prize-card__close {
@@ -801,6 +796,10 @@
     border-bottom: 1px solid var(--ink);
     padding-bottom: 2px;
     white-space: nowrap;
+  }
+
+  .prize-card__link:hover {
+    color: var(--accent-on-light);
   }
 
   .prize-card__sub-link {

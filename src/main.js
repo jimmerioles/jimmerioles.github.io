@@ -965,6 +965,12 @@ let previousClawZ = claw.z;
 
 function animate(timestamp) {
   timer.update(timestamp);
+  if (prizeDialog.open) {
+    // The modal owns the screen; keep the main thread free for its media and
+    // controls and resume the scene cleanly when it closes.
+    requestAnimationFrame(animate);
+    return;
+  }
   const dt = Math.min(timer.getDelta(), 0.05);
 
   if (state === 'ready') {
@@ -1083,6 +1089,7 @@ function animate(timestamp) {
     machine.parts.interiorFill.intensity = 6 + Math.sin(now * 1.3) * 0.15;
   }
 
+  // Keep hover feedback immediate while the pointer is over page chrome.
   if (!(chromeHover && state === 'ready')) {
     renderer.render(scene, camera);
   }
