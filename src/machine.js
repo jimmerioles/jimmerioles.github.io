@@ -134,15 +134,15 @@ export function createMachine({ noiseTexture }) {
     toneMapped: false,
   });
 
-  // Lit accent plastic: a deeper base color keeps the rendered midtone close
-  // to the flat accent after tone mapping and clearcoat highlights.
+  // Lit accent plastic: a deeper base with low specular and no clearcoat
+  // keeps the lit knob and button close to the flat accent under tone mapping.
   const accentPlastic = new THREE.MeshPhysicalMaterial({
-    color: 0xaa5409,
-    roughness: 0.46,
-    metalness: 0.02,
-    clearcoat: 0.32,
-    clearcoatRoughness: 0.24,
-    envMapIntensity: 0.38,
+    color: 0x904505,
+    roughness: 0.7,
+    metalness: 0,
+    specularIntensity: 0.18,
+    clearcoat: 0,
+    envMapIntensity: 0.12,
   });
 
   const cream = new THREE.MeshStandardMaterial({
