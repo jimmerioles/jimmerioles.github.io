@@ -632,6 +632,10 @@ let dragging = false;
 
 const buttonRaycaster = new THREE.Raycaster();
 const buttonPointer = new THREE.Vector2();
+const aimRaycaster = new THREE.Raycaster();
+const aimPointer = new THREE.Vector2();
+const aimPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.15);
+const aimHit = new THREE.Vector3();
 
 function isOverMachineButton(event) {
   const target = renderer.domElement.getBoundingClientRect();
@@ -642,12 +646,16 @@ function isOverMachineButton(event) {
 }
 
 function setTargetFromEvent(event) {
-  const rect = dragSurface.getBoundingClientRect();
-  const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-  const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+  const rect = renderer.domElement.getBoundingClientRect();
+  aimPointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  aimPointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  aimRaycaster.setFromCamera(aimPointer, camera);
+  if (!aimRaycaster.ray.intersectPlane(aimPlane, aimHit)) return;
 
-  targetX = clamp(nx * 0.58, -0.45, 0.45);
-  targetZ = clamp(ny * 0.42, -0.27, 0.27);
+  // Map the pointer onto the prize plane inside the machine, not onto the
+  // rectangular DOM hit area, so the claw follows the point under the cursor.
+  targetX = clamp(aimHit.x - machine.group.position.x, -0.45, 0.45);
+  targetZ = clamp(aimHit.z, -0.27, 0.27);
 }
 
 dragSurface.addEventListener('pointerdown', (event) => {
@@ -896,6 +904,41 @@ function fitMobileCamera(width, height) {
   });
 }
 
+const dragProjection = new THREE.Vector3();
+
+function layoutDragSurface(width, height) {
+  if (!machineFitPoints.length) return;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+
+  for (const point of machineFitPoints) {
+    dragProjection
+      .set(point.x + machine.group.position.x, point.y, point.z)
+      .project(camera);
+    const px = ((dragProjection.x + 1) / 2) * width;
+    const py = ((1 - dragProjection.y) / 2) * height;
+    minX = Math.min(minX, px);
+    maxX = Math.max(maxX, px);
+    minY = Math.min(minY, py);
+    maxY = Math.max(maxY, py);
+  }
+
+  const pad = clamp(Math.min(width, height) * 0.012, 8, 16);
+  const left = clamp(minX - pad, 0, width - 1);
+  const top = clamp(minY - pad, 0, height - 1);
+  const right = clamp(maxX + pad, left + 1, width);
+  const bottom = clamp(maxY + pad, top + 1, height);
+
+  dragSurface.style.left = `${left}px`;
+  dragSurface.style.top = `${top}px`;
+  dragSurface.style.width = `${right - left}px`;
+  dragSurface.style.height = `${bottom - top}px`;
+  dragSurface.style.right = 'auto';
+  dragSurface.style.bottom = 'auto';
+}
+
 function applyLayout() {
   const width = window.innerWidth;
   const height = window.innerHeight;
@@ -939,8 +982,10 @@ function applyLayout() {
   camera.updateProjectionMatrix();
   camera.position.set(cameraGoal.x, cameraGoal.y, cameraGoal.z);
   camera.lookAt(cameraGoal.tx, cameraGoal.ty, cameraGoal.tz);
+  camera.updateMatrixWorld(true);
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  layoutDragSurface(width, height);
 }
 
 window.addEventListener('resize', applyLayout);
@@ -1073,8 +1118,8 @@ function animate(timestamp) {
   if (clawMoved || prizesMoving || state !== 'ready') reflectionDirty = true;
   if (!prizeDialog.open) updateReflections(performance.now());
 
-  const floatX = isMobile || reducedMotion ? 0 : pointer.x * 0.12;
-  const floatY = isMobile || reducedMotion ? 0 : pointer.y * 0.06;
+  const floatX = isMobile || reducedMotion || dragging ? 0 : pointer.x * 0.12;
+  const floatY = isMobile || reducedMotion || dragging ? 0 : pointer.y * 0.06;
   camera.position.x += (cameraGoal.x + floatX - camera.position.x) * 0.035;
   camera.position.y += (cameraGoal.y - floatY - camera.position.y) * 0.035;
   camera.position.z += (cameraGoal.z - camera.position.z) * 0.035;
