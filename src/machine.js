@@ -111,19 +111,6 @@ export function createMachine({ noiseTexture }) {
     envMapIntensity: 0.9,
   });
 
-  // Lower cabinet panels sit in softer light and side panels face the key
-  // light directly, so each gets a matched powder-coat value.
-  const baseDark = cabinetDark.clone();
-  baseDark.color.setHex(0x1d1d1d);
-  const sideDark = new THREE.MeshPhysicalMaterial({
-    color: 0x111111,
-    roughness: 0.62,
-    metalness: 0.05,
-    clearcoat: 0.12,
-    clearcoatRoughness: 0.5,
-    envMapIntensity: 0.45,
-  });
-
   const trim = new THREE.MeshStandardMaterial({
     color: 0xb8bcc0,
     roughness: 0.3,
@@ -193,7 +180,7 @@ export function createMachine({ noiseTexture }) {
   // Base and cabinet
   // -------------------------------------------------------------------------
 
-  const plinth = rounded(1.5, 0.08, 1.1, 0.015, baseDark);
+  const plinth = rounded(1.5, 0.08, 1.1, 0.015, cabinetDark);
   plinth.position.y = 0.04;
   group.add(plinth);
 
@@ -205,7 +192,7 @@ export function createMachine({ noiseTexture }) {
   frontPanel.position.set(0, 0.52, 0.501);
   group.add(frontPanel);
 
-  const kick = box(1.36, 0.1, 0.012, baseDark);
+  const kick = box(1.36, 0.1, 0.012, cabinetDark);
   kick.position.set(0, 0.13, 0.512);
   group.add(kick);
 
@@ -215,7 +202,7 @@ export function createMachine({ noiseTexture }) {
 
   // Side reveal lines.
   for (const side of [-1, 1]) {
-    const seam = box(0.008, 0.64, 0.86, sideDark);
+    const seam = box(0.008, 0.64, 0.86, cabinetDark);
     seam.position.set(side * 0.701, 0.53, 0);
     group.add(seam);
   }
@@ -224,7 +211,7 @@ export function createMachine({ noiseTexture }) {
   // Chute, tray, coin slot, display, sticker
   // -------------------------------------------------------------------------
 
-  const chute = rounded(0.4, 0.27, 0.03, 0.01, baseDark);
+  const chute = rounded(0.4, 0.27, 0.03, 0.01, cabinetDark);
   chute.position.set(-0.38, 0.4, 0.508);
   group.add(chute);
 
