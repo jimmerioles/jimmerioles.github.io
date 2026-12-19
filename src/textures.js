@@ -76,7 +76,7 @@ export function makeMarqueeTexture() {
     const logoSize = 144;
     const logoY = 28;
     const gap = 36;
-    const name = 'Jim Merioles';
+    const name = 'JIM MERIOLES';
     const role = 'SENIOR FULLSTACK + PRODUCT + AGENTIC ENGINEER';
 
     ctx.letterSpacing = '0.5px';
