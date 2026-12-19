@@ -282,13 +282,13 @@ export function makeStickerTexture() {
   ctx.arc(128, 128, 108, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.strokeStyle = 'rgba(23, 22, 16, 0.55)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(128, 128, 92, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#171610';
   ctx.font = '500 20px "DM Mono", ui-monospace, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
