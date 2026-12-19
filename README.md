@@ -1,7 +1,7 @@
 # The Claw
 
 The project base for the portfolio cover: a precision-built claw machine.
-Fifteen objects, fifteen projects. Drag to aim, press to drop, and whatever comes
+Twelve objects, twelve projects. Drag to aim, press to drop, and whatever comes
 out is yours.
 
 ![The Claw preview](./preview.webp)
@@ -31,10 +31,10 @@ It includes:
 - A fully modelled machine built from primitives: powder-coated cabinet, glass
   case, printed marquee, chrome gantry, articulated three-prong claw with capsule
   links and hinge pins, joystick, prize door, coin slot, seven-segment counter.
-- Fifteen procedural prize objects, each with its own material, shape, colour,
+- Twelve procedural prize objects, each with its own material, shape, colour,
   and numbered hang tag, one for each real project: the six pinned GitHub repos
-  plus `run`, `screen-print`, `kaiju-pinball`, `morph`, `papercoaster`,
-  `capture`, `hush`, `zoetrope`, and `camera`.
+  plus `run`, `screen-print`, `kaiju-pinball`, `morph`, `papercoaster`, and
+  `capture`.
 - A small custom solver for the prize pile: gravity, floor and wall collisions,
   pairwise separation, rolling, sleep, and a held state for the claw.
 - A complete grab sequence: aim, descend, close, lift, travel, release, prize
@@ -85,14 +85,14 @@ interactive reference in
    falls through the floor chute, the door pops, and the card appears.
 5. **Keep.** The prize is removed from the pile, the counter updates on the
    machine and in the page, and the card links to the case study.
-6. **Reset.** After all fifteen are collected, the button becomes a reset and the
+6. **Reset.** After all twelve are collected, the button becomes a reset and the
    pile drops back in.
 
 ## Technical notes
 
 - three.js r187, vanilla, one canvas. No React and no R3F.
 - GSAP for the grab timeline and the card entrance.
-- Custom physics, not Rapier. Fifteen bodies in a box do not justify 3 MB of wasm.
+- Custom physics, not Rapier. Twelve bodies in a box do not justify 3 MB of wasm.
 - Procedural geometry only. No GLB, no KTX2, no external textures. The next pass
   should introduce those only if real models earn their place.
 - Reflective prizes sample a live 128px or 256px cube probe of the actual case,
@@ -130,7 +130,7 @@ interactive reference in
 index.html          page structure, copy, dialog
 src/main.js         renderer, scene, camera, input, sequence, UI wiring
 src/machine.js      the machine model and its moving parts
-src/prizes.js       the fifteen prize objects
+src/prizes.js       the twelve prize objects
 src/physics.js      the small pile solver
 src/textures.js     canvas textures: marquee, tags, display, print
 src/projects.js     real project data, links, posters, and explainer videos

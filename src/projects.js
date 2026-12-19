@@ -169,47 +169,6 @@ export const projects = [
     caseStudy: 'https://jimmerioles.github.io/capture/case-study/',
     repo: 'https://github.com/jimmerioles/capture',
   },
-  {
-    id: 'hush',
-    number: '13',
-    title: 'Hush',
-    blurb:
-      'A focus instrument you hold: eight notifications spiral into a grainy orb as a twelve-second ring fills.',
-    tags: ['Design study', 'Web Audio', '2026'],
-    color: '#94b5a0',
-    shape: 'orb',
-    poster: '/media/projects/hush-poster.webp',
-    video: '/media/projects/hush-explainer.mp4',
-    live: 'https://jimmerioles.github.io/hush/',
-    caseStudy: 'https://jimmerioles.github.io/hush/case-study.html',
-    repo: 'https://github.com/jimmerioles/hush',
-  },
-  {
-    id: 'zoetrope',
-    number: '14',
-    title: 'Zoetrope',
-    blurb:
-      'A walnut-and-brass zoetrope: twenty-four slats, twenty-four frames, and three reels you spin by hand.',
-    tags: ['Cover study', 'Three.js', '2026'],
-    color: '#b08055',
-    shape: 'drum',
-    poster: '/media/projects/zoetrope-poster.webp',
-    live: 'https://jimmerioles.github.io/zoetrope/',
-    repo: 'https://github.com/jimmerioles/zoetrope',
-  },
-  {
-    id: 'camera',
-    number: '15',
-    title: 'Camera',
-    blurb:
-      'A procedural Three.js camera you focus by hand: turn the ring, press the shutter, and watch the print develop.',
-    tags: ['Cover study', 'Shaders', '2026'],
-    color: '#6c7684',
-    shape: 'lens',
-    poster: '/media/projects/camera-poster.webp',
-    live: 'https://jimmerioles.github.io/camera/',
-    repo: 'https://github.com/jimmerioles/camera',
-  },
 ];
 
 export const totalProjects = projects.length;
