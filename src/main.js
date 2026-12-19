@@ -898,9 +898,13 @@ function animate(timestamp) {
   );
 
   if (heldBody) {
+    // Carried prizes stay rigidly attached to the grip. Any easing here makes
+    // them trail the claw during fast travel and appear left behind on release.
     grip.set(claw.x, gantryY - claw.cable - 0.135, claw.z).add(heldOffset);
-    heldBody.pos.lerp(grip, 1 - Math.exp(-14 * dt));
-    heldBody.quat.slerp(heldQuat, 1 - Math.exp(-8 * dt));
+    heldBody.pos.copy(grip);
+    heldBody.quat.copy(heldQuat);
+    heldBody.vel.set(0, 0, 0);
+    heldBody.angVel.set(0, 0, 0);
   }
 
   physics.step(dt);
