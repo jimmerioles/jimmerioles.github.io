@@ -284,6 +284,7 @@ const reflectionClaw = { x: claw.x, z: claw.z, cable: claw.cable, open: claw.ope
 let targetX = 0;
 let targetZ = 0;
 let state = 'intro';
+let clawSettled = true;
 let heldBody = null;
 const collected = new Set();
 const pointer = new THREE.Vector2();
@@ -298,8 +299,8 @@ const heldTargetVel = new THREE.Vector3();
 const heldTargetVelInstant = new THREE.Vector3();
 const heldDrift = new THREE.Vector3();
 const heldAccel = new THREE.Vector3();
-const HELD_SPRING = 420;
-const HELD_DAMPING = 32;
+const HELD_SPRING = 260;
+const HELD_DAMPING = 28;
 const HELD_MAX_DRIFT = 0.028;
 
 machine.setClaw(claw.x, claw.z);
@@ -370,7 +371,7 @@ prizeDialog.addEventListener('cancel', (event) => {
   closePrize();
 });
 prizeDialog.addEventListener('close', () => {
-  if (state === 'reveal') {
+  if (state === 'reveal' && clawSettled) {
     state = 'ready';
     dropButton.disabled = false;
   }
@@ -408,10 +409,6 @@ function deliverPrize(body) {
   if (!body) {
     machine.openFlap(true);
     gsap.delayedCall(0.5, () => machine.openFlap(false));
-    gsap.delayedCall(0.35, () => {
-      state = 'ready';
-      dropButton.disabled = false;
-    });
     return;
   }
 
@@ -464,6 +461,7 @@ function drop() {
   }
 
   state = 'dropping';
+  clawSettled = false;
   dropButton.disabled = true;
   dragSurface.classList.add('has-played');
 
@@ -474,12 +472,14 @@ function drop() {
   const liftCable = 0.22;
   const travelCable = 0.3;
 
+  // The gantry carries real weight: descend, close, lift clear of the pile,
+  // then traverse slowly before lowering and opening over the prize chute.
   const timeline = gsap.timeline();
 
   timeline.to(claw, {
     cable: downCable,
-    duration: 0.8,
-    ease: 'power2.in',
+    duration: 0.82,
+    ease: 'sine.inOut',
   }, 0);
 
   timeline.call(() => {
@@ -495,55 +495,63 @@ function drop() {
       heldBody.vel.set(0, 0, 0);
       heldBody.angVel.set(0, 0, 0);
     }
-  }, null, 0.82);
+  }, null, 0.9);
 
   timeline.to(claw, {
     open: 0,
     duration: 0.34,
     ease: 'power2.out',
-  }, 0.8);
+  }, 0.82);
 
   timeline.to(claw, {
     cable: liftCable,
-    duration: 0.72,
-    ease: 'power2.out',
-  }, 1.18);
+    duration: 0.88,
+    ease: 'sine.inOut',
+  }, 1.2);
 
   timeline.to(claw, {
     x: -0.38,
     z: 0.24,
-    duration: 0.92,
-    ease: 'power2.inOut',
-  }, 1.38);
+    duration: 1.32,
+    ease: 'sine.inOut',
+  }, 2.16);
 
   timeline.to(claw, {
     cable: travelCable,
-    duration: 0.3,
-    ease: 'power1.inOut',
-  }, 2.3);
+    duration: 0.34,
+    ease: 'sine.inOut',
+  }, 3.62);
 
   timeline.to(claw, {
     open: 1,
-    duration: 0.3,
+    duration: 0.28,
     ease: 'power2.out',
-  }, 2.58);
+  }, 4.0);
 
   timeline.call(() => {
     deliverPrize(heldBody);
-  }, null, 2.72);
+  }, null, 4.18);
 
   timeline.to(claw, {
     cable: REST_CABLE,
-    duration: 0.7,
-    ease: 'power2.inOut',
-  }, 3.0);
+    duration: 0.88,
+    ease: 'sine.inOut',
+  }, 4.36);
 
   timeline.to(claw, {
     x: 0,
     z: 0,
-    duration: 0.9,
-    ease: 'power2.inOut',
-  }, 3.0);
+    duration: 1.25,
+    ease: 'sine.inOut',
+  }, 4.36);
+
+  timeline.call(() => {
+    clawSettled = true;
+    if (state === 'dropping' || (state === 'reveal' && !prizeDialog.open)) {
+      state = 'ready';
+      dropButton.disabled = false;
+    }
+  }, null, 5.61);
 }
 
 // -----------------------------------------------------------------------------
