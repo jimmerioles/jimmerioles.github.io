@@ -16,7 +16,7 @@ function makeMaterial(project, noiseTexture) {
 
   if (project.shape === 'torus') {
     return new THREE.MeshPhysicalMaterial({
-      color: 0x121212,
+      color,
       metalness: 0.35,
       roughness: 0.24,
       clearcoat: 0.7,

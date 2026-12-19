@@ -36,7 +36,7 @@ const prizeTitle = document.getElementById('prize-title');
 const prizeBlurb = document.getElementById('prize-blurb');
 const prizeSwatch = document.getElementById('prize-swatch');
 const prizeTags = document.getElementById('prize-tags');
-const prizeLink = document.getElementById('prize-link');
+const prizeLinks = document.getElementById('prize-links');
 const prizeClose = document.getElementById('prize-close');
 const prizeAgain = document.getElementById('prize-again');
 
@@ -341,7 +341,30 @@ function showPrize(project) {
   prizeTitle.textContent = project.title;
   prizeBlurb.textContent = project.blurb;
   prizeSwatch.style.background = project.color;
-  prizeLink.href = project.link;
+
+  const links = [];
+  if (project.live) {
+    links.push({ label: 'Open live demo', href: project.live, primary: true });
+  } else if (project.repo) {
+    links.push({ label: 'View on GitHub', href: project.repo, primary: true });
+  }
+  if (project.caseStudy) {
+    links.push({ label: 'Case study', href: project.caseStudy });
+  }
+  if (project.repo && project.live) {
+    links.push({ label: 'GitHub', href: project.repo });
+  }
+  prizeLinks.innerHTML = links
+    .map((link) => `
+      <a
+        class="prize-card__${link.primary ? 'link' : 'sub-link'}"
+        href="${link.href}"
+        target="_blank"
+        rel="noreferrer"
+      >${link.label} <span aria-hidden="true">↗</span></a>
+    `)
+    .join('');
+
   prizeTags.innerHTML = project.tags
     .map((tag) => `<li class="tag">${tag}</li>`)
     .join('');

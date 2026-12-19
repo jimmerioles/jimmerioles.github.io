@@ -32,13 +32,14 @@ It includes:
   case, printed marquee, chrome gantry, articulated three-prong claw with capsule
   links and hinge pins, joystick, prize door, coin slot, seven-segment counter.
 - Eight procedural prize objects, each with its own material, shape, colour, and
-  numbered hang tag.
+  numbered hang tag, one for each real project: the six pinned GitHub repos plus
+  `run` and `screen-print`.
 - A small custom solver for the prize pile: gravity, floor and wall collisions,
   pairwise separation, rolling, sleep, and a held state for the claw.
 - A complete grab sequence: aim, descend, close, lift, travel, release, prize
   door, project card.
-- A native `<dialog>` prize card with the project title, blurb, tags, link, and
-  a replay action.
+- A native `<dialog>` prize card with the project title, blurb, tags, live
+  demo, case study, and source links, and a replay action.
 - A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
 - A reduced-motion path.
 - A toggleable right-edge stats rail (`~` or `?stats`) with frame pacing,
@@ -109,7 +110,7 @@ interactive reference in
 
 ## What the next pass needs
 
-- Real project content, links, and OG image.
+- An OG image and richer project case-study pages.
 - Sound design, off by default: motor, cable, grip, chute thud, marquee hum.
 - A proper device tier: drop transmission and shadows on low-end mobile, cap at
   30fps, and swap to a still poster if WebGL is unavailable.
