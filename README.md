@@ -60,6 +60,11 @@ The cover is designed as a poster: large editorial serif on the left, the object
 on the right, a small control block underneath, and a hairline grid over clean
 white. The machine is the only thing with weight.
 
+The accepted direction for the next design pass is recorded in
+[`docs/design/accent-direction.md`](./docs/design/accent-direction.md), with the
+interactive reference in
+[`docs/design/accent-study/index.html`](./docs/design/accent-study/index.html).
+
 ## How the interaction works
 
 1. **Aim.** Drag anywhere over the machine. The pointer maps to the claw's X and
