@@ -117,7 +117,7 @@ export function makeTagTexture(number) {
   ctx.fillStyle = '#f5f5f5';
   ctx.fillRect(0, 0, 128, 160);
 
-  ctx.fillStyle = '#d8442a';
+  ctx.fillStyle = '#d37520';
   ctx.fillRect(0, 0, 10, 160);
 
   ctx.strokeStyle = 'rgba(17, 17, 17, 0.25)';
@@ -167,7 +167,7 @@ export function makeFrontGraphicTexture() {
   ctx.textBaseline = 'middle';
   ctx.fillText('01', 256, 232);
 
-  ctx.fillStyle = '#d8442a';
+  ctx.fillStyle = '#d37520';
   ctx.fillRect(154, 390, 204, 3);
 
   ctx.fillStyle = 'rgba(17, 17, 17, 0.58)';
@@ -199,8 +199,8 @@ function drawDigit(ctx, x, y, digit, scale = 1) {
   const t = 9 * scale;
   const gap = 4 * scale;
   const active = SEGMENTS[digit] ?? [];
-  const on = '#ff3b1f';
-  const off = 'rgba(255, 59, 31, 0.10)';
+  const on = '#d37520';
+  const off = 'rgba(211, 117, 32, 0.10)';
 
   const seg = (name, sx, sy, sw, sh) => {
     ctx.fillStyle = active.includes(name) ? on : off;
@@ -221,7 +221,7 @@ export function makeDisplayTexture(value = 0, label = 'COLLECTED') {
   ctx.fillStyle = '#0b0b08';
   ctx.fillRect(0, 0, 512, 256);
 
-  ctx.strokeStyle = 'rgba(255, 59, 31, 0.22)';
+  ctx.strokeStyle = 'rgba(211, 117, 32, 0.22)';
   ctx.lineWidth = 2;
   ctx.strokeRect(10, 10, 492, 236);
 
@@ -233,13 +233,13 @@ export function makeDisplayTexture(value = 0, label = 'COLLECTED') {
   const startX = (512 - totalW) / 2;
   const startY = 52;
 
-  ctx.shadowColor = 'rgba(255, 59, 31, 0.55)';
+  ctx.shadowColor = 'rgba(211, 117, 32, 0.55)';
   ctx.shadowBlur = 16;
   drawDigit(ctx, startX, startY, Number(text[0]), scale);
   drawDigit(ctx, startX + digitW + gap, startY, Number(text[1]), scale);
   ctx.shadowBlur = 0;
 
-  ctx.fillStyle = 'rgba(255, 59, 31, 0.62)';
+  ctx.fillStyle = 'rgba(211, 117, 32, 0.62)';
   ctx.font = '500 18px "DM Mono", ui-monospace, monospace';
   ctx.textAlign = 'center';
   ctx.fillText(label, 256, 224);
@@ -277,7 +277,7 @@ export function makeStickerTexture() {
   const { canvas, ctx } = canvas2d(256, 256);
   ctx.clearRect(0, 0, 256, 256);
 
-  ctx.fillStyle = '#d8442a';
+  ctx.fillStyle = '#d37520';
   ctx.beginPath();
   ctx.arc(128, 128, 108, 0, Math.PI * 2);
   ctx.fill();

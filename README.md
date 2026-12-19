@@ -49,18 +49,18 @@ It includes:
 ## Art direction
 
 The machine is treated as a piece of furniture, not a carnival prop. Clean white
-cabinet, black frame, brushed aluminium, clear neutral glass, one red accent. The
-marquee and the printed front are the only places where the machine raises its
-voice. The marquee carries the Jim Merioles v1.2 monogram and wordmark in white on
-black, with the role line beneath, keeping the logo monochrome and the red
-accent for the hardware. The prizes are soft, collectible, and colour-coded so
-the pile reads as a set.
+cabinet, black frame, brushed aluminium, clear neutral glass, one orange accent
+(`#D37520`). The marquee and the printed front are the only places where the
+machine raises its voice. The marquee carries the Jim Merioles v1.2 monogram
+filled in the accent orange, with the white wordmark and muted role line on
+black. The prizes are soft, collectible, and colour-coded so the pile reads as a
+set.
 
 The cover is designed as a poster: large editorial serif on the left, the object
 on the right, a small control block underneath, and a hairline grid over clean
 white. The machine is the only thing with weight.
 
-The accepted direction for the next design pass is recorded in
+The accepted direction is recorded in
 [`docs/design/accent-direction.md`](./docs/design/accent-direction.md), with the
 interactive reference in
 [`docs/design/accent-study/index.html`](./docs/design/accent-study/index.html).
@@ -69,8 +69,8 @@ interactive reference in
 
 1. **Aim.** Drag anywhere over the machine. The pointer maps to the claw's X and
    Z inside the case. Arrow keys and WASD move the same target.
-2. **Drop.** Press the red button in the UI, or the physical button in the scene,
-   or Space.
+2. **Drop.** Press the accent button in the UI, or the physical button in the
+   scene, or Space.
 3. **Grab.** The claw descends and closes around a prize only if the prongs are
    within reach. Over empty floor it comes up empty, so aiming matters.
 4. **Deliver.** The gantry travels to the prize door, the claw opens, the prize
@@ -108,7 +108,8 @@ interactive reference in
 - A proper device tier: drop transmission and shadows on low-end mobile, cap at
   30fps, and swap to a still poster if WebGL is unavailable.
 - Mobile drag QA on iOS Safari and Android Chrome. The current touch path maps
-  horizontal drag to X and keeps Z centered so vertical scrolling still works.
+  horizontal drag to X and vertical drag to Z, with `touch-action: none` on the
+  drag surface.
 - A collectible shelf or a "your prizes" strip that persists across the session.
 - A small intro: coin drop, marquee flicker, prizes settling.
 - A production accessibility pass: live region for the prize reveal, focus return

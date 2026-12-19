@@ -5,7 +5,7 @@ export const projects = [
     title: 'Atlas',
     blurb: 'A mapping tool for teams who think in systems, not slides.',
     tags: ['Product', '2026'],
-    color: '#d8442a',
+    color: '#d37520',
     shape: 'cube',
     link: '#',
   },

@@ -371,7 +371,7 @@ export function createStats({ renderer }) {
     const lastY = yFor(Math.min(values[values.length - 1], maxFps));
     context.beginPath();
     context.arc(lastX, lastY, 2.5, 0, Math.PI * 2);
-    context.fillStyle = '#d8442a';
+    context.fillStyle = '#d37520';
     context.fill();
   }
 

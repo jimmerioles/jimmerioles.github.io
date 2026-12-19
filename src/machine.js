@@ -130,7 +130,7 @@ export function createMachine({ noiseTexture }) {
   });
 
   const red = new THREE.MeshPhysicalMaterial({
-    color: 0xd8442a,
+    color: 0xd37520,
     roughness: 0.3,
     metalness: 0.08,
     clearcoat: 1,
@@ -176,7 +176,7 @@ export function createMachine({ noiseTexture }) {
     depthWrite: false,
   });
 
-  const led = new THREE.MeshBasicMaterial({ color: 0xff3b1f, toneMapped: false });
+  const led = new THREE.MeshBasicMaterial({ color: 0xd37520, toneMapped: false });
   const lightStripMaterial = new THREE.MeshBasicMaterial({ color: 0xf1f5ff, toneMapped: false });
 
   // -------------------------------------------------------------------------
@@ -442,7 +442,7 @@ export function createMachine({ noiseTexture }) {
   const pitRing = new THREE.Mesh(
     new THREE.RingGeometry(0.36, 0.373, 80),
     new THREE.MeshBasicMaterial({
-      color: 0xd8442a,
+      color: 0xd37520,
       transparent: true,
       opacity: 0.3,
       side: THREE.DoubleSide,
