@@ -293,6 +293,14 @@ const heldOffset = new THREE.Vector3();
 const heldQuat = new THREE.Quaternion().setFromEuler(
   new THREE.Euler(0.08, 0.5, -0.08),
 );
+const heldTargetPrev = new THREE.Vector3();
+const heldTargetVel = new THREE.Vector3();
+const heldTargetVelInstant = new THREE.Vector3();
+const heldDrift = new THREE.Vector3();
+const heldAccel = new THREE.Vector3();
+const HELD_SPRING = 420;
+const HELD_DAMPING = 32;
+const HELD_MAX_DRIFT = 0.028;
 
 machine.setClaw(claw.x, claw.z);
 machine.setCable(claw.cable);
@@ -408,6 +416,14 @@ function deliverPrize(body) {
   }
 
   const project = body.project;
+  // Release from the true grip point, not from any residual sway offset.
+  grip.set(claw.x, gantryY - claw.cable - 0.135, claw.z).add(heldOffset);
+  body.pos.copy(grip);
+  body.mesh.position.copy(grip);
+  body.quat.copy(heldQuat);
+  body.mesh.quaternion.copy(heldQuat);
+  body.vel.set(0, 0, 0);
+  body.angVel.set(0, 0, 0);
   body.held = false;
   body.removed = true;
   heldBody = null;
@@ -474,6 +490,8 @@ function drop() {
     if (heldBody) {
       heldOffset.subVectors(heldBody.pos, grip);
       if (heldOffset.length() > 0.07) heldOffset.setLength(0.07);
+      heldTargetPrev.copy(grip).add(heldOffset);
+      heldTargetVel.set(0, 0, 0);
       heldBody.vel.set(0, 0, 0);
       heldBody.angVel.set(0, 0, 0);
     }
@@ -898,12 +916,37 @@ function animate(timestamp) {
   );
 
   if (heldBody) {
-    // Carried prizes stay rigidly attached to the grip. Any easing here makes
-    // them trail the claw during fast travel and appear left behind on release.
+    // Carry the prize on a stiff, slightly underdamped spring with velocity
+    // feed-forward. It stays with the grip at steady speed, shows a small
+    // amount of weight under acceleration, and never trails far behind.
     grip.set(claw.x, gantryY - claw.cable - 0.135, claw.z).add(heldOffset);
-    heldBody.pos.copy(grip);
-    heldBody.quat.copy(heldQuat);
-    heldBody.vel.set(0, 0, 0);
+    if (dt > 0) {
+      heldTargetVelInstant.subVectors(grip, heldTargetPrev).divideScalar(dt);
+      if (heldTargetVelInstant.lengthSq() > 16) heldTargetVelInstant.setLength(4);
+      heldTargetVel.lerp(heldTargetVelInstant, 1 - Math.exp(-22 * dt));
+    }
+    heldTargetPrev.copy(grip);
+
+    heldDrift.subVectors(grip, heldBody.pos);
+    heldAccel
+      .copy(heldDrift)
+      .multiplyScalar(HELD_SPRING)
+      .addScaledVector(heldTargetVel, HELD_DAMPING)
+      .addScaledVector(heldBody.vel, -HELD_DAMPING);
+    heldBody.vel.addScaledVector(heldAccel, dt);
+    heldBody.pos.addScaledVector(heldBody.vel, dt);
+
+    heldDrift.subVectors(heldBody.pos, grip);
+    const driftLength = heldDrift.length();
+    if (driftLength > HELD_MAX_DRIFT) {
+      heldBody.pos.copy(grip).addScaledVector(heldDrift, HELD_MAX_DRIFT / driftLength);
+      const outward = heldBody.vel.dot(heldDrift);
+      if (outward > 0) {
+        heldBody.vel.addScaledVector(heldDrift, -outward / (driftLength * driftLength));
+      }
+    }
+
+    heldBody.quat.slerp(heldQuat, 1 - Math.exp(-24 * dt));
     heldBody.angVel.set(0, 0, 0);
   }
 
