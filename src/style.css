@@ -227,11 +227,19 @@
     position: absolute;
     inset: 0;
     z-index: 0;
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 96px 96px;
-    mask-image: radial-gradient(80% 80% at 50% 50%, black 20%, transparent 78%);
+    background: var(--grid-line);
+    -webkit-mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='97' height='168' viewBox='0 0 97 168'%3E%3Cpath d='M48.5 0 97 28v56l-48.5 28L0 84V28Z' fill='none' stroke='white' stroke-width='1'/%3E%3Cpath d='M48.5 112v56' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E"),
+      radial-gradient(80% 80% at 50% 50%, black 20%, transparent 78%);
+    -webkit-mask-size: 97px 168px, 100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='97' height='168' viewBox='0 0 97 168'%3E%3Cpath d='M48.5 0 97 28v56l-48.5 28L0 84V28Z' fill='none' stroke='white' stroke-width='1'/%3E%3Cpath d='M48.5 112v56' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E"),
+      radial-gradient(80% 80% at 50% 50%, black 20%, transparent 78%);
+    mask-size: 97px 168px, 100% 100%;
+    mask-repeat: repeat, no-repeat;
+    mask-composite: intersect;
     pointer-events: none;
   }
 
