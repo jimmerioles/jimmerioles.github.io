@@ -60,6 +60,50 @@ function makeMaterial(project, noiseTexture) {
     });
   }
 
+  if (project.shape === 'tetrahedron') {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      metalness: 0.12,
+      roughness: 0.24,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 1.1,
+    });
+  }
+
+  if (project.shape === 'orb') {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      metalness: 0.05,
+      roughness: 0.44,
+      clearcoat: 0.38,
+      clearcoatRoughness: 0.3,
+      envMapIntensity: 0.75,
+    });
+  }
+
+  if (project.shape === 'drum') {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      metalness: 0.12,
+      roughness: 0.5,
+      clearcoat: 0.2,
+      clearcoatRoughness: 0.4,
+      envMapIntensity: 0.75,
+    });
+  }
+
+  if (project.shape === 'lens') {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      metalness: 0.5,
+      roughness: 0.3,
+      clearcoat: 0.4,
+      clearcoatRoughness: 0.2,
+      envMapIntensity: 1.1,
+    });
+  }
+
   return new THREE.MeshPhysicalMaterial({
     color,
     metalness: 0.02,
@@ -95,6 +139,16 @@ function makeGeometry(shape) {
       return new THREE.DodecahedronGeometry(0.115, 0);
     case 'octahedron':
       return new THREE.OctahedronGeometry(0.12, 0);
+    case 'knot':
+      return new THREE.TorusKnotGeometry(0.075, 0.026, 96, 14, 2, 3);
+    case 'tetrahedron':
+      return new THREE.TetrahedronGeometry(0.135, 0);
+    case 'orb':
+      return new THREE.SphereGeometry(0.1, 48, 32);
+    case 'drum':
+      return new THREE.CylinderGeometry(0.1, 0.1, 0.14, 32);
+    case 'lens':
+      return new THREE.CylinderGeometry(0.1, 0.1, 0.072, 40);
     case 'cube':
     default:
       return new RoundedBoxGeometry(0.19, 0.19, 0.19, 5, 0.05);
@@ -194,6 +248,43 @@ function addDetails(group, project) {
     group.add(ring);
   }
 
+  if (project.shape === 'orb') {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.128, 0.0045, 10, 64), dark);
+    ring.rotation.x = Math.PI * 0.46;
+    ring.rotation.y = Math.PI * 0.1;
+    ring.castShadow = true;
+    group.add(ring);
+  }
+
+  if (project.shape === 'drum') {
+    for (const y of [-0.056, 0.056]) {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.101, 0.006, 10, 48), dark);
+      band.rotation.x = Math.PI / 2;
+      band.position.y = y;
+      band.castShadow = true;
+      group.add(band);
+    }
+    const inlay = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.0025, 8, 48), cream);
+    inlay.rotation.x = Math.PI / 2;
+    inlay.castShadow = false;
+    group.add(inlay);
+  }
+
+  if (project.shape === 'lens') {
+    for (const y of [-0.036, 0.036]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.006, 12, 48), cream);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = y;
+      ring.castShadow = true;
+      group.add(ring);
+
+      const glass = new THREE.Mesh(new THREE.CircleGeometry(0.061, 36), dark);
+      glass.rotation.x = y > 0 ? -Math.PI / 2 : Math.PI / 2;
+      glass.position.y = y > 0 ? y + 0.001 : y - 0.001;
+      group.add(glass);
+    }
+  }
+
   // A tiny hang tag. Sprites always face the camera, which keeps the number
   // readable while the prize tumbles.
   const tagTexture = makeTagTexture(project.number);
@@ -237,6 +328,11 @@ export function createPrize(project, { noiseTexture }) {
   if (project.shape === 'torus') radius = 0.125;
   if (project.shape === 'dodecahedron') radius = 0.12;
   if (project.shape === 'octahedron') radius = 0.125;
+  if (project.shape === 'knot') radius = 0.13;
+  if (project.shape === 'tetrahedron') radius = 0.135;
+  if (project.shape === 'orb') radius = 0.12;
+  if (project.shape === 'drum') radius = 0.12;
+  if (project.shape === 'lens') radius = 0.12;
 
   return { group, radius, project };
 }

@@ -146,12 +146,13 @@ const physics = new PrizePhysics({
 
 const prizeEntries = projects.map((project, index) => {
   const prize = createPrize(project, { noiseTexture });
-  const angle = (index / totalProjects) * Math.PI * 2;
-  const radius = 0.16 + (index % 3) * 0.06;
+  // Golden-angle spiral spreads the pile evenly as the roster grows.
+  const angle = index * 2.399963229728653;
+  const radius = 0.06 + Math.sqrt(index) * 0.06;
   const home = new THREE.Vector3(
     Math.cos(angle) * radius,
-    1.26 + index * (0.42 / Math.max(1, totalProjects - 1)),
-    Math.sin(angle) * radius * 0.62,
+    1.24 + index * (0.44 / Math.max(1, totalProjects - 1)),
+    Math.sin(angle) * radius * 0.58,
   );
   const homeQuat = new THREE.Quaternion().setFromEuler(
     new THREE.Euler(
