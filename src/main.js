@@ -621,7 +621,18 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
+let chromeHover = false;
+const chromeSelector = '.masthead a, .theme-toggle, .controls button, .stats-tab, .stats-panel, .prize-dialog';
+
 window.addEventListener('pointermove', (event) => {
+  // Pause idle scene rendering while the pointer is over page chrome so link
+  // hover states paint immediately instead of waiting behind a WebGL frame.
+  chromeHover = event.pointerType === 'mouse' &&
+    event.target instanceof Element &&
+    Boolean(event.target.closest(chromeSelector));
+
+  if (chromeHover) return;
+
   // Keep the subtle camera float tied to the machine surface so moving across
   // the masthead or footer never drags the scene around under the pointer.
   const rect = dragSurface.getBoundingClientRect();
@@ -635,6 +646,10 @@ window.addEventListener('pointermove', (event) => {
   }
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
   pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
+});
+
+document.documentElement.addEventListener('pointerleave', () => {
+  chromeHover = false;
 });
 
 // -----------------------------------------------------------------------------
@@ -943,7 +958,9 @@ function animate(timestamp) {
     machine.parts.interiorFill.intensity = 6 + Math.sin(now * 1.3) * 0.15;
   }
 
-  renderer.render(scene, camera);
+  if (!(chromeHover && state === 'ready')) {
+    renderer.render(scene, camera);
+  }
   stats.sample(performance.now());
   requestAnimationFrame(animate);
 }

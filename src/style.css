@@ -373,7 +373,6 @@
     border: 0;
     border-radius: 50%;
     color: var(--accent);
-    transition: color 0.25s var(--ease-out);
   }
 
   .theme-toggle:hover {
@@ -411,9 +410,6 @@
     height: 2.5rem;
     border-radius: 5px;
     color: var(--ink);
-    transition:
-      background-color 0.25s var(--ease-out),
-      color 0.25s var(--ease-out);
   }
 
   .profile-link:hover {
