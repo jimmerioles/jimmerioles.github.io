@@ -96,8 +96,9 @@ interactive reference in
   refreshed only while the claw or prize pile is moving.
 - Canvas textures for the marquee, prize tags, front print, label, sticker, and
   seven-segment display.
-- One transmissive front glass panel for the case. The sides use a cheaper
-  transparent material. This is the main GPU cost.
+- One shared lightweight transparent glass material across all four case
+  panels, with restrained clearcoat reflections so the glass stays clear over
+  both light and dark backgrounds.
 - Pixel ratio capped at 2. A top strip `RectAreaLight` lights the case, with a
   1024 shadow-casting spotlight for grounding. Soft floor contact shadows sit
   under the prizes, and the cabinet uses one studio contact shadow instead of a

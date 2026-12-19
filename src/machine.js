@@ -163,25 +163,12 @@ export function createMachine({ noiseTexture }) {
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     metalness: 0,
-    roughness: 0.02,
-    transmission: 1,
-    thickness: 0.01,
-    ior: 1.45,
+    roughness: 0.05,
     transparent: true,
-    opacity: 1,
-    envMapIntensity: 1.25,
-    side: THREE.FrontSide,
-    depthWrite: false,
-  });
-
-  const sideGlass = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    metalness: 0,
-    roughness: 0.04,
-    transparent: true,
-    opacity: 0.09,
-    clearcoat: 1,
-    clearcoatRoughness: 0.03,
+    opacity: 0.035,
+    clearcoat: 0.5,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 0.25,
     side: THREE.DoubleSide,
     depthWrite: false,
   });
@@ -418,7 +405,7 @@ export function createMachine({ noiseTexture }) {
   frontGlass.castShadow = false;
   group.add(frontGlass);
 
-  const backGlass = plane(1.3, glassTop - glassBottom, sideGlass);
+  const backGlass = plane(1.3, glassTop - glassBottom, glass);
   backGlass.position.set(0, (glassTop + glassBottom) / 2, -0.464);
   backGlass.rotation.y = Math.PI;
   group.add(backGlass);
@@ -426,7 +413,7 @@ export function createMachine({ noiseTexture }) {
   const glassPanels = [frontGlass, backGlass];
 
   for (const side of [-1, 1]) {
-    const sidePanel = plane(0.9, glassTop - glassBottom, sideGlass);
+    const sidePanel = plane(0.9, glassTop - glassBottom, glass);
     sidePanel.position.set(side * 0.665, (glassTop + glassBottom) / 2, 0);
     sidePanel.rotation.y = (side * Math.PI) / 2;
     group.add(sidePanel);
