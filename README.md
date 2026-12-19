@@ -39,39 +39,44 @@ It includes:
   pairwise separation, rolling, sleep, and a held state for the claw.
 - A complete grab sequence: aim, descend, close, lift, travel, release, prize
   door, project card.
-- A media-led `<dialog>` prize card with a project poster, optional local
-  explainer video, title, blurb, tags, live demo, case study, and source links,
-  and a replay action.
+- A media-led `<dialog>` prize card with a local project poster, lazy-loaded
+  explainer video where available (eight of the twelve projects), title, blurb,
+  tags, live demo, case study, and source links, plus a replay action.
 - A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
 - A reduced-motion path.
 - A toggleable right-edge stats rail (`~` or `?stats`) with frame pacing,
   renderer counters, page vitals, transfer weight, and device details.
-- Light, deep-black, and system themes with a minimal lower-left icon toggle
-  that remembers the choice.
-- A responsive layout: two-column poster on desktop, stacked cover on mobile
-  with a bottom drop control.
+- Light, Figma Jet Black (`#252525`) dark, and system themes with a compact
+  icon-only toggle that remembers the choice. It sits to the right of the
+  footer copyright on desktop and at the lower left beside the drop control on
+  mobile.
+- A responsive layout: two-column poster on desktop with quiet control
+  instructions, stacked cover on mobile with a bottom drop button.
 
 ## Art direction
 
 The machine is treated as a piece of furniture, not a carnival prop. Clean white
-cabinet, black frame, brushed aluminium, clear neutral glass, one orange accent
-(`#D37520`). The marquee and the printed front are the only places where the
-machine raises its voice. The marquee carries the Jim Merioles v1.2 monogram
-filled in the accent orange, with the white wordmark and muted role line on
-black, crowned by an accent pilot lamp in a metal collar with a soft halo.
-Flat accent details use an unlit exact accent, while the joystick knob and drop
-button use a tuned lit plastic so their midtones still read as the accent under
-tone mapping. The prizes are soft, collectible, and colour-coded so the pile
-reads as a set.
+cabinet, matte powder-coat black frame, brushed aluminium, clear neutral glass,
+and one orange accent (`#D37520`). The marquee and the printed front are the only
+places where the machine raises its voice. The marquee carries the Jim Merioles
+v1.2 monogram filled in the accent orange, with the white DM Mono wordmark and
+muted role line on a matte charcoal face, crowned by an accent pilot lamp in a
+metal collar with a soft halo. Flat accent details use an unlit exact accent,
+while the joystick knob and physical drop button use a tuned lit plastic so
+their midtones still read as the accent under tone mapping. The prizes are
+collectible, glossy, matte, and translucent objects in a colour-coded set.
 
 The cover is designed as a poster: large editorial serif on the left, the object
-on the right, a compact control strip underneath, and a hairline grid over clean
-white. The machine is the only thing with weight.
+on the right, quiet control instructions underneath, and a hairline grid over
+clean white by default or Figma Jet Black (`#252525`) at night. The machine is
+the only thing with weight.
 
-The accepted direction is recorded in
+The accepted accent direction is recorded in
 [`docs/design/accent-direction.md`](./docs/design/accent-direction.md), with the
 interactive reference in
 [`docs/design/accent-study/index.html`](./docs/design/accent-study/index.html).
+The night theme now uses Figma Jet Black for its base instead of the original
+warm `#171610` ink.
 
 ## How the interaction works
 
@@ -81,24 +86,29 @@ interactive reference in
    mobile bottom button.
 3. **Grab.** The claw descends and closes around a prize only if the prongs are
    within reach. Over empty floor it comes up empty, so aiming matters.
-4. **Deliver.** The gantry travels to the prize door, the claw opens, the prize
-   falls through the floor chute, the door pops, and the card appears.
+4. **Deliver.** The claw lifts the prize clear, keeps it subtly weighted under
+   acceleration, traverses slowly to the prize door, lowers, opens, and releases
+   it over the chute. The door pops and the card appears.
 5. **Keep.** The prize is removed from the pile, the counter updates on the
-   machine and in the page, and the card links to the case study.
-6. **Reset.** After all twelve are collected, the button becomes a reset and the
-   pile drops back in.
+   machine and in the page, and the card presents the project media and its
+   available live, case study, and source links.
+6. **Reset.** After all twelve are collected, the drop action becomes reset and
+   the pile returns to its starting positions.
 
 ## Technical notes
 
 - three.js r187, vanilla, one canvas. No React and no R3F.
 - GSAP for the grab timeline and the card entrance.
 - Custom physics, not Rapier. Twelve bodies in a box do not justify 3 MB of wasm.
-- Procedural geometry only. No GLB, no KTX2, no external textures. The next pass
-  should introduce those only if real models earn their place.
+  The fixed-step solver uses four contact passes, overlap slop, support-aware
+  sleeping, and a spring-damped carry for the held prize.
+- Machine and prize geometry is procedural. No GLB and no KTX2. Model surfaces
+  use canvas textures and a small noise map; the project dialog adds local WebP
+  posters and compressed explainer videos.
 - Reflective prizes sample a live 128px or 256px cube probe of the actual case,
   refreshed only while the claw or prize pile is moving.
-- Canvas textures for the marquee, prize tags, front print, label, sticker, and
-  seven-segment display.
+- Canvas textures for the marquee, prize tags, front print, label, sticker,
+  seven-segment display, and beacon glow and highlight.
 - One shared lightweight transparent glass material across all four case
   panels, with restrained clearcoat reflections so the glass stays clear over
   both light and dark backgrounds.
@@ -107,15 +117,20 @@ interactive reference in
   under the prizes, and the cabinet uses one studio contact shadow instead of a
   page-length cast shadow.
 - `prefers-reduced-motion` disables the camera float and shortens transitions.
+- Idle scene rendering pauses while the pointer is over page chrome, so link
+  hover states paint immediately even when WebGL is busy.
 - Native `<dialog>`, real buttons, and real links so the content is never trapped
-  in the canvas.
+  in the canvas. Explainer videos load only after a click and reset when the
+  dialog closes.
+- Theme choice persists in `localStorage`, defaults to System, and is applied
+  before CSS paint to avoid a theme flash.
 
 ## What the next pass needs
 
-- An OG image and richer project case-study pages.
+- A site-level Open Graph image and social card metadata.
 - Sound design, off by default: motor, cable, grip, chute thud, marquee hum.
-- A proper device tier: drop transmission and shadows on low-end mobile, cap at
-  30fps, and swap to a still poster if WebGL is unavailable.
+- A proper device tier: drop cube-probe reflections and shadow detail on low-end
+  mobile, cap at 30fps, and swap to a still poster if WebGL is unavailable.
 - Mobile drag QA on iOS Safari and Android Chrome. The current touch path maps
   horizontal drag to X and vertical drag to Z, with `touch-action: none` on the
   drag surface.
@@ -136,5 +151,6 @@ src/textures.js     canvas textures: marquee, tags, display, print
 src/projects.js     real project data, links, posters, and explainer videos
 src/style.css       layout, type, dialog, responsive rules
 src/stats.js        live frame, render, page, and device diagnostics
+src/theme.js        system, light, and dark theme switching and persistence
 public/media/       project posters and compressed explainer videos
 ```
