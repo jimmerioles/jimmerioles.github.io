@@ -277,7 +277,7 @@ const prizeShadows = prizeEntries.map(({ body }) => {
 // Claw state
 // -----------------------------------------------------------------------------
 
-const REST_CABLE = 0.18;
+const REST_CABLE = 0.22;
 const claw = { x: 0.38, z: -0.22, cable: REST_CABLE, open: 1 };
 const reflectionClaw = { x: claw.x, z: claw.z, cable: claw.cable, open: claw.open };
 let targetX = 0;
