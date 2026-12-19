@@ -413,8 +413,7 @@
   }
 
   .profile-link:hover {
-    background: var(--inverse-bg);
-    color: var(--inverse-fg);
+    color: var(--accent);
   }
 
   .profile-link svg {
