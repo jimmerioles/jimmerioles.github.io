@@ -137,8 +137,8 @@
   :root[data-theme='dark'] {
     color-scheme: dark;
 
-    --paper: #171610;
-    --paper-2: #111111;
+    --paper: #252525; /* Figma Jet Black */
+    --paper-2: #1d1d1d;
     --ink: #ffffff;
     --ink-soft: rgba(255, 255, 255, 0.82);
     --muted: rgba(255, 255, 255, 0.58);
@@ -151,7 +151,7 @@
     --inverse-bg: #ffffff;
     --inverse-fg: #171610;
     --inverse-line: rgba(23, 22, 16, 0.45);
-    --surface: #111111;
+    --surface: #1d1d1d;
     --panel-text: #ffffff;
     --grid-line: rgba(255, 255, 255, 0.035);
     --scrim: rgba(0, 0, 0, 0.58);
@@ -235,9 +235,6 @@
     pointer-events: none;
   }
 
-  :root[data-theme='dark'] .hero {
-    background: radial-gradient(58% 58% at 72% 30%, rgba(var(--accent-rgb), 0.08), transparent 66%);
-  }
 
   .stage {
     position: absolute;
