@@ -9,6 +9,7 @@ import { makeNoiseTexture, makeShadowTexture } from './textures.js';
 import { projects, totalProjects } from './projects.js';
 import { createStats } from './stats.js';
 import './style.css';
+import './theme.js';
 
 RectAreaLightUniformsLib.init();
 

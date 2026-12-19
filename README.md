@@ -43,6 +43,8 @@ It includes:
 - A reduced-motion path.
 - A toggleable right-edge stats rail (`~` or `?stats`) with frame pacing,
   renderer counters, page vitals, transfer weight, and device details.
+- Light, deep-black, and system themes with a cycling masthead toggle that
+  remembers the choice.
 - A responsive layout: two-column poster on desktop, stacked cover on mobile
   with a bottom drop control.
 
@@ -72,8 +74,8 @@ interactive reference in
 
 1. **Aim.** Drag anywhere over the machine. The pointer maps to the claw's X and
    Z inside the case. Arrow keys and WASD move the same target.
-2. **Drop.** Press the accent button in the UI, or the physical button in the
-   scene, or Space.
+2. **Drop.** Press the physical button in the scene, Space or Enter, or the
+   mobile bottom button.
 3. **Grab.** The claw descends and closes around a prize only if the prongs are
    within reach. Over empty floor it comes up empty, so aiming matters.
 4. **Deliver.** The gantry travels to the prize door, the claw opens, the prize
