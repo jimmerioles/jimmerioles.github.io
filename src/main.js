@@ -622,6 +622,17 @@ window.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('pointermove', (event) => {
+  // Keep the subtle camera float tied to the machine surface so moving across
+  // the masthead or footer never drags the scene around under the pointer.
+  const rect = dragSurface.getBoundingClientRect();
+  if (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  ) {
+    return;
+  }
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
   pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
 });

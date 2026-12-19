@@ -346,7 +346,6 @@
     padding: 0.45rem 0.35rem;
     color: var(--muted);
     line-height: 1.2;
-    transition: color 0.25s var(--ease-out);
   }
 
   .nav a:hover {
@@ -355,7 +354,6 @@
 
   .nav__slash {
     color: var(--accent);
-    transition: color 0.25s var(--ease-out);
   }
 
   .nav a:hover .nav__slash {
