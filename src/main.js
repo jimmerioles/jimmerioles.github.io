@@ -277,7 +277,8 @@ const prizeShadows = prizeEntries.map(({ body }) => {
 // Claw state
 // -----------------------------------------------------------------------------
 
-const claw = { x: 0.38, z: -0.22, cable: 0.34, open: 1 };
+const REST_CABLE = 0.18;
+const claw = { x: 0.38, z: -0.22, cable: REST_CABLE, open: 1 };
 const reflectionClaw = { x: claw.x, z: claw.z, cable: claw.cable, open: claw.open };
 let targetX = 0;
 let targetZ = 0;
@@ -513,7 +514,7 @@ function drop() {
   }, null, 2.72);
 
   timeline.to(claw, {
-    cable: 0.34,
+    cable: REST_CABLE,
     duration: 0.7,
     ease: 'power2.inOut',
   }, 3.0);
