@@ -109,6 +109,36 @@ export const projects = [
     live: 'https://jimmerioles.github.io/screen-print/',
     repo: 'https://github.com/jimmerioles/screen-print',
   },
+  {
+    id: 'kaiju-pinball',
+    number: '09',
+    title: 'Kaiju Pinball',
+    blurb:
+      'A tiny city and one very large ball: a seeded Three.js pinball game with custom physics and synthesized audio.',
+    tags: ['Game', 'Three.js', '2026'],
+    color: '#7f63e8',
+    shape: 'dodecahedron',
+    poster: '/media/projects/kaiju-pinball-poster.webp',
+    video: '/media/projects/kaiju-pinball-explainer.mp4',
+    live: 'https://jimmerioles.github.io/kaiju-pinball/',
+    caseStudy: 'https://jimmerioles.github.io/kaiju-pinball/case-study.html',
+    repo: 'https://github.com/jimmerioles/kaiju-pinball',
+  },
+  {
+    id: 'morph',
+    number: '10',
+    title: 'Morph',
+    blurb:
+      'File alchemy in the browser: a local-first converter for images, tables, JSON, and PDF with no uploads.',
+    tags: ['Tool', 'Local-first', '2026'],
+    color: '#c98652',
+    shape: 'octahedron',
+    poster: '/media/projects/morph-poster.webp',
+    video: '/media/projects/morph-explainer.mp4',
+    live: 'https://jimmerioles.github.io/morph/',
+    caseStudy: 'https://jimmerioles.github.io/morph/case-study/',
+    repo: 'https://github.com/jimmerioles/morph',
+  },
 ];
 
 export const totalProjects = projects.length;

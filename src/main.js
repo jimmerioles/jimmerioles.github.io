@@ -150,7 +150,7 @@ const prizeEntries = projects.map((project, index) => {
   const radius = 0.16 + (index % 3) * 0.06;
   const home = new THREE.Vector3(
     Math.cos(angle) * radius,
-    1.26 + index * 0.055,
+    1.26 + index * (0.42 / Math.max(1, totalProjects - 1)),
     Math.sin(angle) * radius * 0.62,
   );
   const homeQuat = new THREE.Quaternion().setFromEuler(

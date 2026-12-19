@@ -38,6 +38,28 @@ function makeMaterial(project, noiseTexture) {
     });
   }
 
+  if (project.shape === 'dodecahedron') {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      metalness: 0.18,
+      roughness: 0.3,
+      clearcoat: 0.78,
+      clearcoatRoughness: 0.2,
+      envMapIntensity: 1.1,
+    });
+  }
+
+  if (project.shape === 'octahedron') {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      metalness: 0.35,
+      roughness: 0.2,
+      clearcoat: 0.65,
+      clearcoatRoughness: 0.16,
+      envMapIntensity: 1.2,
+    });
+  }
+
   return new THREE.MeshPhysicalMaterial({
     color,
     metalness: 0.02,
@@ -69,6 +91,10 @@ function makeGeometry(shape) {
       return new THREE.IcosahedronGeometry(0.115, 0);
     case 'cone':
       return new THREE.ConeGeometry(0.11, 0.2, 32);
+    case 'dodecahedron':
+      return new THREE.DodecahedronGeometry(0.115, 0);
+    case 'octahedron':
+      return new THREE.OctahedronGeometry(0.12, 0);
     case 'cube':
     default:
       return new RoundedBoxGeometry(0.19, 0.19, 0.19, 5, 0.05);
@@ -152,6 +178,22 @@ function addDetails(group, project) {
     group.add(core);
   }
 
+  if (project.shape === 'dodecahedron') {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.128, 0.006, 10, 64), cream);
+    ring.rotation.x = Math.PI * 0.46;
+    ring.rotation.y = Math.PI * 0.16;
+    ring.castShadow = true;
+    group.add(ring);
+  }
+
+  if (project.shape === 'octahedron') {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.138, 0.0045, 10, 64), dark);
+    ring.rotation.x = Math.PI * 0.43;
+    ring.rotation.y = Math.PI * 0.14;
+    ring.castShadow = true;
+    group.add(ring);
+  }
+
   // A tiny hang tag. Sprites always face the camera, which keeps the number
   // readable while the prize tumbles.
   const tagTexture = makeTagTexture(project.number);
@@ -193,6 +235,8 @@ export function createPrize(project, { noiseTexture }) {
   if (project.shape === 'box') radius = 0.125;
   if (project.shape === 'sphere') radius = 0.12;
   if (project.shape === 'torus') radius = 0.125;
+  if (project.shape === 'dodecahedron') radius = 0.12;
+  if (project.shape === 'octahedron') radius = 0.125;
 
   return { group, radius, project };
 }
