@@ -54,9 +54,11 @@ cabinet, black frame, brushed aluminium, clear neutral glass, one orange accent
 machine raises its voice. The marquee carries the Jim Merioles v1.2 monogram
 filled in the accent orange, with the white wordmark and muted role line on
 black. Flat accent details use an unlit exact accent, while the joystick knob
-and drop button use a tuned lit plastic so their midtones still read as the
-accent under tone mapping. The prizes are soft, collectible, and colour-coded so
-the pile reads as a set.
+and drop button use a matte accent shader keyed to the same exact accent with
+darker-only falloff, keeping their form without highlights or reflections
+drifting lighter. The round cabinet sticker sets ink lettering on the accent
+fill. The prizes are soft, collectible, and colour-coded so the pile reads as a
+set.
 
 The cover is designed as a poster: large editorial serif on the left, the object
 on the right, a small control block underneath, and a hairline grid over clean

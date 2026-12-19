@@ -134,15 +134,35 @@ export function createMachine({ noiseTexture }) {
     toneMapped: false,
   });
 
-  // Lit accent plastic: a deeper base color keeps the rendered midtone close
-  // to the flat accent after tone mapping and clearcoat highlights.
-  const accentPlastic = new THREE.MeshPhysicalMaterial({
-    color: 0xaa5409,
-    roughness: 0.46,
-    metalness: 0.02,
-    clearcoat: 0.32,
-    clearcoatRoughness: 0.24,
-    envMapIntensity: 0.38,
+  // Matte accent hardware: exact accent base with soft, darker-only falloff.
+  // No specular, environment reflection, or tone mapping, so the surface never
+  // drifts lighter than the flat accent used by the graphics.
+  const accentMatte = new THREE.ShaderMaterial({
+    uniforms: {
+      uAccent: { value: new THREE.Color(0xd37520) },
+      uShade: { value: 0.74 },
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uAccent;
+      uniform float uShade;
+      varying vec3 vNormal;
+      void main() {
+        vec3 n = normalize(vNormal);
+        vec3 keyDir = normalize(vec3(-0.25, 0.75, 0.65));
+        float facing = clamp(dot(n, keyDir), 0.0, 1.0);
+        float shade = mix(uShade, 1.0, smoothstep(0.0, 0.8, facing));
+        gl_FragColor = vec4(uAccent * shade, 1.0);
+        #include <colorspace_fragment>
+      }
+    `,
+    toneMapped: false,
   });
 
   const cream = new THREE.MeshStandardMaterial({
@@ -350,7 +370,7 @@ export function createMachine({ noiseTexture }) {
   shaft.position.y = 0.065;
   joystick.add(shaft);
 
-  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 18), accentPlastic);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 18), accentMatte);
   knob.position.y = 0.145;
   knob.castShadow = true;
   joystick.add(knob);
@@ -363,11 +383,11 @@ export function createMachine({ noiseTexture }) {
   buttonGroup.position.set(0.22, 0.95, 0.55);
   group.add(buttonGroup);
 
-  const buttonCap = cylinder(0.06, 0.062, 0.035, 32, accentPlastic);
+  const buttonCap = cylinder(0.06, 0.062, 0.035, 32, accentMatte);
   buttonCap.position.y = 0.018;
   buttonGroup.add(buttonCap);
 
-  const buttonTop = new THREE.Mesh(new THREE.SphereGeometry(0.058, 24, 12), accentPlastic);
+  const buttonTop = new THREE.Mesh(new THREE.SphereGeometry(0.058, 24, 12), accentMatte);
   buttonTop.scale.y = 0.32;
   buttonTop.position.y = 0.038;
   buttonTop.castShadow = true;

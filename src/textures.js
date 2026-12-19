@@ -233,11 +233,8 @@ export function makeDisplayTexture(value = 0, label = 'COLLECTED') {
   const startX = (512 - totalW) / 2;
   const startY = 52;
 
-  ctx.shadowColor = 'rgba(211, 117, 32, 0.55)';
-  ctx.shadowBlur = 16;
   drawDigit(ctx, startX, startY, Number(text[0]), scale);
   drawDigit(ctx, startX + digitW + gap, startY, Number(text[1]), scale);
-  ctx.shadowBlur = 0;
 
   ctx.fillStyle = 'rgba(211, 117, 32, 0.62)';
   ctx.font = '500 18px "DM Mono", ui-monospace, monospace';
@@ -282,13 +279,13 @@ export function makeStickerTexture() {
   ctx.arc(128, 128, 108, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.strokeStyle = 'rgba(23, 22, 16, 0.5)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(128, 128, 92, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#171610';
   ctx.font = '500 20px "DM Mono", ui-monospace, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
