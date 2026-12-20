@@ -1,4 +1,4 @@
-export const notes = [
+export const thoughts = [
   {
     title: 'The canvas is the layout',
     project: 'Throughline',

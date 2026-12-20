@@ -1,7 +1,7 @@
 import './style.css';
 import './theme.js';
 import { projects } from './projects.js';
-import { notes } from './notes.js';
+import { thoughts } from './thoughts.js';
 
 const escapeHtml = (value) =>
   String(value)
@@ -39,9 +39,9 @@ function renderProjectCard(project) {
         <span>N° ${escapeHtml(project.number)}</span>
         <span>${escapeHtml(year)}</span>
       </div>
-      <h2 class="project-card__title">
+      <h3 class="project-card__title">
         <a href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(project.title)}</a>
-      </h2>
+      </h3>
       <p class="project-card__blurb">${escapeHtml(project.blurb)}</p>
       <ul class="project-card__tags" aria-label="Project tags">
         ${tags.map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}
@@ -66,31 +66,33 @@ function renderProjects(id, collection) {
   root.innerHTML = list.map(renderProjectCard).join('');
 }
 
-function renderNotes() {
-  const root = document.getElementById('notes-list');
+function renderThoughts() {
+  const root = document.getElementById('thoughts-list');
   if (!root) return;
-  root.innerHTML = notes
+  root.innerHTML = thoughts
     .map(
-      (note) => `
-      <article class="note-row">
-        <p class="note-row__meta">${escapeHtml(note.category)} · ${escapeHtml(note.year)}</p>
-        <div class="note-row__body">
-          <h2 class="note-row__title">
-            <a href="${escapeHtml(note.href)}" ${external}>${escapeHtml(note.title)}</a>
+      (thought) => `
+      <article class="thought-row">
+        <p class="thought-row__meta">${escapeHtml(thought.category)} · ${escapeHtml(thought.year)}</p>
+        <div class="thought-row__body">
+          <h2 class="thought-row__title">
+            <a href="${escapeHtml(thought.href)}" ${external}>${escapeHtml(thought.title)}</a>
           </h2>
-          <p class="note-row__summary">${escapeHtml(note.summary)}</p>
-          <p class="note-row__project">${escapeHtml(note.project)}</p>
+          <p class="thought-row__summary">${escapeHtml(thought.summary)}</p>
+          <p class="thought-row__project">${escapeHtml(thought.project)}</p>
         </div>
-        <a class="note-row__go" href="${escapeHtml(note.href)}" ${external}>${escapeHtml(note.linkLabel)} <span aria-hidden="true">↗</span></a>
+        <a class="thought-row__go" href="${escapeHtml(thought.href)}" ${external}>${escapeHtml(thought.linkLabel)} <span aria-hidden="true">↗</span></a>
       </article>
     `,
     )
     .join('');
 }
 
-if (document.body.dataset.page === 'work') renderProjects('work-grid', 'work');
-if (document.body.dataset.page === 'lab') renderProjects('lab-grid', 'lab');
-if (document.body.dataset.page === 'notes') renderNotes();
+if (document.body.dataset.page === 'projects') {
+  renderProjects('work-grid', 'work');
+  renderProjects('lab-grid', 'lab');
+}
+if (document.body.dataset.page === 'thoughts') renderThoughts();
 
 const countTargets = document.querySelectorAll('[data-project-count]');
 for (const target of countTargets) target.textContent = String(projects.length);

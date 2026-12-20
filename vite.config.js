@@ -9,9 +9,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: `${root}index.html`,
-        work: `${root}work/index.html`,
-        lab: `${root}lab/index.html`,
-        notes: `${root}notes/index.html`,
+        projects: `${root}projects/index.html`,
+        thoughts: `${root}thoughts/index.html`,
         about: `${root}about/index.html`,
       },
     },
