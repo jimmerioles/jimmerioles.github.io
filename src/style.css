@@ -1822,17 +1822,17 @@
   color: var(--accent-on-light);
 }
 
-.about-stack {
+.about-facts {
   display: grid;
   gap: 0.7rem;
   margin: 0;
 }
 
-.about-stack div {
+.about-facts div {
   min-width: 0;
 }
 
-.about-stack dt {
+.about-facts dt {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.5rem;
@@ -1840,11 +1840,93 @@
   text-transform: uppercase;
 }
 
-.about-stack dd {
+.about-facts dd {
   margin: 0.12rem 0 0;
   color: var(--ink-soft);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   line-height: 1.5;
+}
+
+.about-capabilities {
+  margin-top: clamp(2.8rem, 5.5vw, 4.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.about-capabilities__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.about-capabilities__title {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.about-capabilities__note {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.about-capabilities__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3.5vw, 2.8rem) clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.about-capability h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.about-capability__meta {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-capability ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.about-capability li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.about-capability li::before {
+  content: '';
+  position: absolute;
+  top: 0.58em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .about-links {
@@ -2011,6 +2093,20 @@
     padding-left: 0;
     border-top: 1px solid var(--line);
     border-left: 0;
+  }
+
+  .about-capabilities__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .about-capabilities__note {
+    text-align: left;
+  }
+
+  .about-capabilities__grid {
+    grid-template-columns: 1fr;
   }
 
   .page-footer {
