@@ -396,6 +396,21 @@
     display: block;
   }
 
+  .home-link {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 5px;
+  }
+
+  .home-link img {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
   .profiles {
     display: flex;
     flex: none;
@@ -1201,24 +1216,26 @@
   }
 
   .nav {
-    gap: 0.05rem 0.5rem;
+    gap: 0.05rem 0.32rem;
     margin-left: -0.25rem;
-    font-size: 0.8rem;
+    font-size: 0.74rem;
   }
 
   .nav a {
     min-height: 2.5rem;
-    padding: 0.45rem 0.25rem;
+    padding: 0.45rem 0.18rem;
   }
 
+  .home-link,
   .profile-link {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2rem;
+    height: 2rem;
   }
 
+  .home-link img,
   .profile-link svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .hero__copy {
@@ -1342,21 +1359,33 @@
   }
 
   .nav {
-    gap: 0.05rem 0.3rem;
-    font-size: 0.7rem;
+    gap: 0.05rem 0.22rem;
+    font-size: 0.66rem;
   }
 
   .nav a {
-    padding: 0.45rem 0.15rem;
+    padding: 0.45rem 0.1rem;
   }
 
   .profiles {
     gap: 0.05rem;
   }
 
+  .home-link,
   .profile-link {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .nav {
+    gap: 0.05rem 0.14rem;
+    font-size: 0.61rem;
+  }
+
+  .nav a {
+    padding: 0.45rem 0.06rem;
   }
 }
 
