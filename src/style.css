@@ -1210,7 +1210,7 @@
   }
 
   .masthead {
-    align-items: flex-start;
+    align-items: center;
     gap: 0.6rem;
     padding: 0.75rem 1rem;
   }
@@ -2159,5 +2159,16 @@
   .page .profile-link {
     width: 1.875rem;
     height: 1.875rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .page-header .nav {
+    gap: 0.05rem 0.14rem;
+    font-size: 0.61rem;
+  }
+
+  .page-header .nav a {
+    padding: 0.45rem 0.06rem;
   }
 }
