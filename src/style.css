@@ -1822,6 +1822,31 @@
   color: var(--accent-on-light);
 }
 
+.about-stack {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.about-stack div {
+  min-width: 0;
+}
+
+.about-stack dt {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-stack dd {
+  margin: 0.12rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
 .about-links {
   display: grid;
   gap: 0.4rem;
