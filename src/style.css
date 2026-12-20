@@ -1400,14 +1400,14 @@
 
 .page::before {
   content: '';
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 96px 96px;
-  mask-image: radial-gradient(75% 65% at 68% 18%, black 10%, transparent 78%);
+  mask-image: radial-gradient(80% 80% at 50% 50%, black 20%, transparent 78%);
   pointer-events: none;
 }
 
