@@ -52,9 +52,12 @@ It includes:
   mobile.
 - A responsive layout: two-column poster on desktop with quiet control
   instructions, stacked cover on mobile with a bottom drop button.
-- Three static interior pages: `/projects/` for selected work and lab
-  experiments, `/thoughts/` for case-study writing, and `/about/` for profile
-  and focus. All share the cover's typography, themes, header, and footer.
+- A scroll-driven "Project Edition" at `/projects/`: a draggable 3D poster
+  deck on the cover, twelve full-screen chapters split into Selected work and
+  The lab, an expanding Edition index overlay, and a filterable editorial
+  archive with pointer-following film previews. Plus `/thoughts/` for
+  case-study writing and `/about/` for profile and focus. All share the
+  cover's typography, themes, header, and footer.
 
 ## Art direction
 
@@ -98,6 +101,42 @@ warm `#171610` ink.
 6. **Reset.** After all twelve are collected, the drop action becomes reset and
    the pile returns to its starting positions.
 
+## The Project Edition (`/projects/`)
+
+The projects page is built as an editorial issue inspired by the pacing and
+craft of Shopify Editions, translated into the site's own type, palette, and
+themes.
+
+1. **Cover deck.** Twelve posters sit on a 3D ring inside a dark starfield
+   panel. Drag to spin with inertia, use the arrow keys or prev and next
+   buttons, click a side card to bring it forward, or click the front card to
+   jump into its chapter. The deck auto-rotates every few seconds with a
+   visible pause and play control, pauses on hover or keyboard focus, and shows
+   the active project's accent colour in the glow and tick rail.
+2. **Chapter stages.** Each collection is a sticky 100svh stage driven by
+   scroll position. Every step crossfades the ambient colour, advances a tick
+   rail, and animates the copy and media. Titles reveal word by word, screens
+   take a pointer-driven 3D tilt, and the media parallaxes through the chapter.
+   The stage is fully keyboard operable and the chrome orbit button opens the
+   index overlay.
+3. **Lazy explainer films.** The eight projects with explainer videos load and
+   play only while their chapter is engaged and on screen. A per-screen motion
+   button pauses or resumes the film. With `prefers-reduced-motion`, films
+   never autoplay and can still be started explicitly.
+4. **Edition index overlay.** One dialog lists all twelve projects, grouped by
+   collection, with a live preview that plays the hovered or focused project's
+   film. It traps focus, marks the current chapter, closes on Escape or
+   backdrop click, and jumps straight to the chosen chapter, restoring focus
+   to its heading.
+5. **Archive index.** A compact contents table with collection filters, row
+   hover states, and a pointer-following preview card that plays each film on
+   hover. Rows open their chapter; direct links stay available per row.
+6. **Theme aware.** The cover, ticker, set headings, archive, and outro follow
+   the site's light, dark, and system themes. The chapter stages stay dark and
+   the fixed header switches colour and surface as it crosses them.
+7. **Deep links.** Open `/projects/#wave` or any project id to land directly on
+   that chapter. `#work`, `#lab`, and `#archive` work as section anchors.
+
 ## Technical notes
 
 - three.js r187, vanilla, one canvas. No React and no R3F.
@@ -127,6 +166,12 @@ warm `#171610` ink.
   dialog closes.
 - Theme choice persists in `localStorage`, defaults to System, and is applied
   before CSS paint to avoid a theme flash.
+- The Project Edition uses GSAP for cover deck motion, chapter transitions,
+  filter changes, overlay entrance, and the velocity-reactive ticker. Scroll
+  progress is computed in one shared ticker pass only when scroll position or
+  width changes. The starfields are small 2D canvases that pause offscreen and
+  under reduced motion. Project page code and CSS load as a separate chunk
+  only on `/projects/`.
 
 ## What the next pass needs
 
@@ -146,7 +191,7 @@ warm `#171610` ink.
 
 ```
 index.html          claw cover, page structure, copy, dialog
-projects/index.html combined work and lab project index
+projects/index.html Project Edition cover, sections, overlay, footer
 thoughts/index.html case-study writing index
 about/index.html    profile and focus
 vite.config.js      multi-page build entries
@@ -157,7 +202,10 @@ src/physics.js      the small pile solver
 src/textures.js     canvas textures: marquee, tags, display, print
 src/projects.js     real project data, links, posters, and explainer videos
 src/thoughts.js     case-study thought index data
-src/pages.js        interior page rendering for projects and thoughts
+src/pages.js        interior page entry: thoughts rendering, projects loader
+src/projects-page.js Project Edition deck, chapters, archive, overlay, ticker
+src/projects.css    Project Edition styles (loaded only on /projects/)
+src/stars.js        shared 2D starfield canvas for the deck and stages
 src/style.css       layout, type, dialog, interior pages, responsive rules
 src/stats.js        live frame, render, page, and device diagnostics
 src/theme.js        system, light, and dark theme switching and persistence

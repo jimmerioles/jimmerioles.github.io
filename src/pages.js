@@ -12,60 +12,6 @@ const escapeHtml = (value) =>
 
 const external = 'target="_blank" rel="noreferrer"';
 
-function primaryLink(project) {
-  if (project.live) return { label: 'Open live demo', href: project.live };
-  if (project.caseStudy) return { label: 'Read case study', href: project.caseStudy };
-  return { label: 'View on GitHub', href: project.repo };
-}
-
-function renderProjectCard(project) {
-  const primary = primaryLink(project);
-  const secondary = [];
-  if (project.caseStudy && project.caseStudy !== primary.href) {
-    secondary.push({ label: 'Case study', href: project.caseStudy });
-  }
-  if (project.repo && project.repo !== primary.href) {
-    secondary.push({ label: 'GitHub', href: project.repo });
-  }
-  const year = project.tags[project.tags.length - 1];
-  const tags = project.tags.slice(0, -1);
-
-  return `
-    <article class="project-card">
-      <a class="project-card__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
-        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" />
-      </a>
-      <div class="project-card__meta">
-        <span>N° ${escapeHtml(project.number)}</span>
-        <span>${escapeHtml(year)}</span>
-      </div>
-      <h3 class="project-card__title">
-        <a href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(project.title)}</a>
-      </h3>
-      <p class="project-card__blurb">${escapeHtml(project.blurb)}</p>
-      <ul class="project-card__tags" aria-label="Project tags">
-        ${tags.map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}
-      </ul>
-      <div class="project-card__links">
-        <a class="project-card__link" href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(primary.label)} <span aria-hidden="true">↗</span></a>
-        ${secondary
-          .map(
-            (link) =>
-              `<a class="project-card__sub-link" href="${escapeHtml(link.href)}" ${external}>${escapeHtml(link.label)} <span aria-hidden="true">↗</span></a>`,
-          )
-          .join('')}
-      </div>
-    </article>
-  `;
-}
-
-function renderProjects(id, collection) {
-  const root = document.getElementById(id);
-  if (!root) return;
-  const list = projects.filter((project) => project.collection === collection);
-  root.innerHTML = list.map(renderProjectCard).join('');
-}
-
 function renderThoughts() {
   const root = document.getElementById('thoughts-list');
   if (!root) return;
@@ -89,8 +35,7 @@ function renderThoughts() {
 }
 
 if (document.body.dataset.page === 'projects') {
-  renderProjects('work-grid', 'work');
-  renderProjects('lab-grid', 'lab');
+  import('./projects-page.js').then(({ initProjectsPage }) => initProjectsPage());
 }
 if (document.body.dataset.page === 'thoughts') renderThoughts();
 
