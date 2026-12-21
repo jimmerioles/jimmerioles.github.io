@@ -57,9 +57,7 @@ It includes:
   centred with even margins from 320px phones to wide desktops.
 - Three static interior pages: `/projects/` for selected work and lab
   experiments, `/thoughts/` for case-study writing, and `/about/` for profile
-  and focus. All share the cover's typography, themes, header, and footer, plus
-  a scroll-aware "Back to the claw" pill that appears once the intro leaves the
-  viewport and steps aside when the footer link is visible.
+  and focus. All share the cover's typography, themes, header, and footer.
 
 ## Art direction
 

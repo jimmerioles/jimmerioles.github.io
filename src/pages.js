@@ -96,36 +96,3 @@ if (document.body.dataset.page === 'thoughts') renderThoughts();
 
 const countTargets = document.querySelectorAll('[data-project-count]');
 for (const target of countTargets) target.textContent = String(projects.length);
-
-const returnLink = document.getElementById('page-return');
-const pageIntro = document.querySelector('.page-intro');
-const pageFooter = document.querySelector('.page-footer');
-
-if (returnLink && pageIntro && pageFooter) {
-  if ('IntersectionObserver' in window) {
-    let introVisible = true;
-    let footerVisible = false;
-    const syncReturn = () => {
-      returnLink.classList.toggle('is-visible', !introVisible && !footerVisible);
-    };
-    const introObserver = new IntersectionObserver(
-      ([entry]) => {
-        introVisible = entry.isIntersecting;
-        syncReturn();
-      },
-      { rootMargin: '-72px 0px 0px 0px' },
-    );
-    const footerObserver = new IntersectionObserver(
-      ([entry]) => {
-        footerVisible = entry.isIntersecting;
-        syncReturn();
-      },
-      { rootMargin: '0px 0px -12px 0px' },
-    );
-    introObserver.observe(pageIntro);
-    footerObserver.observe(pageFooter);
-    syncReturn();
-  } else {
-    returnLink.classList.add('is-visible');
-  }
-}
