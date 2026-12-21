@@ -73,6 +73,24 @@ export const thoughtPosts = [
     "url": "/thoughts/the-cover-is-a-poster/"
   },
   {
+    "slug": "verification-is-the-unlock",
+    "type": "gist",
+    "title": "Verification is the unlock",
+    "deck": "A takeaway from Lauren's talk on how the Grok Bot team ships quickly without compromising quality.",
+    "thesis": "Automation scales output. Trust decides how much of it can ship.",
+    "publishedAt": "2026-11-17",
+    "readingTime": 1,
+    "topics": [
+      "Agentic Engineering",
+      "Verification"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2122588206197789052",
+    "featured": false,
+    "url": "/thoughts/verification-is-the-unlock/"
+  },
+  {
     "slug": "agentic-evals",
     "type": "note",
     "title": "What agentic evals actually measure",
@@ -109,6 +127,61 @@ export const thoughtPosts = [
     "url": "/thoughts/stop-conditions/"
   },
   {
+    "slug": "the-review-bottleneck",
+    "type": "gist",
+    "title": "The bottleneck moves to human review",
+    "deck": "Key takeaways from Anthropic on how employment is changing as agents take on more of the work.",
+    "thesis": "",
+    "publishedAt": "2026-10-17",
+    "readingTime": 1,
+    "topics": [
+      "AI",
+      "Work",
+      "Agentic Engineering"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2111375324600774940",
+    "featured": false,
+    "url": "/thoughts/the-review-bottleneck/"
+  },
+  {
+    "slug": "study-real-factories",
+    "type": "realization",
+    "title": "Study real factories to design a software factory",
+    "deck": "To understand agentic engineering, look at how the best physical factories work. TSMC, Tesla, and SpaceX are already the blueprints.",
+    "thesis": "",
+    "publishedAt": "2026-10-15",
+    "readingTime": 1,
+    "topics": [
+      "Agentic Engineering",
+      "Systems"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2110613502599798907",
+    "featured": false,
+    "url": "/thoughts/study-real-factories/"
+  },
+  {
+    "slug": "agent-work-legible-verifiable",
+    "type": "realization",
+    "title": "Make agent work legible, verifiable, and worth shipping",
+    "deck": "As agents write more of the code, the engineer's value moves to framing the work and proving it deserves to ship.",
+    "thesis": "The future belongs to engineers who make agent work legible, verifiable, and worth shipping.",
+    "publishedAt": "2026-10-14",
+    "readingTime": 1,
+    "topics": [
+      "Agentic Engineering",
+      "Craft"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2110284204818960832",
+    "featured": false,
+    "url": "/thoughts/agent-work-legible-verifiable/"
+  },
+  {
     "slug": "from-p-doom-to-p-bloom",
     "type": "realization",
     "title": "From p(doom) to p(bloom)",
@@ -125,6 +198,25 @@ export const thoughtPosts = [
     "source": "https://x.com/jimmerioles/status/2106580353276375500",
     "featured": false,
     "url": "/thoughts/from-p-doom-to-p-bloom/"
+  },
+  {
+    "slug": "battle-of-great-ideas",
+    "type": "realization",
+    "title": "This AI era is a battle of great ideas",
+    "deck": "When execution gets cheaper, choosing what deserves to be built becomes the differentiator.",
+    "thesis": "",
+    "publishedAt": "2026-10-03",
+    "readingTime": 1,
+    "topics": [
+      "AI",
+      "Ideas",
+      "Craft"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2106299040044556568",
+    "featured": false,
+    "url": "/thoughts/battle-of-great-ideas/"
   },
   {
     "slug": "llms-are-a-multiplier",
@@ -161,5 +253,61 @@ export const thoughtPosts = [
     "source": "https://x.com/jimmerioles/status/2059566941522784508",
     "featured": false,
     "url": "/thoughts/make-it-work-simply-first/"
+  },
+  {
+    "slug": "speaking-is-the-new-coding",
+    "type": "realization",
+    "title": "Speaking is the new coding",
+    "deck": "Typing has become the speed and clarity bottleneck. Voice moves the idea faster, but clear thinking still has to make the handoff.",
+    "thesis": "",
+    "publishedAt": "2026-05-01",
+    "readingTime": 1,
+    "topics": [
+      "Agentic Engineering",
+      "Voice",
+      "Workflow"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2050191620298170811",
+    "featured": false,
+    "url": "/thoughts/speaking-is-the-new-coding/"
+  },
+  {
+    "slug": "til-b-strong-em",
+    "type": "note",
+    "title": "TIL: b, strong, and em are not interchangeable",
+    "deck": "All three draw the eye in similar ways. Only two carry importance, and only one changes meaning.",
+    "thesis": "",
+    "publishedAt": "2017-10-04",
+    "readingTime": 1,
+    "topics": [
+      "HTML",
+      "Semantics",
+      "Accessibility"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/915248001639096320",
+    "featured": false,
+    "url": "/thoughts/til-b-strong-em/"
+  },
+  {
+    "slug": "til-beyond-3nf",
+    "type": "note",
+    "title": "TIL: Normalizing beyond 3NF gets expensive quickly",
+    "deck": "A cleaner schema is not free. Past third normal form, the joins pile up fast.",
+    "thesis": "",
+    "publishedAt": "2016-02-23",
+    "readingTime": 1,
+    "topics": [
+      "Databases",
+      "Performance"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/702032661062090752",
+    "featured": false,
+    "url": "/thoughts/til-beyond-3nf/"
   }
 ];

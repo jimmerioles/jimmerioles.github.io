@@ -3156,8 +3156,8 @@
   margin-top: 0;
 }
 
-.thought-article__body p + p {
-  margin-top: 1.1rem;
+.thought-article__body p {
+  margin: 1.1rem 0 0;
 }
 
 .thought-article__body h2 {

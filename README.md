@@ -139,7 +139,8 @@ topics: [Craft, Systems]
 Body copy in Markdown.
 ```
 
-Supported `type` values are `essay`, `note`, `realization`, and `gist`.
+Supported `type` values are `essay`, `note`, `realization`, and `gist`. TILs and
+working thoughts fit `note`, while short TLDRs and key takeaways fit `gist`.
 Optional fields are `slug`, `featured`, `thesis`, `readingTime`, `cover`,
 `project`, and `source` (which adds an "Original on X" link to the post). If
 `slug` is omitted, the filename is used. `draft: true` skips a post.
