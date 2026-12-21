@@ -221,9 +221,15 @@
       aria-controls="stats-panel"
       aria-expanded="false"
       aria-keyshortcuts="~"
+      title="Stats (~)"
     >
-      <span class="stats-tab__dot" aria-hidden="true"></span>
-      <span class="stats-tab__label">Stats</span>
+      <svg class="stats-tab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5 20v-7" />
+        <path d="M12 20V9" />
+        <path d="M19 20V4" />
+        <path d="M3 20h18" />
+      </svg>
+      <span class="visually-hidden stats-tab__label">Stats</span>
     </button>
 
     <aside class="stats-panel" id="stats-panel" aria-labelledby="stats-title" aria-hidden="true">

@@ -44,8 +44,10 @@ It includes:
   tags, live demo, case study, and source links, plus a replay action.
 - A keyboard path: arrow keys or WASD to aim, Space or Enter to drop.
 - A reduced-motion path.
-- A toggleable right-edge stats rail (`~` or `?stats`) with frame pacing,
-  renderer counters, page vitals, transfer weight, and device details.
+- A toggleable stats button (`~` or `?stats`) opposite the theme toggle, with
+  frame pacing, renderer counters, page vitals, transfer weight, and device
+  details. On desktop it sits at the lower left of the footer; on the stacked
+  cover it sits at the lower right beside the drop button and theme button.
 - Light, Figma Jet Black (`#252525`) dark, and system themes with a compact
   icon-only toggle that remembers the choice. It sits to the right of the
   footer copyright on desktop and at the lower left beside the drop control on
