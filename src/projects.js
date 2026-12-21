@@ -6,7 +6,7 @@ export const projects = [
     title: 'Throughline',
     blurb:
       'A spatial narrative board where live HTML cards turn a launch story into a place you can move through.',
-    tags: ['Product', 'HTML-in-Canvas', '2026'],
+    tags: ['Product', 'React', 'HTML-in-Canvas', '2026'],
     color: '#d37520',
     shape: 'cube',
     poster: '/media/projects/throughline-poster.webp',
@@ -22,7 +22,7 @@ export const projects = [
     title: 'Morph',
     blurb:
       'File alchemy in the browser: a local-first converter for images, tables, JSON, and PDF with no uploads.',
-    tags: ['Tool', 'Local-first', '2026'],
+    tags: ['Tool', 'Local-first', 'TypeScript', '2026'],
     color: '#c98652',
     shape: 'octahedron',
     poster: '/media/projects/morph-poster.webp',
@@ -38,7 +38,7 @@ export const projects = [
     title: 'Cinnabar GBA',
     blurb:
       'A clean-room Game Boy Advance emulator in Rust with a native app, debugger, and browser arcade.',
-    tags: ['Emulator', 'Rust + WASM', '2026'],
+    tags: ['Emulator', 'Rust + WASM', 'WebGL2', '2026'],
     color: '#b3452f',
     shape: 'torus',
     poster: '/media/projects/cinnabar-gba-poster.webp',
@@ -54,7 +54,7 @@ export const projects = [
     title: 'Paperproof',
     blurb:
       'Document intelligence that pulls lease terms with page-checked quotes, source highlights, and evals.',
-    tags: ['Document AI', 'Python', '2026'],
+    tags: ['Document AI', 'Python', 'FastAPI', '2026'],
     color: '#e7dcc8',
     shape: 'capsule',
     poster: '/media/projects/paperproof-poster.webp',
@@ -67,7 +67,7 @@ export const projects = [
     title: 'Progressive Weather App',
     blurb:
       'A local weather PWA that works offline, follows day and night, and stays light on data.',
-    tags: ['PWA', 'Vue', '2018'],
+    tags: ['PWA', 'Vue', 'OpenWeather API', '2018'],
     color: '#6cb9c8',
     shape: 'icosahedron',
     poster: '/media/projects/progressive-weather-app-poster.webp',
@@ -81,7 +81,7 @@ export const projects = [
     title: 'Bitcoin Currency Converter',
     blurb:
       'A lightweight PHP library for converting bitcoin to fiat or crypto through your chosen rate provider.',
-    tags: ['Fintech', 'PHP', '2017'],
+    tags: ['Fintech', 'PHP', 'Exchange APIs', '2017'],
     color: '#d99a3e',
     shape: 'cylinder',
     poster: '/media/projects/bitcoin-currency-converter-poster.webp',
@@ -94,7 +94,7 @@ export const projects = [
     title: 'Run',
     blurb:
       'A terminal-native coding agent landing page where one command runs a fully scripted repo fix.',
-    tags: ['Agentic', 'Terminal', '2026'],
+    tags: ['Agentic', 'Terminal', 'TypeScript', '2026'],
     color: '#4f7a52',
     shape: 'box',
     poster: '/media/projects/run-poster.webp',
@@ -110,7 +110,7 @@ export const projects = [
     title: 'Screen Print',
     blurb:
       'A screen-printing cover study: drag the squeegee, pull a cobalt print, and lift the screen.',
-    tags: ['Cover study', 'Three.js', '2026'],
+    tags: ['Cover study', 'Three.js', 'WebGL2', '2026'],
     color: '#2f4bd8',
     shape: 'cone',
     poster: '/media/projects/screen-print-poster.webp',
@@ -124,7 +124,7 @@ export const projects = [
     title: 'Kaiju Pinball',
     blurb:
       'A tiny city and one very large ball: a seeded Three.js pinball game with custom physics and synthesized audio.',
-    tags: ['Game', 'Three.js', '2026'],
+    tags: ['Game', 'Three.js', 'TypeScript', '2026'],
     color: '#7f63e8',
     shape: 'dodecahedron',
     poster: '/media/projects/kaiju-pinball-poster.webp',
@@ -140,7 +140,7 @@ export const projects = [
     title: 'Wave',
     blurb:
       'A playable browser synthesizer where every key, orb, ring, and meter answers the live audio.',
-    tags: ['Instrument', 'Web Audio', '2026'],
+    tags: ['Instrument', 'Web Audio', 'TypeScript', '2026'],
     color: '#c6ced8',
     shape: 'sphere',
     poster: '/media/projects/wave-poster.webp',
@@ -156,7 +156,7 @@ export const projects = [
     title: 'Papercoaster',
     blurb:
       'Draw one line and ride it: a Three.js paper rollercoaster that turns a single stroke into a first-person track.',
-    tags: ['Play', 'Three.js', '2026'],
+    tags: ['Play', 'Three.js', 'Procedural', '2026'],
     color: '#df6a4b',
     shape: 'knot',
     poster: '/media/projects/papercoaster-poster.webp',
@@ -172,7 +172,7 @@ export const projects = [
     title: 'Capture',
     blurb:
       'A local-first screenshot and annotation tool whose canvas-drawn demo captures itself in the browser.',
-    tags: ['Utility', 'Canvas', '2026'],
+    tags: ['Utility', 'Canvas', 'TypeScript', '2026'],
     color: '#d95f7c',
     shape: 'tetrahedron',
     poster: '/media/projects/capture-poster.webp',
