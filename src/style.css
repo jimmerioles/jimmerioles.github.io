@@ -2130,15 +2130,25 @@
   }
 }
 
+@media (max-width: 430px) {
+  .page-header .nav {
+    gap: 0.05rem 0.16rem;
+  }
+
+  .page-header .nav a {
+    padding: 0.45rem 0.13rem;
+  }
+}
+
 @media (max-width: 380px) {
   .page-header .nav {
-    gap: 0.05rem 0.22rem;
-    margin-left: -0.1rem;
+    gap: 0.05rem 0.14rem;
+    margin-left: -0.06rem;
     font-size: 0.66rem;
   }
 
   .page-header .nav a {
-    padding: 0.45rem 0.1rem;
+    padding: 0.45rem 0.06rem;
   }
 
   .page .profiles {
@@ -2153,12 +2163,12 @@
 
 @media (max-width: 340px) {
   .page-header .nav {
-    gap: 0.05rem 0.14rem;
+    gap: 0.05rem 0.06rem;
     margin-left: -0.06rem;
     font-size: 0.61rem;
   }
 
   .page-header .nav a {
-    padding: 0.45rem 0.06rem;
+    padding: 0.45rem 0.05rem;
   }
 }
