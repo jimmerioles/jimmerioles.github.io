@@ -28,7 +28,7 @@
     <link rel="preload" href="/fonts/dm-serif-display-italic-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans-400-700.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body class="page" data-page="projects">
+  <body class="page projects-page" data-page="projects">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="page-header">
       <nav class="nav" aria-label="Primary">
@@ -98,19 +98,24 @@
         <h1>Projects with a <em>point of view.</em></h1>
         <p class="page-intro__lede">Twelve projects across product engineering, AI tooling, systems, local-first software, and playful experiments. Each one is a working demo with a live link, a case study, or source to inspect.</p>
       </div>
-      <section class="project-section" id="work" aria-labelledby="work-title">
-        <header class="project-section__head">
+      <section class="dc-section" id="work" aria-labelledby="work-title">
+        <header class="project-section__head dc-section__head">
           <h2 class="project-section__title" id="work-title">Selected work</h2>
           <span class="project-section__count">08 projects</span>
         </header>
-        <div class="project-grid" id="work-grid"></div>
+        <div class="dc-featured" id="dc-featured"></div>
+        <div class="dc-more-head">
+          <h3 class="dc-more-title">More selected work</h3>
+          <span class="project-section__count">05 projects</span>
+        </div>
+        <div class="dc-more-grid" id="dc-more"></div>
       </section>
-      <section class="project-section" id="lab" aria-labelledby="lab-title">
-        <header class="project-section__head">
+      <section class="dc-section dc-lab-section" id="lab" aria-labelledby="lab-title">
+        <header class="project-section__head dc-section__head">
           <h2 class="project-section__title" id="lab-title">The lab</h2>
           <span class="project-section__count">04 experiments</span>
         </header>
-        <div class="project-grid" id="lab-grid"></div>
+        <div class="dc-lab-grid" id="lab-grid"></div>
       </section>
     </main>
 
