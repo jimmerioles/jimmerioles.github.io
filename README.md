@@ -61,6 +61,9 @@ It includes:
 - Three static interior pages: `/projects/` for selected work and lab
   experiments, `/thoughts/` for case-study writing, and `/about/` for profile
   and focus. All share the cover's typography, themes, header, and footer.
+  `/projects/` uses the Director's Cut layout: three featured editorial
+  spreads, five compact work cards with an open-source CTA, and a four-up lab
+  contact sheet, with subtle scroll reveals.
 
 ## Art direction
 
