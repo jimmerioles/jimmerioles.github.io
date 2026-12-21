@@ -409,21 +409,6 @@
     display: block;
   }
 
-  .home-link {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 5px;
-  }
-
-  .home-link img {
-    display: block;
-    width: 20px;
-    height: 20px;
-  }
-
   .profiles {
     display: flex;
     flex: none;
@@ -452,7 +437,7 @@
 
   .masthead .nav {
     gap: 0.05rem 0.32rem;
-    margin-left: -0.25rem;
+    margin-left: -0.18rem;
     font-size: 0.74rem;
   }
 
@@ -460,13 +445,11 @@
     padding: 0.45rem 0.18rem;
   }
 
-  .masthead .home-link,
   .masthead .profile-link {
     width: 2rem;
     height: 2rem;
   }
 
-  .masthead .home-link img,
   .masthead .profile-link svg {
     width: 18px;
     height: 18px;
@@ -1277,13 +1260,9 @@
 }
 
 @media (max-width: 380px) {
-  .masthead {
-    gap: 0.4rem;
-    width: calc(100% - 2rem);
-  }
-
   .masthead .nav {
     gap: 0.05rem 0.22rem;
+    margin-left: -0.1rem;
     font-size: 0.66rem;
   }
 
@@ -1295,7 +1274,6 @@
     gap: 0.05rem;
   }
 
-  .masthead .home-link,
   .masthead .profile-link {
     width: 1.875rem;
     height: 1.875rem;
@@ -1305,6 +1283,7 @@
 @media (max-width: 340px) {
   .masthead .nav {
     gap: 0.05rem 0.14rem;
+    margin-left: -0.06rem;
     font-size: 0.61rem;
   }
 
@@ -1330,13 +1309,11 @@
     padding: 0.45rem 0.35rem;
   }
 
-  .masthead .home-link,
   .masthead .profile-link {
     width: 2.5rem;
     height: 2.5rem;
   }
 
-  .masthead .home-link img,
   .masthead .profile-link svg {
     width: 20px;
     height: 20px;
