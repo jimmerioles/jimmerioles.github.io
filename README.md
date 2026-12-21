@@ -67,6 +67,12 @@ It includes:
   Play explainer video button on their poster; clicking swaps the poster for
   the local video with native controls and sound, and only one video plays at
   a time.
+- `/about/` is built around the day/night duality: a warm Product engineering
+  act, a Jet Black AI Maxxing and agentic engineering act, a theme-aware
+  throughline with experience, principles and personal development, and a
+  Work with me CTA offering email plus LinkedIn and Upwork. A faceless
+  operator badge gives the hero a small, lazily loaded Three.js object with a
+  static monogram fallback, reduced-motion mode, and off-screen pause.
 
 ## Art direction
 
@@ -132,6 +138,9 @@ warm `#171610` ink.
   under the prizes, and the cabinet uses one studio contact shadow instead of a
   page-length cast shadow.
 - `prefers-reduced-motion` disables the camera float and shortens transitions.
+- The `/about/` operator badge is a separate lazy Three.js chunk: one small
+  lit monogram disc, capped pixel ratio, paused off-screen or hidden, static
+  under reduced motion, and replaced by the SVG monogram if WebGL fails.
 - The camera solves the machine's projected bounds into a dedicated layout slot
   on every resize and orientation change, keeping drag aiming aligned with the
   visible machine at all breakpoints.
@@ -173,6 +182,9 @@ src/textures.js     canvas textures: marquee, tags, display, print
 src/projects.js     real project data, links, posters, and explainer videos
 src/thoughts.js     case-study thought index data
 src/pages.js        interior page rendering for projects and thoughts
+src/about.js        about page entry: reveal observer, counts, lazy badge
+src/about.css       about page day/night layout and local palettes
+src/operator-badge.js lazy Three.js operator badge for the about page
 src/style.css       layout, type, dialog, interior pages, responsive rules
 src/stats.js        live frame, render, page, and device diagnostics
 src/theme.js        system, light, and dark theme switching and persistence
