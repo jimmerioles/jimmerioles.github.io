@@ -38,6 +38,29 @@ function projectMeta(project) {
 
 function projectActions(project) {
   const { primary, secondary } = projectLinks(project);
+  if (project.video) {
+    const secondaryLinks = [{ label: primary.label, href: primary.href }];
+    for (const link of secondary) {
+      if (!secondaryLinks.some((item) => item.href === link.href)) secondaryLinks.push(link);
+    }
+    return {
+      primary,
+      html: `
+        <button class="project-card__link dc-play-action" type="button" data-video-action aria-label="Play explainer video for ${escapeHtml(project.title)}">
+          <span class="dc-play-action-icon" aria-hidden="true"></span>
+          <span class="dc-play-action-label">Play explainer video</span>
+        </button>
+        <span class="dc-secondary-links">
+          ${secondaryLinks
+            .map(
+              (link) =>
+                `<a class="project-card__sub-link" href="${escapeHtml(link.href)}" ${external}>${escapeHtml(link.label)} <span aria-hidden="true">↗</span></a>`,
+            )
+            .join('')}
+        </span>
+      `,
+    };
+  }
   return {
     primary,
     html: `
@@ -61,16 +84,60 @@ function projectTags(project) {
 
 const featuredOrder = ['throughline', 'cinnabar-gba', 'morph'];
 
+function renderProjectMedia(project, primary, kind, loading = 'lazy') {
+  const hasVideo = Boolean(project.video);
+  const title = escapeHtml(project.title);
+  const poster = escapeHtml(project.poster);
+  const wrapClass = kind === 'spread'
+    ? 'dc-spread__media-wrap'
+    : kind === 'mini'
+      ? 'dc-mini__media-wrap'
+      : 'dc-lab-card__media-wrap';
+  const mediaClass = kind === 'spread'
+    ? 'dc-spread__media'
+    : kind === 'mini'
+      ? 'dc-mini__media'
+      : 'dc-lab-card__media';
+  const openMarkup = kind === 'spread'
+    ? `<span class="dc-spread__open" aria-hidden="true">${escapeHtml(primary.label)} <span>↗</span></span>`
+    : `<span class="${kind === 'mini' ? 'dc-mini__open' : 'dc-lab-card__open'}" aria-hidden="true">↗</span>`;
+
+  if (!hasVideo) {
+    return `
+      <div class="${wrapClass}">
+        <a class="${mediaClass}" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${title}">
+          <img src="${poster}" alt="${title} project preview" loading="${loading}" decoding="async" />
+          ${openMarkup}
+        </a>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="${wrapClass}">
+      <button class="${mediaClass} dc-media-trigger" type="button" data-video-action aria-label="Play explainer video for ${title}">
+        <img src="${poster}" alt="${title} project preview" loading="${loading}" decoding="async" />
+        <span class="dc-play-pill" aria-hidden="true"><span class="dc-play-icon"></span>Play explainer video</span>
+      </button>
+      <video class="dc-video" controls playsinline preload="none" poster="${poster}" aria-label="${title} explainer video" tabindex="0" hidden></video>
+      <button class="dc-video-close" type="button" aria-label="Close explainer video for ${title}" hidden>Close <span aria-hidden="true">×</span></button>
+    </div>
+  `;
+}
+
+function videoAttrs(project) {
+  return project.video
+    ? ` data-video-id="${escapeHtml(project.id)}" data-video-src="${escapeHtml(project.video)}"`
+    : '';
+}
+
 function renderFeaturedSpread(project, index) {
   const { primary } = projectLinks(project);
   const { year } = projectMeta(project);
   const actions = projectActions(project);
   return `
-    <article class="dc-spread dc-reveal-item ${index % 2 === 1 ? 'is-flipped' : ''}">
-      <a class="dc-spread__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
-        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" />
-        <span class="dc-spread__open" aria-hidden="true">${escapeHtml(primary.label)} <span>↗</span></span>
-      </a>
+    <article class="dc-spread dc-reveal-item ${index % 2 === 1 ? 'is-flipped' : ''}"${videoAttrs(project)}>
+      ${renderProjectMedia(project, primary, 'spread', index === 0 ? 'eager' : 'lazy')}
       <div class="dc-spread__body">
         <p class="dc-spread__meta"><span class="dc-spread__num">N° ${escapeHtml(project.number)}</span><span>${escapeHtml(year)}</span></p>
         <h3 class="dc-spread__title"><a href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(project.title)}</a></h3>
@@ -87,11 +154,8 @@ function renderMoreCard(project) {
   const { year } = projectMeta(project);
   const actions = projectActions(project);
   return `
-    <article class="dc-mini dc-reveal-item">
-      <a class="dc-mini__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
-        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" loading="lazy" decoding="async" />
-        <span class="dc-mini__open" aria-hidden="true">↗</span>
-      </a>
+    <article class="dc-mini dc-reveal-item"${videoAttrs(project)}>
+      ${renderProjectMedia(project, primary, 'mini', 'lazy')}
       <div class="dc-mini__meta">
         <span>N° ${escapeHtml(project.number)}</span>
         <span>${escapeHtml(year)}</span>
@@ -109,11 +173,8 @@ function renderLabCard(project) {
   const { year } = projectMeta(project);
   const actions = projectActions(project);
   return `
-    <article class="dc-lab-card dc-reveal-item">
-      <a class="dc-lab-card__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
-        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" loading="lazy" decoding="async" />
-        <span class="dc-lab-card__open" aria-hidden="true">↗</span>
-      </a>
+    <article class="dc-lab-card dc-reveal-item"${videoAttrs(project)}>
+      ${renderProjectMedia(project, primary, 'lab', 'lazy')}
       <div class="dc-mini__meta">
         <span>N° ${escapeHtml(project.number)}</span>
         <span>${escapeHtml(year)}</span>
@@ -124,6 +185,110 @@ function renderLabCard(project) {
       <div class="dc-lab-card__links">${actions.html}</div>
     </article>
   `;
+}
+
+function bindExplainerVideos() {
+  const articles = [...document.querySelectorAll('.projects-page [data-video-src]')];
+  let active = null;
+
+  for (const article of articles) {
+    const player = article.querySelector('.dc-video');
+    const mediaTrigger = article.querySelector('.dc-media-trigger');
+    const closeButton = article.querySelector('.dc-video-close');
+    const actionButton = article.querySelector('.dc-play-action');
+    const triggers = [...article.querySelectorAll('[data-video-action]')];
+    if (!player || !mediaTrigger || !closeButton) continue;
+
+    const title = article.querySelector('.dc-spread__title, .dc-mini__title, .dc-lab-card__title')?.textContent.trim() ?? 'project';
+    const entry = { article, player, mediaTrigger, closeButton, actionButton };
+
+    const syncAction = () => {
+      if (!actionButton) return;
+      const label = actionButton.querySelector('.dc-play-action-label');
+      const isOpen = active === entry;
+      const playing = isOpen && !player.paused && !player.ended;
+      const nextLabel = isOpen
+        ? player.ended
+          ? 'Replay explainer video'
+          : playing
+            ? 'Pause explainer video'
+            : 'Play explainer video'
+        : 'Play explainer video';
+      if (label) label.textContent = nextLabel;
+      actionButton.classList.toggle('is-playing', playing);
+      actionButton.setAttribute('aria-label', `${nextLabel} for ${title}`);
+    };
+
+    const closeVideo = ({ restoreFocus = false } = {}) => {
+      if (active !== entry) return;
+      active = null;
+      player.pause();
+      try {
+        player.currentTime = 0;
+      } catch {}
+      player.hidden = true;
+      closeButton.hidden = true;
+      mediaTrigger.hidden = false;
+      article.classList.remove('is-video-open');
+      syncAction();
+      if (restoreFocus) mediaTrigger.focus({ preventScroll: true });
+    };
+
+    const openVideo = () => {
+      if (active && active !== entry) active.closeVideo();
+      const src = article.dataset.videoSrc;
+      if (src && player.getAttribute('src') !== src) player.src = src;
+      player.muted = false;
+      player.volume = 1;
+      player.controls = true;
+      mediaTrigger.hidden = true;
+      player.hidden = false;
+      closeButton.hidden = false;
+      article.classList.add('is-video-open');
+      active = entry;
+      const playPromise = player.play();
+      if (playPromise?.catch) playPromise.catch(() => {});
+      syncAction();
+      player.focus({ preventScroll: true });
+    };
+
+    entry.closeVideo = closeVideo;
+
+    for (const trigger of triggers) {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (active === entry) {
+          if (player.paused) {
+            const playPromise = player.play();
+            if (playPromise?.catch) playPromise.catch(() => {});
+          } else {
+            player.pause();
+          }
+          return;
+        }
+        openVideo();
+      });
+    }
+
+    closeButton.addEventListener('click', () => closeVideo({ restoreFocus: true }));
+    player.addEventListener('play', syncAction);
+    player.addEventListener('pause', syncAction);
+    player.addEventListener('ended', syncAction);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        ([entryObs]) => {
+          if (!entryObs.isIntersecting && active === entry && !player.paused) player.pause();
+        },
+        { threshold: 0.08 },
+      );
+      observer.observe(article);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && active && !active.player.paused) active.player.pause();
+  });
 }
 
 function renderDirectorsCut() {
@@ -161,6 +326,7 @@ function renderDirectorsCut() {
     </aside>
   `;
   labRoot.innerHTML = lab.map(renderLabCard).join('');
+  bindExplainerVideos();
 
   const items = [...document.querySelectorAll('#work .dc-reveal-item, #lab .dc-reveal-item')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

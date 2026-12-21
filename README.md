@@ -63,7 +63,10 @@ It includes:
   and focus. All share the cover's typography, themes, header, and footer.
   `/projects/` uses the Director's Cut layout: three featured editorial
   spreads, five compact work cards with an open-source CTA, and a four-up lab
-  contact sheet, with subtle scroll reveals.
+  contact sheet, with subtle scroll reveals. Video-enabled projects put a
+  Play explainer video button on their poster; clicking swaps the poster for
+  the local video with native controls and sound, and only one video plays at
+  a time.
 
 ## Art direction
 
