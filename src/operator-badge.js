@@ -83,7 +83,7 @@ function createFaceTexture(renderer, logo) {
 
 export async function mountOperatorBadge(root) {
   const canvas = root?.querySelector('canvas');
-  const stage = root?.querySelector('.ab-badge__stage');
+  const stage = root?.querySelector('.about-badge__stage');
   if (!root || !canvas || !stage) return;
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');

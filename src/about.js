@@ -9,7 +9,7 @@ for (const target of document.querySelectorAll('[data-project-count]')) {
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const main = document.querySelector('.about-main');
-const revealItems = [...document.querySelectorAll('.ab-reveal')];
+const revealItems = [...document.querySelectorAll('.about-reveal')];
 
 if (main && revealItems.length && !reduceMotion && 'IntersectionObserver' in window) {
   main.classList.add('about-reveal-ready');

@@ -73,12 +73,15 @@ It includes:
   typographic tiles for text-only posts. Case studies link out to their
   interactive microsites; written thoughts are generated as local static
   pages at `/thoughts/<slug>/`.
-- `/about/` is built around the day/night duality: a warm Product engineering
-  act, a Jet Black AI Maxxing and agentic engineering act, a theme-aware
-  throughline with experience, principles and personal development, and a
-  Work with me CTA offering email plus LinkedIn and Upwork. A faceless
-  operator badge gives the hero a small, lazily loaded Three.js object with a
-  static monogram fallback, reduced-motion mode, and off-screen pause.
+- `/about/` uses the same paper, ink, hairline, grid, and type system as the
+  home and projects pages. A split hero pairs the day/night headline with a
+  faceless operator badge and the Work with me actions. Product engineering
+  leads the Day section, AI Maxxing and agentic engineering sit in a quiet
+  inset Night panel built on the theme's paper-2 surface, the Thread section
+  carries experience, principles and personal development, and a closing Work
+  with me section offers email plus LinkedIn and Upwork. The operator badge is a
+  small, lazily loaded Three.js object with a static monogram fallback,
+  reduced-motion mode, and off-screen pause.
 
 ## Art direction
 
@@ -220,7 +223,7 @@ src/thoughts-posts.js generated metadata for local Markdown thoughts
 src/thought-detail.js entry script for generated thought pages
 src/pages.js        interior page rendering for projects and thoughts
 src/about.js        about page entry: reveal observer, counts, lazy badge
-src/about.css       about page day/night layout and local palettes
+src/about.css       about page layout, hero, sections, responsive rules
 src/operator-badge.js lazy Three.js operator badge for the about page
 src/style.css       layout, type, dialog, interior pages, responsive rules
 scripts/build-thoughts.mjs  Markdown parser and static thought page generator
