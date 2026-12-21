@@ -59,7 +59,7 @@ It includes:
   is framed into its layout slot so copy, machine, controls, and footer stay
   centred with even margins from 320px phones to wide desktops.
 - Three static interior pages: `/projects/` for selected work and lab
-  experiments, `/thoughts/` for case-study writing, and `/about/` for profile
+  experiments, `/thoughts/` for the writing journal, and `/about/` for profile
   and focus. All share the cover's typography, themes, header, and footer.
   `/projects/` uses the Director's Cut layout: three featured editorial
   spreads, five compact work cards with an open-source CTA, and a four-up lab
@@ -67,6 +67,12 @@ It includes:
   Play explainer video button on their poster; clicking swaps the poster for
   the local video with native controls and sound, and only one video plays at
   a time.
+- `/thoughts/` is a living journal for case studies, essays, realizations,
+  notes, and gists. A pinned lead thought sits above a filterable index with
+  type counts, project-color markers, poster previews for case studies, and
+  typographic tiles for text-only posts. Case studies link out to their
+  interactive microsites; written thoughts are generated as local static
+  pages at `/thoughts/<slug>/`.
 - `/about/` is built around the day/night duality: a warm Product engineering
   act, a Jet Black AI Maxxing and agentic engineering act, a theme-aware
   throughline with experience, principles and personal development, and a
@@ -115,6 +121,34 @@ warm `#171610` ink.
    available live, case study, and source links.
 6. **Reset.** After all twelve are collected, the drop action becomes reset and
    the pile returns to its starting positions.
+
+## Writing a thought
+
+New essays, realizations, notes, and gists live as Markdown files in
+`thoughts/posts/`. Each file needs frontmatter:
+
+```md
+---
+title: The title
+type: note
+deck: One sentence that sells the idea.
+publishedAt: 2026-12-21
+topics: [Craft, Systems]
+---
+
+Body copy in Markdown.
+```
+
+Supported `type` values are `essay`, `note`, `realization`, and `gist`.
+Optional fields are `slug`, `featured`, `thesis`, `readingTime`, `cover`, and
+`project`. If `slug` is omitted, the filename is used. `draft: true` skips a
+post.
+
+`npm run thoughts` regenerates `src/thoughts-posts.js` and the static pages at
+`thoughts/<slug>/index.html`. The `predev` and `prebuild` scripts run it
+automatically. Markdown supports headings, paragraphs, ordered and unordered
+lists, blockquotes, fenced code blocks, inline code, bold, italic, links, and
+horizontal rules.
 
 ## Technical notes
 
@@ -171,7 +205,7 @@ warm `#171610` ink.
 ```
 index.html          claw cover, page structure, copy, dialog
 projects/index.html combined work and lab project index
-thoughts/index.html case-study writing index
+thoughts/index.html thoughts journal index
 about/index.html    profile and focus
 vite.config.js      multi-page build entries
 src/main.js         renderer, scene, camera, input, sequence, UI wiring
@@ -181,11 +215,16 @@ src/physics.js      the small pile solver
 src/textures.js     canvas textures: marquee, tags, display, print
 src/projects.js     real project data, links, posters, and explainer videos
 src/thoughts.js     case-study thought index data
+src/thoughts-posts.js generated metadata for local Markdown thoughts
+src/thought-detail.js entry script for generated thought pages
 src/pages.js        interior page rendering for projects and thoughts
 src/about.js        about page entry: reveal observer, counts, lazy badge
 src/about.css       about page day/night layout and local palettes
 src/operator-badge.js lazy Three.js operator badge for the about page
 src/style.css       layout, type, dialog, interior pages, responsive rules
+scripts/build-thoughts.mjs  Markdown parser and static thought page generator
+thoughts/posts/     Markdown source files for essays, notes, and gists
+thoughts/<slug>/    generated local thought pages
 src/stats.js        live frame, render, page, and device diagnostics
 src/theme.js        system, light, and dark theme switching and persistence
 public/media/       project posters and compressed explainer videos

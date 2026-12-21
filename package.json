@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "thoughts": "node scripts/build-thoughts.mjs",
+    "predev": "node scripts/build-thoughts.mjs",
     "dev": "vite --port 4322 --strictPort",
+    "prebuild": "node scripts/build-thoughts.mjs",
     "build": "vite build",
     "preview": "vite preview --port 4322 --strictPort"
   },

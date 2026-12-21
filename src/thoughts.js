@@ -1,5 +1,7 @@
 export const thoughts = [
   {
+    type: 'case-study',
+    featured: true,
     title: 'The canvas is the layout',
     project: 'Throughline',
     category: 'Design engineering',

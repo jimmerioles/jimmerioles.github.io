@@ -2,6 +2,7 @@ import './style.css';
 import './theme.js';
 import { projects } from './projects.js';
 import { thoughts } from './thoughts.js';
+import { thoughtPosts } from './thoughts-posts.js';
 
 const escapeHtml = (value) =>
   String(value)
@@ -284,26 +285,242 @@ function renderDirectorsCut() {
   for (const item of items) observer.observe(item);
 }
 
-function renderThoughts() {
-  const root = document.getElementById('thoughts-list');
-  if (!root) return;
-  root.innerHTML = thoughts
-    .map(
-      (thought) => `
-      <article class="thought-row">
-        <p class="thought-row__meta">${escapeHtml(thought.category)} · ${escapeHtml(thought.year)}</p>
-        <div class="thought-row__body">
-          <h2 class="thought-row__title">
-            <a href="${escapeHtml(thought.href)}" ${external}>${escapeHtml(thought.title)}</a>
-          </h2>
-          <p class="thought-row__summary">${escapeHtml(thought.summary)}</p>
-          <p class="thought-row__project">${escapeHtml(thought.project)}</p>
+const JOURNAL_TYPE_LABELS = {
+  essay: 'Essay',
+  note: 'Note',
+  realization: 'Realization',
+  gist: 'Gist',
+  'case-study': 'Case study',
+};
+
+const JOURNAL_TYPE_PLURALS = {
+  essay: 'Essays',
+  note: 'Notes',
+  realization: 'Realizations',
+  gist: 'Gists',
+  'case-study': 'Case studies',
+};
+
+const JOURNAL_TYPE_ORDER = ['essay', 'note', 'realization', 'gist', 'case-study'];
+
+function formatJournalDate(value) {
+  const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return String(value);
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+    .format(new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))))
+    .toUpperCase();
+}
+
+function resolveJournalProject(value) {
+  if (!value) return null;
+  const needle = String(value).toLowerCase();
+  return (
+    projects.find(
+      (project) => project.id === value || project.title.toLowerCase() === needle,
+    ) ?? null
+  );
+}
+
+function normalizeJournalEntries() {
+  const local = thoughtPosts.map((post) => {
+    const type = post.type || 'note';
+    return {
+      ...post,
+      type,
+      external: false,
+      href: post.url,
+      dateLabel: formatJournalDate(post.publishedAt),
+      sortDate: post.publishedAt,
+      projectRecord: resolveJournalProject(post.project),
+      topics: Array.isArray(post.topics) ? post.topics : [],
+      originalIndex: -1,
+    };
+  });
+
+  const external = thoughts.map((item, index) => {
+    const projectRecord = resolveJournalProject(item.project);
+    const year = String(item.year || '');
+    return {
+      ...item,
+      type: item.type || 'case-study',
+      external: true,
+      href: item.href,
+      linkLabel: item.linkLabel || 'Read case study',
+      readingTime: item.readingTime || 0,
+      dateLabel: year,
+      sortDate: year ? `${year}-01-01` : '',
+      projectRecord,
+      topics: item.topics || [item.category].filter(Boolean),
+      originalIndex: index,
+    };
+  });
+
+  return [...local, ...external];
+}
+
+function journalArrow(external) {
+  return `<span class="j-arrow" aria-hidden="true">${external ? '↗' : '→'}</span>`;
+}
+
+function journalExternalAttrs(entry) {
+  return entry.external ? ' target="_blank" rel="noreferrer"' : '';
+}
+
+function renderJournalLead(entry) {
+  const project = entry.projectRecord;
+  const cover = entry.cover || project?.poster || null;
+  const color = project?.color || '';
+  const label = JOURNAL_TYPE_LABELS[entry.type] || 'Thought';
+  const style = color ? ` style="--thought-color: ${escapeHtml(color)}"` : '';
+  const metaBits = [
+    `<span class="j-type j-type--${escapeHtml(entry.type)}">${escapeHtml(label)}</span>`,
+    entry.category ? `<span>${escapeHtml(entry.category)}</span>` : '',
+    entry.readingTime ? `<span>${entry.readingTime} min read</span>` : '',
+    entry.dateLabel ? `<time>${escapeHtml(entry.dateLabel)}</time>` : '',
+  ].filter(Boolean);
+  const media = cover
+    ? `<span class="j-lead__media"><img src="${escapeHtml(cover)}" alt="" decoding="async" /></span>`
+    : `<span class="j-lead__media j-lead__media--glyph" aria-hidden="true"><span>${escapeHtml(label)}</span><strong>${escapeHtml(entry.title.trim().charAt(0))}</strong></span>`;
+  const projectLabel = project?.title || entry.project || entry.topics.slice(0, 2).join(' · ');
+  const cta = entry.type === 'case-study' ? 'Read case study' : `Read ${label.toLowerCase()}`;
+  const thesis = entry.thesis
+    ? `<p class="j-lead__thesis">${escapeHtml(entry.thesis)}</p>`
+    : '';
+
+  return `
+    <article class="j-lead" data-type="${escapeHtml(entry.type)}"${style}>
+      <a class="j-lead__link" href="${escapeHtml(entry.href)}"${journalExternalAttrs(entry)}>
+        ${media}
+        <div class="j-lead__body">
+          <p class="j-lead__meta">${metaBits.join('<span class="j-sep" aria-hidden="true">/</span>')}</p>
+          <h2 class="j-lead__title">${escapeHtml(entry.title)}</h2>
+          <p class="j-lead__deck">${escapeHtml(entry.deck || entry.summary)}</p>
+          ${thesis}
+          <div class="j-lead__foot">
+            <span class="j-lead__project">
+              <span class="j-lead__dot" aria-hidden="true"></span>
+              ${escapeHtml(projectLabel || 'Pinned thought')}
+            </span>
+            <span class="j-lead__go">${escapeHtml(cta)} ${journalArrow(entry.external)}</span>
+          </div>
         </div>
-        <a class="thought-row__go" href="${escapeHtml(thought.href)}" ${external}>${escapeHtml(thought.linkLabel)} <span aria-hidden="true">↗</span></a>
-      </article>
-    `,
-    )
-    .join('');
+      </a>
+    </article>
+  `;
+}
+
+function renderJournalRow(entry) {
+  const project = entry.projectRecord;
+  const cover = entry.cover || project?.poster || null;
+  const color = project?.color || '';
+  const label = JOURNAL_TYPE_LABELS[entry.type] || 'Thought';
+  const style = color ? ` style="--thought-color: ${escapeHtml(color)}"` : '';
+  const metaBits = [
+    `<span class="j-type j-type--${escapeHtml(entry.type)}">${escapeHtml(label)}</span>`,
+    entry.dateLabel ? `<time>${escapeHtml(entry.dateLabel)}</time>` : '',
+    entry.readingTime ? `<span>${entry.readingTime} min read</span>` : '',
+  ].filter(Boolean);
+  const projectTitle = project?.title || entry.project || '';
+  const topicBits = [projectTitle, ...(entry.topics || [])].filter(
+    (value, index, list) => value && list.indexOf(value) === index,
+  );
+  const topics = topicBits
+    .map((topic) => `<span>${escapeHtml(topic)}</span>`)
+    .join('<span class="j-topic-sep" aria-hidden="true">·</span>');
+  const visual = cover
+    ? `<span class="j-row__visual"><img src="${escapeHtml(cover)}" alt="" loading="lazy" decoding="async" /></span>`
+    : `<span class="j-row__visual j-row__visual--glyph" aria-hidden="true"><span>${escapeHtml(label)}</span><strong>${escapeHtml(entry.title.trim().charAt(0))}</strong></span>`;
+  const cta = entry.type === 'case-study' ? 'Read case study' : `Read ${label.toLowerCase()}`;
+  const deck = entry.deck || entry.summary || '';
+
+  return `
+    <a class="j-row" href="${escapeHtml(entry.href)}"${journalExternalAttrs(entry)} data-type="${escapeHtml(entry.type)}"${style}>
+      <span class="j-row__meta">${metaBits.join('')}</span>
+      <span class="j-row__body">
+        <h3 class="j-row__title">${escapeHtml(entry.title)}</h3>
+        <span class="j-row__deck">${escapeHtml(deck)}</span>
+        <span class="j-row__topics">${topics}</span>
+      </span>
+      ${visual}
+      <span class="j-row__cta">${escapeHtml(cta)} ${journalArrow(entry.external)}</span>
+    </a>
+  `;
+}
+
+function renderThoughts() {
+  const root = document.getElementById('thoughts-journal');
+  if (!root) return;
+
+  const all = normalizeJournalEntries();
+  const featured = all.find((entry) => entry.featured) || all[0];
+  const rest = all
+    .filter((entry) => entry !== featured)
+    .sort((a, b) => {
+      const byDate = String(b.sortDate || '').localeCompare(String(a.sortDate || ''));
+      if (byDate !== 0) return byDate;
+      return (a.originalIndex ?? -1) - (b.originalIndex ?? -1);
+    });
+
+  const counts = new Map();
+  for (const entry of all) {
+    counts.set(entry.type, (counts.get(entry.type) || 0) + 1);
+  }
+  const availableTypes = JOURNAL_TYPE_ORDER.filter((type) => counts.get(type));
+  const filters = [
+    `<button class="j-filter is-active" type="button" data-filter="all" aria-pressed="true">All <span>${all.length}</span></button>`,
+    ...availableTypes.map(
+      (type) =>
+        `<button class="j-filter" type="button" data-filter="${escapeHtml(type)}" aria-pressed="false">${escapeHtml(JOURNAL_TYPE_PLURALS[type] || type)} <span>${counts.get(type)}</span></button>`,
+    ),
+  ].join('');
+
+  root.innerHTML = `
+    ${featured ? renderJournalLead(featured) : ''}
+    <div class="j-toolbar">
+      <div class="j-filters" role="group" aria-label="Filter thoughts">${filters}</div>
+      <p class="j-toolbar__note">Newest first</p>
+    </div>
+    <div class="j-list" id="j-list">${rest.map(renderJournalRow).join('')}</div>
+    <p class="j-empty" hidden>No entries in this category yet.</p>
+  `;
+
+  const lead = root.querySelector('.j-lead');
+  const rows = [...root.querySelectorAll('.j-row')];
+  const buttons = [...root.querySelectorAll('.j-filter')];
+  const empty = root.querySelector('.j-empty');
+  const toolbar = root.querySelector('.j-toolbar');
+
+  const applyFilter = (filter) => {
+    const anchorY = toolbar?.getBoundingClientRect().top ?? 0;
+    for (const button of buttons) {
+      const active = button.dataset.filter === filter;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+    if (lead) {
+      lead.hidden = filter !== 'all' && lead.dataset.type !== filter;
+    }
+    let visibleRows = 0;
+    for (const row of rows) {
+      const show = filter === 'all' || row.dataset.type === filter;
+      row.hidden = !show;
+      if (show) visibleRows += 1;
+    }
+    if (empty) empty.hidden = visibleRows > 0 || Boolean(lead && !lead.hidden);
+    if (toolbar) {
+      const shift = toolbar.getBoundingClientRect().top - anchorY;
+      if (Math.abs(shift) > 0.5) window.scrollBy(0, shift);
+    }
+  };
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => applyFilter(button.dataset.filter));
+  }
 }
 
 if (document.body.dataset.page === 'projects') renderDirectorsCut();
