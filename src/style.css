@@ -313,6 +313,7 @@
     z-index: 4;
     width: 100%;
     padding-top: clamp(1rem, 3.5svh, 2rem);
+    text-align: center;
     pointer-events: none;
   }
 
@@ -326,8 +327,9 @@
     grid-area: controls;
     z-index: 5;
     align-self: end;
-    width: auto;
-    margin-left: calc(2.375rem + 0.5rem);
+    justify-self: center;
+    width: 100%;
+    max-width: 30rem;
     padding-bottom: 0.9rem;
     pointer-events: auto;
   }
@@ -456,13 +458,7 @@
   }
 
   .hero > .theme-toggle {
-    left: max(var(--gutter), calc((100% - 90rem) / 2));
-    right: auto;
-    bottom: 0.9rem;
-    width: 2.375rem;
-    height: 2.375rem;
-    border: 1px solid var(--line);
-    border-radius: 5px;
+    display: none;
   }
 
   .hero > .theme-toggle svg {
@@ -510,6 +506,22 @@
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.12);
+  }
+
+  .hero__copy .kicker {
+    justify-content: center;
+  }
+
+  .hero__copy .lede {
+    display: block;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hero__copy .lede::before {
+    display: inline-block;
+    margin-right: 0.5rem;
+    vertical-align: middle;
   }
 
   .controls__keys {
@@ -1259,15 +1271,25 @@
   }
 }
 
+@media (max-width: 430px) {
+  .masthead .nav {
+    gap: 0.05rem 0.16rem;
+  }
+
+  .masthead .nav a {
+    padding: 0.45rem 0.13rem;
+  }
+}
+
 @media (max-width: 380px) {
   .masthead .nav {
-    gap: 0.05rem 0.22rem;
-    margin-left: -0.1rem;
+    gap: 0.05rem 0.14rem;
+    margin-left: -0.06rem;
     font-size: 0.66rem;
   }
 
   .masthead .nav a {
-    padding: 0.45rem 0.1rem;
+    padding: 0.45rem 0.06rem;
   }
 
   .masthead .profiles {
@@ -1282,13 +1304,13 @@
 
 @media (max-width: 340px) {
   .masthead .nav {
-    gap: 0.05rem 0.14rem;
+    gap: 0.05rem 0.06rem;
     margin-left: -0.06rem;
     font-size: 0.61rem;
   }
 
   .masthead .nav a {
-    padding: 0.45rem 0.06rem;
+    padding: 0.45rem 0.05rem;
   }
 }
 
@@ -1335,6 +1357,22 @@
     align-self: center;
     max-width: 600px;
     padding-top: 0;
+    text-align: left;
+  }
+
+  .hero__copy .kicker {
+    justify-content: flex-start;
+  }
+
+  .hero__copy .lede {
+    display: flex;
+    margin-inline: 0;
+  }
+
+  .hero__copy .lede::before {
+    display: block;
+    margin-right: 0;
+    vertical-align: baseline;
   }
 
   .hero__copy h1 {
@@ -1346,6 +1384,7 @@
     align-self: end;
     justify-self: start;
     width: min(100%, 460px);
+    max-width: none;
     margin-left: 0;
     margin-bottom: clamp(1.25rem, 4vh, 2.5rem);
     padding-top: 0.7rem;
@@ -1362,6 +1401,7 @@
   }
 
   .hero > .theme-toggle {
+    display: grid;
     left: auto;
     right: max(var(--gutter), calc((100% - 80rem) / 2), calc((100% - 155vh) / 2));
     bottom: 1.1rem;
