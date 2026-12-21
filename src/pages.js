@@ -18,7 +18,7 @@ function primaryLink(project) {
   return { label: 'View on GitHub', href: project.repo };
 }
 
-function renderProjectCard(project) {
+function projectLinks(project) {
   const primary = primaryLink(project);
   const secondary = [];
   if (project.caseStudy && project.caseStudy !== primary.href) {
@@ -27,43 +27,158 @@ function renderProjectCard(project) {
   if (project.repo && project.repo !== primary.href) {
     secondary.push({ label: 'GitHub', href: project.repo });
   }
+  return { primary, secondary };
+}
+
+function projectMeta(project) {
   const year = project.tags[project.tags.length - 1];
   const tags = project.tags.slice(0, -1);
+  return { year, tags };
+}
 
+function projectActions(project) {
+  const { primary, secondary } = projectLinks(project);
+  return {
+    primary,
+    html: `
+      <a class="project-card__link" href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(primary.label)} <span aria-hidden="true">↗</span></a>
+      ${secondary
+        .map(
+          (link) =>
+            `<a class="project-card__sub-link" href="${escapeHtml(link.href)}" ${external}>${escapeHtml(link.label)} <span aria-hidden="true">↗</span></a>`,
+        )
+        .join('')}
+    `,
+  };
+}
+
+function projectTags(project) {
+  const { tags } = projectMeta(project);
+  return `<ul class="project-card__tags" aria-label="Project tags">
+    ${tags.map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}
+  </ul>`;
+}
+
+const featuredOrder = ['throughline', 'cinnabar-gba', 'morph'];
+
+function renderFeaturedSpread(project, index) {
+  const { primary } = projectLinks(project);
+  const { year } = projectMeta(project);
+  const actions = projectActions(project);
   return `
-    <article class="project-card">
-      <a class="project-card__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
-        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" />
+    <article class="dc-spread dc-reveal-item ${index % 2 === 1 ? 'is-flipped' : ''}">
+      <a class="dc-spread__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
+        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" />
+        <span class="dc-spread__open" aria-hidden="true">${escapeHtml(primary.label)} <span>↗</span></span>
       </a>
-      <div class="project-card__meta">
-        <span>N° ${escapeHtml(project.number)}</span>
-        <span>${escapeHtml(year)}</span>
-      </div>
-      <h3 class="project-card__title">
-        <a href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(project.title)}</a>
-      </h3>
-      <p class="project-card__blurb">${escapeHtml(project.blurb)}</p>
-      <ul class="project-card__tags" aria-label="Project tags">
-        ${tags.map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}
-      </ul>
-      <div class="project-card__links">
-        <a class="project-card__link" href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(primary.label)} <span aria-hidden="true">↗</span></a>
-        ${secondary
-          .map(
-            (link) =>
-              `<a class="project-card__sub-link" href="${escapeHtml(link.href)}" ${external}>${escapeHtml(link.label)} <span aria-hidden="true">↗</span></a>`,
-          )
-          .join('')}
+      <div class="dc-spread__body">
+        <p class="dc-spread__meta"><span class="dc-spread__num">N° ${escapeHtml(project.number)}</span><span>${escapeHtml(year)}</span></p>
+        <h3 class="dc-spread__title"><a href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(project.title)}</a></h3>
+        <p class="dc-spread__blurb">${escapeHtml(project.blurb)}</p>
+        ${projectTags(project)}
+        <div class="dc-spread__links">${actions.html}</div>
       </div>
     </article>
   `;
 }
 
-function renderProjects(id, collection) {
-  const root = document.getElementById(id);
-  if (!root) return;
-  const list = projects.filter((project) => project.collection === collection);
-  root.innerHTML = list.map(renderProjectCard).join('');
+function renderMoreCard(project) {
+  const { primary } = projectLinks(project);
+  const { year } = projectMeta(project);
+  const actions = projectActions(project);
+  return `
+    <article class="dc-mini dc-reveal-item">
+      <a class="dc-mini__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
+        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" loading="lazy" decoding="async" />
+        <span class="dc-mini__open" aria-hidden="true">↗</span>
+      </a>
+      <div class="dc-mini__meta">
+        <span>N° ${escapeHtml(project.number)}</span>
+        <span>${escapeHtml(year)}</span>
+      </div>
+      <h3 class="dc-mini__title"><a href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(project.title)}</a></h3>
+      <p class="dc-mini__blurb">${escapeHtml(project.blurb)}</p>
+      ${projectTags(project)}
+      <div class="dc-mini__links">${actions.html}</div>
+    </article>
+  `;
+}
+
+function renderLabCard(project) {
+  const { primary } = projectLinks(project);
+  const { year } = projectMeta(project);
+  const actions = projectActions(project);
+  return `
+    <article class="dc-lab-card dc-reveal-item">
+      <a class="dc-lab-card__media" href="${escapeHtml(primary.href)}" ${external} aria-label="${escapeHtml(primary.label)}: ${escapeHtml(project.title)}">
+        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)} project preview" loading="lazy" decoding="async" />
+        <span class="dc-lab-card__open" aria-hidden="true">↗</span>
+      </a>
+      <div class="dc-mini__meta">
+        <span>N° ${escapeHtml(project.number)}</span>
+        <span>${escapeHtml(year)}</span>
+      </div>
+      <h3 class="dc-lab-card__title"><a href="${escapeHtml(primary.href)}" ${external}>${escapeHtml(project.title)}</a></h3>
+      <p class="dc-lab-card__blurb">${escapeHtml(project.blurb)}</p>
+      ${projectTags(project)}
+      <div class="dc-lab-card__links">${actions.html}</div>
+    </article>
+  `;
+}
+
+function renderDirectorsCut() {
+  const featuredRoot = document.getElementById('dc-featured');
+  const moreRoot = document.getElementById('dc-more');
+  const labRoot = document.getElementById('lab-grid');
+  if (!featuredRoot || !moreRoot || !labRoot) return;
+
+  const work = projects.filter((project) => project.collection === 'work');
+  const lab = projects.filter((project) => project.collection === 'lab');
+  const featured = [];
+  for (const id of featuredOrder) {
+    const project = work.find((item) => item.id === id);
+    if (project) featured.push(project);
+  }
+  for (const project of work) {
+    if (featured.length >= 3) break;
+    if (!featured.includes(project)) featured.push(project);
+  }
+  const more = work.filter((project) => !featured.includes(project));
+
+  featuredRoot.innerHTML = featured.map(renderFeaturedSpread).join('');
+  moreRoot.innerHTML = `
+    ${more.map(renderMoreCard).join('')}
+    <aside class="dc-more-cta dc-reveal-item" aria-label="More work">
+      <div>
+        <p class="dc-more-cta__eyebrow">Built in the open</p>
+        <h3 class="dc-more-cta__title">The rest of the work is public.</h3>
+        <p class="dc-more-cta__copy">Source code, experiments, and works in progress live on GitHub.</p>
+      </div>
+      <div class="dc-more-cta__links">
+        <a class="project-card__link" href="https://github.com/jimmerioles" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="project-card__sub-link" href="#lab">Explore the lab <span aria-hidden="true">↓</span></a>
+      </div>
+    </aside>
+  `;
+  labRoot.innerHTML = lab.map(renderLabCard).join('');
+
+  const items = [...document.querySelectorAll('#work .dc-reveal-item, #lab .dc-reveal-item')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  const root = document.querySelector('.dc-section')?.parentElement;
+  root?.classList.add('dc-reveal');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-inview');
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+  );
+  for (const item of items) observer.observe(item);
 }
 
 function renderThoughts() {
@@ -88,10 +203,7 @@ function renderThoughts() {
     .join('');
 }
 
-if (document.body.dataset.page === 'projects') {
-  renderProjects('work-grid', 'work');
-  renderProjects('lab-grid', 'lab');
-}
+if (document.body.dataset.page === 'projects') renderDirectorsCut();
 if (document.body.dataset.page === 'thoughts') renderThoughts();
 
 const countTargets = document.querySelectorAll('[data-project-count]');
