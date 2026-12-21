@@ -115,10 +115,33 @@
         </ul>
       </header>
 
-      <div class="hero__copy">
-        <p class="kicker">Selected projects, since 2015</p>
-        <h1><span>Pick your</span><span><em>next favorite!</em></span></h1>
-        <p class="lede">A Senior Fullstack + Product + Agentic Engineer</p>
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="kicker">Selected projects, since 2015</p>
+          <h1><span>Pick your</span><span><em>next favorite!</em></span></h1>
+          <p class="lede">A Senior Fullstack + Product + Agentic Engineer</p>
+        </div>
+
+        <div class="machine-slot" id="machine-slot" aria-hidden="true"></div>
+
+        <aside class="controls" aria-label="Machine controls">
+          <dl class="controls__keys">
+            <div class="controls__row">
+              <dt>Aim</dt>
+              <dd>WASD or drag claw</dd>
+            </div>
+            <div class="controls__row">
+              <dt>Drop</dt>
+              <dd>SPACE or press button</dd>
+            </div>
+          </dl>
+          <button class="drop-button" id="drop-button" type="button">
+            <span class="drop-button__dot" aria-hidden="true"></span>
+            <span class="drop-button__text">Press to drop</span>
+            <kbd class="drop-button__key" aria-hidden="true">Space</kbd>
+            <span class="drop-button__arrow" aria-hidden="true">↓</span>
+          </button>
+        </aside>
       </div>
 
       <div class="stage" id="stage" aria-hidden="true"></div>
@@ -130,24 +153,6 @@
         role="application"
         aria-label="Claw machine control. Drag to aim, or use the arrow keys or WASD. Press Space to drop."
       ></div>
-      <aside class="controls" aria-label="Machine controls">
-        <dl class="controls__keys">
-          <div class="controls__row">
-            <dt>Aim</dt>
-            <dd>WASD or drag claw</dd>
-          </div>
-          <div class="controls__row">
-            <dt>Drop</dt>
-            <dd>SPACE or press button</dd>
-          </div>
-        </dl>
-        <button class="drop-button" id="drop-button" type="button">
-          <span class="drop-button__dot" aria-hidden="true"></span>
-          <span class="drop-button__text">Press to drop</span>
-          <kbd class="drop-button__key" aria-hidden="true">Space</kbd>
-          <span class="drop-button__arrow" aria-hidden="true">↓</span>
-        </button>
-      </aside>
 
       <button
         class="theme-toggle"

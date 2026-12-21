@@ -760,11 +760,12 @@ document.documentElement.addEventListener('pointerleave', () => {
 // Layout
 // -----------------------------------------------------------------------------
 
-let isMobile = false;
+const machineSlot = document.getElementById('machine-slot');
+const splitLayout = window.matchMedia('(min-width: 960px) and (min-aspect-ratio: 11/10)');
+let isSplit = false;
 
-const mobileViewDirection = new THREE.Vector3(1.55, 0.92, 8.9);
-const mobileViewDistance = mobileViewDirection.length();
-mobileViewDirection.normalize();
+const stackedViewDirection = new THREE.Vector3(1.55, 0.92, 8.9).normalize();
+const splitViewDirection = new THREE.Vector3(2.25, 1.4, 5.55).normalize();
 
 const machineFitPoints = [];
 for (const x of [-0.76, 0.76]) {
@@ -777,101 +778,92 @@ for (const x of [-0.76, 0.76]) {
 
 const fitProjection = new THREE.Vector3();
 
-const MOBILE_MIN_GAP = 24;
+function measureMachineBounds(width, height) {
+  camera.updateMatrixWorld(true);
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
 
-function solveMobileCamera(width, height, box) {
-  const fov = 30;
-  camera.fov = fov;
-  camera.updateProjectionMatrix();
-
-  let tx = 0;
-  let ty = 1.78;
-  let tz = 0;
-  let distance = mobileViewDistance;
-
-  function measure() {
-    camera.position.set(
-      tx + mobileViewDirection.x * distance,
-      ty + mobileViewDirection.y * distance,
-      tz + mobileViewDirection.z * distance,
-    );
-    camera.lookAt(tx, ty, tz);
-    camera.updateMatrixWorld(true);
-
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-
-    for (const point of machineFitPoints) {
-      fitProjection.copy(point).project(camera);
-      const px = ((fitProjection.x + 1) / 2) * width;
-      const py = ((1 - fitProjection.y) / 2) * height;
-      minX = Math.min(minX, px);
-      maxX = Math.max(maxX, px);
-      minY = Math.min(minY, py);
-      maxY = Math.max(maxY, py);
-    }
-
-    return { minX, maxX, minY, maxY };
+  for (const point of machineFitPoints) {
+    fitProjection.copy(point).project(camera);
+    const px = ((fitProjection.x + 1) / 2) * width;
+    const py = ((1 - fitProjection.y) / 2) * height;
+    minX = Math.min(minX, px);
+    maxX = Math.max(maxX, px);
+    minY = Math.min(minY, py);
+    maxY = Math.max(maxY, py);
   }
 
+  return { minX, maxX, minY, maxY, width: maxX - minX, height: maxY - minY };
+}
+
+function solveCamera(width, height, box, viewDirection, fov, alignX = 'center') {
+  const boxWidth = Math.max(1, box.right - box.left);
+  const boxHeight = Math.max(1, box.bottom - box.top);
   const focal = (height / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
 
-  for (let i = 0; i < 10; i += 1) {
-    const bounds = measure();
-    const boundsWidth = Math.max(1, bounds.maxX - bounds.minX);
-    const boundsHeight = Math.max(1, bounds.maxY - bounds.minY);
-    const fit = Math.min(
-      (box.right - box.left) / boundsWidth,
-      (box.bottom - box.top) / boundsHeight,
-    );
+  camera.fov = fov;
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
 
+  let distance = 8;
+  let tx = 0;
+  let ty = 1.15;
+  let tz = 0;
+
+  function place() {
+    camera.position.set(
+      tx + viewDirection.x * distance,
+      ty + viewDirection.y * distance,
+      tz + viewDirection.z * distance,
+    );
+    camera.lookAt(tx, ty, tz);
+  }
+
+  for (let i = 0; i < 12; i += 1) {
+    place();
+    const before = measureMachineBounds(width, height);
+    const fit = Math.min(
+      boxWidth / Math.max(1, before.width),
+      boxHeight / Math.max(1, before.height),
+    );
     if (!Number.isFinite(fit) || fit <= 0) break;
     distance /= fit;
 
-    const fitted = measure();
+    place();
+    const fitted = measureMachineBounds(width, height);
+    const fittedWidth = fitted.maxX - fitted.minX;
+    const targetCenterX = alignX === 'right'
+      ? box.right - fittedWidth / 2
+      : alignX === 'left'
+        ? box.left + fittedWidth / 2
+        : (box.left + box.right) / 2;
+    const targetCenterY = (box.top + box.bottom) / 2;
     const centerX = (fitted.minX + fitted.maxX) / 2;
     const centerY = (fitted.minY + fitted.maxY) / 2;
-    const targetX = (box.left + box.right) / 2;
-    const targetY = (box.top + box.bottom) / 2;
     const pixelsPerWorld = focal / distance;
 
-    tx -= (targetX - centerX) / pixelsPerWorld;
-    ty += (targetY - centerY) / pixelsPerWorld;
+    tx -= (targetCenterX - centerX) / pixelsPerWorld;
+    ty += (targetCenterY - centerY) / pixelsPerWorld;
   }
 
-  const bounds = measure();
-  cameraGoal.x = tx + mobileViewDirection.x * distance;
-  cameraGoal.y = ty + mobileViewDirection.y * distance;
-  cameraGoal.z = tz + mobileViewDirection.z * distance;
+  place();
+  const bounds = measureMachineBounds(width, height);
+
+  cameraGoal.x = tx + viewDirection.x * distance;
+  cameraGoal.y = ty + viewDirection.y * distance;
+  cameraGoal.z = tz + viewDirection.z * distance;
   cameraGoal.tx = tx;
   cameraGoal.ty = ty;
   cameraGoal.tz = tz;
-  camera.fov = fov;
 
   return bounds;
 }
 
-function fitMobileCamera(width, height) {
-  const copyStyle = getComputedStyle(heroCopy);
-  const currentPadding = parseFloat(copyStyle.paddingTop) || 0;
-  const copyHeight = heroCopy.getBoundingClientRect().height - currentPadding;
-  const navBottom = masthead.offsetTop + nav.offsetTop + nav.offsetHeight;
-  const controlsTop = controls.offsetTop;
-  const bottomGap = clamp(height * 0.018, 12, 16);
-  const sideMargin = Math.max(14, width * 0.04);
-  const available = controlsTop - bottomGap - navBottom - copyHeight;
-
-  const provisionalBox = {
-    left: sideMargin,
-    right: width - sideMargin,
-    top: navBottom + copyHeight + MOBILE_MIN_GAP * 2,
-    bottom: controlsTop - bottomGap,
-  };
-
-  if (available - MOBILE_MIN_GAP * 2 < 80) {
-    heroCopy.style.removeProperty('padding-top');
+function fitStackedCamera(width, height) {
+  const rect = machineSlot.getBoundingClientRect();
+  if (rect.width < 40 || rect.height < 40) {
     cameraGoal.x = 1.55;
     cameraGoal.y = 2.7;
     cameraGoal.z = 8.9;
@@ -882,26 +874,43 @@ function fitMobileCamera(width, height) {
     return;
   }
 
-  const provisionalBounds = solveMobileCamera(width, height, provisionalBox);
-  const provisionalHeight = provisionalBounds.maxY - provisionalBounds.minY;
-  const provisionalBoxHeight = provisionalBox.bottom - provisionalBox.top;
+  solveCamera(
+    width,
+    height,
+    { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom },
+    stackedViewDirection,
+    30,
+    'center',
+  );
+}
 
-  let gap = MOBILE_MIN_GAP;
-  if (provisionalHeight < provisionalBoxHeight - 0.5) {
-    gap = Math.max(MOBILE_MIN_GAP, (available - provisionalHeight) / 2);
+function fitSplitCamera(width, height) {
+  const rect = machineSlot.getBoundingClientRect();
+  if (rect.width < 40 || rect.height < 40) {
+    cameraGoal.x = 2.8;
+    cameraGoal.y = 2.5;
+    cameraGoal.z = 5.55;
+    cameraGoal.tx = 0.1;
+    cameraGoal.ty = 1.16;
+    cameraGoal.tz = 0;
+    camera.fov = 27;
+    return;
   }
 
-  const paddingTop = navBottom + gap;
-  if (Math.abs(paddingTop - currentPadding) > 0.2) {
-    heroCopy.style.paddingTop = `${paddingTop}px`;
-  }
-
-  solveMobileCamera(width, height, {
-    left: sideMargin,
-    right: width - sideMargin,
-    top: navBottom + copyHeight + gap * 2,
-    bottom: controlsTop - bottomGap,
-  });
+  const insetY = clamp(height * 0.008, 4, 10);
+  solveCamera(
+    width,
+    height,
+    {
+      left: rect.left,
+      right: rect.right,
+      top: rect.top + insetY,
+      bottom: rect.bottom - insetY,
+    },
+    splitViewDirection,
+    27,
+    'right',
+  );
 }
 
 const dragProjection = new THREE.Vector3();
@@ -914,9 +923,7 @@ function layoutDragSurface(width, height) {
   let maxY = -Infinity;
 
   for (const point of machineFitPoints) {
-    dragProjection
-      .set(point.x + machine.group.position.x, point.y, point.z)
-      .project(camera);
+    dragProjection.copy(point).project(camera);
     const px = ((dragProjection.x + 1) / 2) * width;
     const py = ((1 - dragProjection.y) / 2) * height;
     minX = Math.min(minX, px);
@@ -942,43 +949,19 @@ function layoutDragSurface(width, height) {
 function applyLayout() {
   const width = window.innerWidth;
   const height = window.innerHeight;
-  isMobile = width <= 820;
-  const isTablet = width > 820 && width <= 1100;
+  isSplit = splitLayout.matches;
 
-  camera.aspect = width / height;
+  machine.group.position.x = 0;
+  contactShadow.position.x = 0;
+  key.target.position.x = 0;
 
-  if (isMobile) {
-    machine.group.position.x = 0;
-    contactShadow.position.x = 0;
-    camera.fov = 30;
-    camera.updateProjectionMatrix();
-    fitMobileCamera(width, height);
-  } else if (isTablet) {
-    heroCopy.style.removeProperty('padding-top');
-    machine.group.position.x = 0.35;
-    contactShadow.position.x = 0.35;
-    cameraGoal.x = 2.5;
-    cameraGoal.y = 2.45;
-    cameraGoal.z = 6.1;
-    cameraGoal.tx = 0.1;
-    cameraGoal.ty = 1.3;
-    cameraGoal.tz = 0;
-    camera.fov = 28;
+  if (isSplit) {
+    fitSplitCamera(width, height);
   } else {
-    heroCopy.style.removeProperty('padding-top');
-    machine.group.position.x = 0.55;
-    contactShadow.position.x = 0.55;
-    cameraGoal.x = 2.8;
-    cameraGoal.y = 2.5;
-    cameraGoal.z = 5.55;
-    cameraGoal.tx = 0.1;
-    cameraGoal.ty = 1.16;
-    cameraGoal.tz = 0;
-    camera.fov = 27;
+    fitStackedCamera(width, height);
   }
 
-  key.target.position.x = machine.group.position.x;
-
+  camera.aspect = width / height;
   camera.updateProjectionMatrix();
   camera.position.set(cameraGoal.x, cameraGoal.y, cameraGoal.z);
   camera.lookAt(cameraGoal.tx, cameraGoal.ty, cameraGoal.tz);
@@ -990,15 +973,19 @@ function applyLayout() {
 
 window.addEventListener('resize', applyLayout);
 window.addEventListener('load', applyLayout, { once: true });
-document.fonts?.ready.then(applyLayout);
+window.addEventListener('orientationchange', applyLayout);
+splitLayout.addEventListener?.('change', applyLayout);
+if (document.fonts) document.fonts.ready.then(applyLayout);
 
 if (typeof ResizeObserver !== 'undefined') {
   const layoutObserver = new ResizeObserver(applyLayout);
   if (heroCopy) layoutObserver.observe(heroCopy);
   if (controls) layoutObserver.observe(controls);
+  if (machineSlot) layoutObserver.observe(machineSlot);
 }
 
 applyLayout();
+requestAnimationFrame(applyLayout);
 
 // -----------------------------------------------------------------------------
 // Animation
@@ -1118,8 +1105,8 @@ function animate(timestamp) {
   if (clawMoved || prizesMoving || state !== 'ready') reflectionDirty = true;
   if (!prizeDialog.open) updateReflections(performance.now());
 
-  const floatX = isMobile || reducedMotion || dragging ? 0 : pointer.x * 0.12;
-  const floatY = isMobile || reducedMotion || dragging ? 0 : pointer.y * 0.06;
+  const floatX = !isSplit || reducedMotion || dragging ? 0 : pointer.x * 0.12;
+  const floatY = !isSplit || reducedMotion || dragging ? 0 : pointer.y * 0.06;
   camera.position.x += (cameraGoal.x + floatX - camera.position.x) * 0.035;
   camera.position.y += (cameraGoal.y - floatY - camera.position.y) * 0.035;
   camera.position.z += (cameraGoal.z - camera.position.z) * 0.035;

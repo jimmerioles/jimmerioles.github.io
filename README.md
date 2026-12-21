@@ -50,8 +50,11 @@ It includes:
   icon-only toggle that remembers the choice. It sits to the right of the
   footer copyright on desktop and at the lower left beside the drop control on
   mobile.
-- A responsive layout: two-column poster on desktop with quiet control
-  instructions, stacked cover on mobile with a bottom drop button.
+- A balanced responsive cover: a centred split layout for landscape screens at
+  960px and wider with quiet control instructions, and a stacked cover for
+  portrait tablets and phones with a full-width bottom drop button. The machine
+  is framed into its layout slot so copy, machine, controls, and footer stay
+  centred with even margins from 320px phones to wide desktops.
 - Three static interior pages: `/projects/` for selected work and lab
   experiments, `/thoughts/` for case-study writing, and `/about/` for profile
   and focus. All share the cover's typography, themes, header, and footer.
@@ -120,6 +123,9 @@ warm `#171610` ink.
   under the prizes, and the cabinet uses one studio contact shadow instead of a
   page-length cast shadow.
 - `prefers-reduced-motion` disables the camera float and shortens transitions.
+- The camera solves the machine's projected bounds into a dedicated layout slot
+  on every resize and orientation change, keeping drag aiming aligned with the
+  visible machine at all breakpoints.
 - Idle scene rendering pauses while the pointer is over page chrome, so link
   hover states paint immediately even when WebGL is busy.
 - Native `<dialog>`, real buttons, and real links so the content is never trapped
