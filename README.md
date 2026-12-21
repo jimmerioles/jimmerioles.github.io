@@ -140,9 +140,9 @@ Body copy in Markdown.
 ```
 
 Supported `type` values are `essay`, `note`, `realization`, and `gist`.
-Optional fields are `slug`, `featured`, `thesis`, `readingTime`, `cover`, and
-`project`. If `slug` is omitted, the filename is used. `draft: true` skips a
-post.
+Optional fields are `slug`, `featured`, `thesis`, `readingTime`, `cover`,
+`project`, and `source` (which adds an "Original on X" link to the post). If
+`slug` is omitted, the filename is used. `draft: true` skips a post.
 
 `npm run thoughts` regenerates `src/thoughts-posts.js` and the static pages at
 `thoughts/<slug>/index.html`. The `predev` and `prebuild` scripts run it

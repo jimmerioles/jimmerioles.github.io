@@ -248,6 +248,7 @@ function loadPosts() {
       topics,
       project: data.project ? String(data.project) : null,
       cover: data.cover ? String(data.cover) : null,
+      source: data.source ? String(data.source) : null,
       featured: data.featured === true,
       body,
     });
@@ -281,14 +282,17 @@ function buildPage(post, source) {
     .map((topic) => `<li class="tag">${escapeHtml(topic)}</li>`)
     .join('');
   const project = post.project
-    ? `<a class="inline-link" href="/projects/">${escapeHtml(post.project)} <span aria-hidden="true">→</span></a>`
+    ? `\n            <a class="inline-link" href="/projects/">${escapeHtml(post.project)} <span aria-hidden="true">→</span></a>`
+    : '';
+  const sourceLink = post.source
+    ? `\n            <a href="${escapeHtml(post.source)}" target="_blank" rel="noreferrer">Original on X <span aria-hidden="true">↗</span></a>`
     : '';
   const body = renderMarkdown(post.body);
   const cover = post.cover
-    ? `<figure class="thought-article__cover"><img src="${escapeHtml(post.cover)}" alt="" decoding="async" /></figure>`
+    ? `\n        <figure class="thought-article__cover"><img src="${escapeHtml(post.cover)}" alt="" decoding="async" /></figure>`
     : '';
   const thesis = post.thesis
-    ? `<p class="thought-article__thesis">${renderInline(post.thesis)}</p>`
+    ? `\n          <p class="thought-article__thesis">${renderInline(post.thesis)}</p>`
     : '';
 
   return `<!doctype html>
@@ -308,17 +312,14 @@ function buildPage(post, source) {
             <span>${post.readingTime} min read</span>
           </p>
           <h1>${escapeHtml(post.title)}</h1>
-          <p class="thought-article__deck">${escapeHtml(post.deck)}</p>
-          ${thesis}
-        </header>
-        ${cover}
+          <p class="thought-article__deck">${escapeHtml(post.deck)}</p>${thesis}
+        </header>${cover}
         <div class="thought-article__body">
 ${body}
         </div>
         <footer class="thought-article__foot">
           <ul class="thought-topics" aria-label="Topics">${topics}</ul>
-          <div class="thought-article__foot-links">
-            ${project}
+          <div class="thought-article__foot-links">${project}${sourceLink}
             <a href="/thoughts/"><span aria-hidden="true">←</span> More thoughts</a>
             <a href="/projects/">Projects <span aria-hidden="true">→</span></a>
           </div>
@@ -346,6 +347,7 @@ function writeModule(posts) {
     topics: post.topics,
     project: post.project,
     cover: post.cover,
+    source: post.source,
     featured: post.featured,
     url: `/thoughts/${post.slug}/`,
   }));

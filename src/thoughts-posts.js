@@ -14,6 +14,7 @@ export const thoughtPosts = [
     ],
     "project": null,
     "cover": null,
+    "source": null,
     "featured": false,
     "url": "/thoughts/themes-are-one-attribute/"
   },
@@ -31,6 +32,7 @@ export const thoughtPosts = [
     ],
     "project": null,
     "cover": null,
+    "source": null,
     "featured": false,
     "url": "/thoughts/the-grid-is-part-of-the-paper/"
   },
@@ -48,6 +50,7 @@ export const thoughtPosts = [
     ],
     "project": null,
     "cover": null,
+    "source": null,
     "featured": false,
     "url": "/thoughts/a-pile-that-sleeps/"
   },
@@ -65,7 +68,98 @@ export const thoughtPosts = [
     ],
     "project": null,
     "cover": null,
+    "source": null,
     "featured": false,
     "url": "/thoughts/the-cover-is-a-poster/"
+  },
+  {
+    "slug": "agentic-evals",
+    "type": "note",
+    "title": "What agentic evals actually measure",
+    "deck": "pass@1 asks whether the agent can do the job. pass@k asks whether it can discover a good solution. pass^k asks whether it can be trusted to do it consistently.",
+    "thesis": "Evals separate a real improvement from luck or noise, then tell you what the next piece of work should be.",
+    "publishedAt": "2026-10-31",
+    "readingTime": 1,
+    "topics": [
+      "Agentic Engineering",
+      "Evals"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2116371147013136830",
+    "featured": false,
+    "url": "/thoughts/agentic-evals/"
+  },
+  {
+    "slug": "stop-conditions",
+    "type": "note",
+    "title": "Stop conditions are the cheapest safety mechanism",
+    "deck": "An \"if X, stop and report\" rule prevents an agent from turning a blocked dependency into a creative workaround you did not want.",
+    "thesis": "A clean failure state is easier to review than a plausible-looking mess.",
+    "publishedAt": "2026-10-28",
+    "readingTime": 1,
+    "topics": [
+      "Agentic Engineering",
+      "Safety"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2115366437888118990",
+    "featured": false,
+    "url": "/thoughts/stop-conditions/"
+  },
+  {
+    "slug": "from-p-doom-to-p-bloom",
+    "type": "realization",
+    "title": "From p(doom) to p(bloom)",
+    "deck": "For my first two years with AI I was mostly pessimistic. Understanding the technology, human nature, and history changed my mind.",
+    "thesis": "p(bloom) > p(doom)",
+    "publishedAt": "2026-10-04",
+    "readingTime": 1,
+    "topics": [
+      "AI",
+      "Perspective"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2106580353276375500",
+    "featured": false,
+    "url": "/thoughts/from-p-doom-to-p-bloom/"
+  },
+  {
+    "slug": "llms-are-a-multiplier",
+    "type": "realization",
+    "title": "LLMs are a multiplier for the wielder",
+    "deck": "A model does not make everyone the same amount better. It multiplies what the person already brings.",
+    "thesis": "LLMs are fundamentally a 10x multiplier for the wielder.",
+    "publishedAt": "2026-09-30",
+    "readingTime": 1,
+    "topics": [
+      "AI",
+      "Agentic Engineering"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2105218669613871389",
+    "featured": false,
+    "url": "/thoughts/llms-are-a-multiplier/"
+  },
+  {
+    "slug": "make-it-work-simply-first",
+    "type": "gist",
+    "title": "Make it work simply first",
+    "deck": "You will never get it perfect on the first try. Make it work simply first, then continuously improve.",
+    "thesis": "",
+    "publishedAt": "2026-05-27",
+    "readingTime": 1,
+    "topics": [
+      "Craft",
+      "Building"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2059566941522784508",
+    "featured": false,
+    "url": "/thoughts/make-it-work-simply-first/"
   }
 ];
