@@ -1542,6 +1542,7 @@
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .project-section {
