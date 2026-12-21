@@ -1527,6 +1527,10 @@
   text-wrap: balance;
 }
 
+.page-intro h1 > span {
+  display: block;
+}
+
 .page-intro h1 em {
   color: var(--accent);
   font-style: italic;
