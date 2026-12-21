@@ -59,7 +59,7 @@ function projectTags(project) {
   </ul>`;
 }
 
-const featuredOrder = ['throughline', 'cinnabar-gba', 'morph'];
+const featuredOrder = ['throughline', 'wave', 'cinnabar-gba'];
 
 function renderProjectMedia(project, primary, kind, loading = 'lazy') {
   const hasVideo = Boolean(project.video);
