@@ -2090,11 +2090,32 @@
 }
 
 .page-footer__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--muted);
+  transition: color 0.2s var(--ease-out);
 }
 
-.page-footer__back:hover {
+.page-footer__back-arrow {
+  color: var(--accent);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.page-footer__back:hover,
+.page-footer__back:focus-visible {
   color: var(--ink);
+}
+
+.page-footer__back:hover .page-footer__back-arrow,
+.page-footer__back:focus-visible .page-footer__back-arrow {
+  transform: translateX(-2px);
+}
+
+.page-footer__back:hover .page-footer__back-label,
+.page-footer__back:focus-visible .page-footer__back-label {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 
 .page-footer__end {
