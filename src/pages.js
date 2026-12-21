@@ -38,29 +38,6 @@ function projectMeta(project) {
 
 function projectActions(project) {
   const { primary, secondary } = projectLinks(project);
-  if (project.video) {
-    const secondaryLinks = [{ label: primary.label, href: primary.href }];
-    for (const link of secondary) {
-      if (!secondaryLinks.some((item) => item.href === link.href)) secondaryLinks.push(link);
-    }
-    return {
-      primary,
-      html: `
-        <button class="project-card__link dc-play-action" type="button" data-video-action aria-label="Play explainer video for ${escapeHtml(project.title)}">
-          <span class="dc-play-action-icon" aria-hidden="true"></span>
-          <span class="dc-play-action-label">Play explainer video</span>
-        </button>
-        <span class="dc-secondary-links">
-          ${secondaryLinks
-            .map(
-              (link) =>
-                `<a class="project-card__sub-link" href="${escapeHtml(link.href)}" ${external}>${escapeHtml(link.label)} <span aria-hidden="true">↗</span></a>`,
-            )
-            .join('')}
-        </span>
-      `,
-    };
-  }
   return {
     primary,
     html: `
@@ -115,7 +92,7 @@ function renderProjectMedia(project, primary, kind, loading = 'lazy') {
 
   return `
     <div class="${wrapClass}">
-      <button class="${mediaClass} dc-media-trigger" type="button" data-video-action aria-label="Play explainer video for ${title}">
+      <button class="${mediaClass} dc-media-trigger" type="button" aria-label="Play explainer video for ${title}">
         <img src="${poster}" alt="${title} project preview" loading="${loading}" decoding="async" />
         <span class="dc-play-pill" aria-hidden="true"><span class="dc-play-icon"></span>Play explainer video</span>
       </button>
@@ -195,29 +172,9 @@ function bindExplainerVideos() {
     const player = article.querySelector('.dc-video');
     const mediaTrigger = article.querySelector('.dc-media-trigger');
     const closeButton = article.querySelector('.dc-video-close');
-    const actionButton = article.querySelector('.dc-play-action');
-    const triggers = [...article.querySelectorAll('[data-video-action]')];
     if (!player || !mediaTrigger || !closeButton) continue;
 
-    const title = article.querySelector('.dc-spread__title, .dc-mini__title, .dc-lab-card__title')?.textContent.trim() ?? 'project';
-    const entry = { article, player, mediaTrigger, closeButton, actionButton };
-
-    const syncAction = () => {
-      if (!actionButton) return;
-      const label = actionButton.querySelector('.dc-play-action-label');
-      const isOpen = active === entry;
-      const playing = isOpen && !player.paused && !player.ended;
-      const nextLabel = isOpen
-        ? player.ended
-          ? 'Replay explainer video'
-          : playing
-            ? 'Pause explainer video'
-            : 'Play explainer video'
-        : 'Play explainer video';
-      if (label) label.textContent = nextLabel;
-      actionButton.classList.toggle('is-playing', playing);
-      actionButton.setAttribute('aria-label', `${nextLabel} for ${title}`);
-    };
+    const entry = { article, player, mediaTrigger, closeButton };
 
     const closeVideo = ({ restoreFocus = false } = {}) => {
       if (active !== entry) return;
@@ -230,7 +187,6 @@ function bindExplainerVideos() {
       closeButton.hidden = true;
       mediaTrigger.hidden = false;
       article.classList.remove('is-video-open');
-      syncAction();
       if (restoreFocus) mediaTrigger.focus({ preventScroll: true });
     };
 
@@ -248,32 +204,13 @@ function bindExplainerVideos() {
       active = entry;
       const playPromise = player.play();
       if (playPromise?.catch) playPromise.catch(() => {});
-      syncAction();
       player.focus({ preventScroll: true });
     };
 
     entry.closeVideo = closeVideo;
 
-    for (const trigger of triggers) {
-      trigger.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (active === entry) {
-          if (player.paused) {
-            const playPromise = player.play();
-            if (playPromise?.catch) playPromise.catch(() => {});
-          } else {
-            player.pause();
-          }
-          return;
-        }
-        openVideo();
-      });
-    }
-
+    mediaTrigger.addEventListener('click', openVideo);
     closeButton.addEventListener('click', () => closeVideo({ restoreFocus: true }));
-    player.addEventListener('play', syncAction);
-    player.addEventListener('pause', syncAction);
-    player.addEventListener('ended', syncAction);
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(

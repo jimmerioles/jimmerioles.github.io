@@ -2676,28 +2676,53 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.62rem 0.78rem;
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: rgba(17, 17, 17, 0.82);
-  color: #ffffff;
+  background: var(--accent);
+  box-shadow: 0 12px 26px -12px rgba(var(--accent-rgb), 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--on-accent);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.56rem;
+  font-weight: 500;
   letter-spacing: 0.1em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
-  backdrop-filter: blur(8px);
   transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
-    color 0.2s var(--ease-out);
+    color 0.2s var(--ease-out), transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
 }
 
 .projects-page .dc-media-trigger:hover .dc-play-pill,
 .projects-page .dc-media-trigger:focus-visible .dc-play-pill {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  animation: none;
+  border-color: var(--inverse-bg);
+  background: var(--inverse-bg);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--inverse-fg);
+  transform: translateY(-2px);
+}
+
+.projects-page .dc-reveal .dc-reveal-item.is-inview .dc-play-pill {
+  animation: dc-play-nudge 1.8s var(--ease-in-out) 0.7s 2;
+}
+
+@keyframes dc-play-nudge {
+  0%, 68%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 12px 26px -12px rgba(var(--accent-rgb), 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  32% {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px -10px rgba(var(--accent-rgb), 0.72),
+      0 0 0 6px rgba(var(--accent-rgb), 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
 }
 
 .projects-page .dc-play-icon {
@@ -2752,37 +2777,6 @@
 .projects-page .dc-video-close span {
   font-size: 0.72rem;
   line-height: 1;
-}
-
-.projects-page .dc-play-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: transparent;
-  color: var(--ink);
-}
-
-.projects-page .dc-secondary-links {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.9rem;
-}
-
-.projects-page .dc-play-action-icon {
-  width: 0;
-  height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 6px solid currentColor;
-}
-
-.projects-page .dc-play-action.is-playing .dc-play-action-icon {
-  width: 6px;
-  height: 8px;
-  border: 0;
-  border-right: 2px solid currentColor;
-  border-left: 2px solid currentColor;
 }
 
 .projects-page .dc-reveal .dc-reveal-item {
@@ -2850,5 +2844,9 @@
   .projects-page .dc-reveal .dc-reveal-item {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .projects-page .dc-play-pill {
+    animation: none !important;
   }
 }
