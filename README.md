@@ -59,8 +59,9 @@ It includes:
   is framed into its layout slot so copy, machine, controls, and footer stay
   centred with even margins from 320px phones to wide desktops.
 - Three static interior pages: `/projects/` for selected work and lab
-  experiments, `/thoughts/` for the writing journal, and `/about/` for profile
-  and focus. All share the cover's typography, themes, header, and footer.
+  experiments, `/thoughts/` for the writing journal, and `/about/` for profile,
+  story, and proof. All share the cover's typography, themes, header, and
+  footer.
   `/projects/` uses the Director's Cut layout: three featured editorial
   spreads, ten compact work cards with an open-source CTA, and an eight-card
   lab contact sheet, with subtle scroll reveals. The cover keeps its twelve
@@ -74,15 +75,17 @@ It includes:
   typographic tiles for text-only posts. Case studies link out to their
   interactive microsites; written thoughts are generated as local static
   pages at `/thoughts/<slug>/`.
-- `/about/` uses the same paper, ink, hairline, grid, and type system as the
-  home and projects pages. A split hero pairs the day/night headline with a
-  faceless operator badge and the Work with me actions. Product engineering
-  leads the Day section, agentic engineering sits in a quiet inset Night
-  panel built on the theme's paper-2 surface, the Thread section
-  carries experience, principles and personal development, and a closing Work
-  with me section offers email plus LinkedIn and Upwork. The operator badge is a
-  small, lazily loaded Three.js object with a static monogram fallback,
-  reduced-motion mode, and off-screen pause.
+- `/about/` is a scannable elevator-pitch one-pager built in the same paper,
+  ink, hairline, grid, and type system as the home and projects pages. An
+  outcome headline, short pitch, availability line, and Work with me actions
+  sit beside a typographic at-a-glance masthead carrying the name, role,
+  status, static monogram, and four facts: 10+ years, Upwork Top-Rated Plus
+  in the top 3% for seven straight years (2018–2025), 21 public projects, and
+  agentic engineering since Q1 2026. A short story and three outcome-led offers
+  share a left-rail grid, four selected client outcomes run as compact
+  editorial rows, and a closing spread pairs a note on working together with
+  the email, Upwork, and LinkedIn links. The page is static HTML and CSS with
+  no 3D badge or canvas.
 
 ## Art direction
 
@@ -177,9 +180,8 @@ horizontal rules.
   under the prizes, and the cabinet uses one studio contact shadow instead of a
   page-length cast shadow.
 - `prefers-reduced-motion` disables the camera float and shortens transitions.
-- The `/about/` operator badge is a separate lazy Three.js chunk: one small
-  lit monogram disc, capped pixel ratio, paused off-screen or hidden, static
-  under reduced motion, and replaced by the SVG monogram if WebGL fails.
+- `/about/` has no WebGL or canvas. It is static HTML and CSS with a tiny
+  entry script for theme handling and the live public project count.
 - The camera solves the machine's projected bounds into a dedicated layout slot
   on every resize and orientation change, keeping drag aiming aligned with the
   visible machine at all breakpoints.
@@ -211,7 +213,7 @@ horizontal rules.
 index.html          claw cover, page structure, copy, dialog
 projects/index.html combined work and lab project index
 thoughts/index.html thoughts journal index
-about/index.html    profile and focus
+about/index.html    elevator-pitch about page: hero, story, offers, proof, contact
 vite.config.js      multi-page build entries
 src/main.js         renderer, scene, camera, input, sequence, UI wiring
 src/machine.js      the machine model and its moving parts
@@ -223,9 +225,8 @@ src/thoughts.js     case-study thought index data
 src/thoughts-posts.js generated metadata for local Markdown thoughts
 src/thought-detail.js entry script for generated thought pages
 src/pages.js        interior page rendering for projects and thoughts
-src/about.js        about page entry: reveal observer, counts, lazy badge
-src/about.css       about page layout, hero, sections, responsive rules
-src/operator-badge.js lazy Three.js operator badge for the about page
+src/about.js        about page entry: theme and live project count
+src/about.css       about page layout, masthead, rows, responsive rules
 src/style.css       layout, type, dialog, interior pages, responsive rules
 scripts/build-thoughts.mjs  Markdown parser and static thought page generator
 thoughts/posts/     Markdown source files for essays, notes, and gists
