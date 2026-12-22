@@ -6,7 +6,7 @@ import { createMachine } from './machine.js';
 import { createPrize } from './prizes.js';
 import { PrizePhysics } from './physics.js';
 import { makeNoiseTexture, makeShadowTexture } from './textures.js';
-import { projects, totalProjects } from './projects.js';
+import { coverProjects } from './projects.js';
 import { createStats } from './stats.js';
 import './style.css';
 import './theme.js';
@@ -144,14 +144,15 @@ const physics = new PrizePhysics({
   floor: 0.94,
 });
 
-const prizeEntries = projects.map((project, index) => {
+const coverTotal = coverProjects.length;
+const prizeEntries = coverProjects.map((project, index) => {
   const prize = createPrize(project, { noiseTexture });
-  // Golden-angle spiral spreads the pile evenly as the roster grows.
+  // Golden-angle spiral spreads the pile evenly across the twelve cover prizes.
   const angle = index * 2.399963229728653;
   const radius = 0.06 + Math.sqrt(index) * 0.06;
   const home = new THREE.Vector3(
     Math.cos(angle) * radius,
-    1.24 + index * (0.44 / Math.max(1, totalProjects - 1)),
+    1.24 + index * (0.44 / Math.max(1, coverTotal - 1)),
     Math.sin(angle) * radius * 0.58,
   );
   const homeQuat = new THREE.Quaternion().setFromEuler(
@@ -316,7 +317,7 @@ machine.setProngs(claw.open);
 // -----------------------------------------------------------------------------
 
 function renderDots() {
-  for (let i = 0; i < totalProjects; i += 1) {
+  for (let i = 0; i < coverTotal; i += 1) {
     const dot = document.createElement('span');
     dot.className = 'counter__dot';
     counterDots.appendChild(dot);
@@ -326,11 +327,11 @@ function renderDots() {
 function updateCounter() {
   counterValue.textContent = String(collected.size).padStart(2, '0');
   [...counterDots.children].forEach((dot, index) => {
-    dot.classList.toggle('is-filled', collected.has(projects[index].id));
+    dot.classList.toggle('is-filled', collected.has(coverProjects[index].id));
   });
   machine.setDisplay(collected.size);
 
-  if (collected.size === totalProjects) {
+  if (collected.size === coverTotal) {
     dropButton.disabled = false;
     dropButton.querySelector('.drop-button__text').textContent = 'Reset the machine';
     dropButton.querySelector('.drop-button__arrow').textContent = '↺';
@@ -355,7 +356,7 @@ function resetPrizeMedia() {
 
 function showPrize(project) {
   activePrizeProject = project;
-  prizeNumber.textContent = `Prize ${project.number} / ${String(totalProjects).padStart(2, '0')}`;
+  prizeNumber.textContent = `Prize ${project.number} / ${String(coverTotal).padStart(2, '0')}`;
   prizeTitle.textContent = project.title;
   prizeBlurb.textContent = project.blurb;
   prizeSwatch.style.background = project.color;
@@ -523,7 +524,7 @@ function deliverPrize(body) {
 
 function drop() {
   if (state !== 'ready') return;
-  if (collected.size === totalProjects) {
+  if (collected.size === coverTotal) {
     resetMachine();
     return;
   }

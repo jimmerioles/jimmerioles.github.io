@@ -32,9 +32,9 @@ It includes:
   case, printed marquee, chrome gantry, articulated three-prong claw with capsule
   links and hinge pins, joystick, prize door, coin slot, seven-segment counter.
 - Twelve procedural prize objects, each with its own material, shape, colour,
-  and numbered hang tag, one for each real project: the six pinned GitHub repos
-  plus `run`, `screen-print`, `kaiju-pinball`, `morph`, `papercoaster`, and
-  `capture`.
+  and numbered hang tag, for the twelve cover projects: the six pinned GitHub
+  repos plus `run`, `screen-print`, `kaiju-pinball`, `morph`, `papercoaster`,
+  and `capture`.
 - A small custom solver for the prize pile: gravity, floor and wall collisions,
   pairwise separation, rolling, sleep, and a held state for the claw.
 - A complete grab sequence: aim, descend, close, lift, travel, release, prize
@@ -62,11 +62,12 @@ It includes:
   experiments, `/thoughts/` for the writing journal, and `/about/` for profile
   and focus. All share the cover's typography, themes, header, and footer.
   `/projects/` uses the Director's Cut layout: three featured editorial
-  spreads, five compact work cards with an open-source CTA, and a four-up lab
-  contact sheet, with subtle scroll reveals. Video-enabled projects put a
-  Play explainer video button on their poster; clicking swaps the poster for
-  the local video with native controls and sound, and only one video plays at
-  a time.
+  spreads, ten compact work cards with an open-source CTA, and an eight-card
+  lab contact sheet, with subtle scroll reveals. The cover keeps its twelve
+  prize projects; the work index holds the full catalogue of twenty-one.
+  Video-enabled projects put a Play explainer video button on their poster;
+  clicking swaps the poster for the local video with native controls and
+  sound, and only one video plays at a time.
 - `/thoughts/` is a living journal for case studies, essays, realizations,
   notes, and gists. A pinned lead thought sits above a filterable index with
   type counts, project-color markers, poster previews for case studies, and
@@ -217,7 +218,7 @@ src/machine.js      the machine model and its moving parts
 src/prizes.js       the twelve prize objects
 src/physics.js      the small pile solver
 src/textures.js     canvas textures: marquee, tags, display, print
-src/projects.js     real project data, links, posters, and explainer videos
+src/projects.js     all project data, cover flags, links, posters, and videos
 src/thoughts.js     case-study thought index data
 src/thoughts-posts.js generated metadata for local Markdown thoughts
 src/thought-detail.js entry script for generated thought pages

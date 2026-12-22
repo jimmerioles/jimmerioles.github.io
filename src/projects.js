@@ -3,6 +3,7 @@ export const projects = [
     id: 'throughline',
     number: '01',
     collection: 'work',
+    cover: true,
     title: 'Throughline',
     blurb:
       'A spatial narrative board where live HTML cards turn a launch story into a place you can move through.',
@@ -19,6 +20,7 @@ export const projects = [
     id: 'morph',
     number: '10',
     collection: 'lab',
+    cover: true,
     title: 'Morph',
     blurb:
       'File alchemy in the browser: a local-first converter for images, tables, JSON, and PDF with no uploads.',
@@ -35,6 +37,7 @@ export const projects = [
     id: 'cinnabar-gba',
     number: '03',
     collection: 'work',
+    cover: true,
     title: 'Cinnabar GBA',
     blurb:
       'A clean-room Game Boy Advance emulator in Rust with a native app, debugger, and browser arcade.',
@@ -51,6 +54,7 @@ export const projects = [
     id: 'paperproof',
     number: '04',
     collection: 'work',
+    cover: true,
     title: 'Paperproof',
     blurb:
       'Document intelligence that pulls lease terms with page-checked quotes, source highlights, and evals.',
@@ -64,6 +68,7 @@ export const projects = [
     id: 'progressive-weather-app',
     number: '05',
     collection: 'work',
+    cover: true,
     title: 'Progressive Weather App',
     blurb:
       'A local weather PWA that works offline, follows day and night, and stays light on data.',
@@ -78,6 +83,7 @@ export const projects = [
     id: 'bitcoin-currency-converter-php',
     number: '06',
     collection: 'work',
+    cover: true,
     title: 'Bitcoin Currency Converter',
     blurb:
       'A lightweight PHP library for converting bitcoin to fiat or crypto through your chosen rate provider.',
@@ -91,6 +97,7 @@ export const projects = [
     id: 'run',
     number: '07',
     collection: 'work',
+    cover: true,
     title: 'Run',
     blurb:
       'A terminal-native coding agent landing page where one command runs a fully scripted repo fix.',
@@ -107,6 +114,7 @@ export const projects = [
     id: 'screen-print',
     number: '08',
     collection: 'lab',
+    cover: true,
     title: 'Screen Print',
     blurb:
       'A screen-printing cover study: drag the squeegee, pull a cobalt print, and lift the screen.',
@@ -121,6 +129,7 @@ export const projects = [
     id: 'kaiju-pinball',
     number: '09',
     collection: 'lab',
+    cover: true,
     title: 'Kaiju Pinball',
     blurb:
       'A tiny city and one very large ball: a seeded Three.js pinball game with custom physics and synthesized audio.',
@@ -137,6 +146,7 @@ export const projects = [
     id: 'wave',
     number: '02',
     collection: 'work',
+    cover: true,
     title: 'Wave',
     blurb:
       'A playable browser synthesizer where every key, orb, ring, and meter answers the live audio.',
@@ -153,6 +163,7 @@ export const projects = [
     id: 'papercoaster',
     number: '11',
     collection: 'lab',
+    cover: true,
     title: 'Papercoaster',
     blurb:
       'Draw one line and ride it: a Three.js paper rollercoaster that turns a single stroke into a first-person track.',
@@ -169,6 +180,7 @@ export const projects = [
     id: 'capture',
     number: '12',
     collection: 'work',
+    cover: true,
     title: 'Capture',
     blurb:
       'A local-first screenshot and annotation tool whose canvas-drawn demo captures itself in the browser.',
@@ -181,6 +193,121 @@ export const projects = [
     caseStudy: 'https://jimmerioles.github.io/capture/case-study/',
     repo: 'https://github.com/jimmerioles/capture',
   },
+  {
+    id: 'omarchy-cadence',
+    number: '13',
+    collection: 'work',
+    title: 'Cadence',
+    blurb:
+      'A local-first focus system for the Omarchy bar: deep and short timers that manage Do Not Disturb and replay notifications when focus ends.',
+    tags: ['Plugin', 'Omarchy', 'Quickshell', '2026'],
+    color: '#e08a38',
+    poster: '/media/projects/omarchy-cadence-poster.webp',
+    repo: 'https://github.com/jimmerioles/omarchy-cadence',
+  },
+  {
+    id: 'opencode-recap',
+    number: '14',
+    collection: 'work',
+    title: 'OpenCode Recap',
+    blurb:
+      'An OpenCode v2 TUI plugin that turns the last ten messages into a short sidebar recap: working on, done, and next.',
+    tags: ['Agentic', 'OpenCode', 'TypeScript', '2026'],
+    color: '#c9a56b',
+    poster: '/media/projects/opencode-recap-poster.webp',
+    repo: 'https://github.com/jimmerioles/opencode-recap',
+  },
+  {
+    id: 'random-stoic-quotes',
+    number: '15',
+    collection: 'work',
+    title: 'Random Stoic Quotes',
+    blurb:
+      'A one-screen Stoic quote generator that pulls from a JSON:API backend and turns any quote into a tweet.',
+    tags: ['Mini app', 'JavaScript', 'JSON:API', '2017'],
+    color: '#c85a5a',
+    poster: '/media/projects/random-stoic-quotes-poster.webp',
+    live: 'https://jimmerioles.github.io/random-stoic-quotes/',
+    repo: 'https://github.com/jimmerioles/random-stoic-quotes',
+  },
+  {
+    id: 'sergeant-stubby',
+    number: '16',
+    collection: 'work',
+    title: 'Sergeant Stubby',
+    blurb:
+      'A mobile-first HTML and CSS tribute to Sergeant Stubby, the decorated terrier who served in World War I.',
+    tags: ['Tribute', 'HTML', 'CSS Grid', '2017'],
+    color: '#9b7b4f',
+    poster: '/media/projects/sergeant-stubby-poster.webp',
+    live: 'https://jimmerioles.github.io/sergeant-stubby/',
+    repo: 'https://github.com/jimmerioles/sergeant-stubby',
+  },
+  {
+    id: 'twitter-like-search-api-server',
+    number: '17',
+    collection: 'work',
+    title: 'Twitter-Like Search API',
+    blurb:
+      "A Laravel search API that serves dummy tweets in Twitter's response shape, with OAuth2 bearer tokens for client apps.",
+    tags: ['API', 'Laravel', 'OAuth2', '2018'],
+    color: '#69a7c7',
+    poster: '/media/projects/twitter-like-search-api-server-poster.webp',
+    repo: 'https://github.com/jimmerioles/twitter-like-search-api-server',
+  },
+  {
+    id: 'zoetrope',
+    number: '18',
+    collection: 'lab',
+    title: 'Zoetrope',
+    blurb:
+      'A walnut-and-brass zoetrope cover study: spin twenty-four slats, switch between three reels, and catch the work in motion.',
+    tags: ['Cover study', 'Three.js', 'WebGL2', '2026'],
+    color: '#c9a86a',
+    poster: '/media/projects/zoetrope-poster.webp',
+    live: 'https://jimmerioles.github.io/zoetrope/',
+    repo: 'https://github.com/jimmerioles/zoetrope',
+  },
+  {
+    id: 'weather-dome',
+    number: '19',
+    collection: 'lab',
+    title: 'Weather Dome',
+    blurb:
+      'A glass weather dome over a miniature landscape: turn the brass dial, change the sky, and watch the work follow.',
+    tags: ['Cover study', 'Three.js', 'Shaders', '2026'],
+    color: '#d9a441',
+    poster: '/media/projects/weather-dome-poster.webp',
+    live: 'https://jimmerioles.github.io/weather-dome/',
+    repo: 'https://github.com/jimmerioles/weather-dome',
+  },
+  {
+    id: 'pachinko',
+    number: '20',
+    collection: 'lab',
+    title: 'Pachinko',
+    blurb:
+      'A precision-built pachinko cover study with eight pockets, brass rails, and one chrome ball that decides the work.',
+    tags: ['Cover study', 'Three.js', 'Physics', '2026'],
+    color: '#e15d43',
+    poster: '/media/projects/pachinko-poster.webp',
+    live: 'https://jimmerioles.github.io/pachinko/',
+    repo: 'https://github.com/jimmerioles/pachinko',
+  },
+  {
+    id: 'camera',
+    number: '21',
+    collection: 'lab',
+    title: 'Camera',
+    blurb:
+      'A procedural camera cover study: turn the focus ring, press the shutter, and watch a still life develop into the work.',
+    tags: ['Cover study', 'Three.js', 'Shaders', '2026'],
+    color: '#c4c0b8',
+    poster: '/media/projects/camera-poster.webp',
+    live: 'https://jimmerioles.github.io/camera/',
+    repo: 'https://github.com/jimmerioles/camera',
+  },
 ];
 
+export const coverProjects = projects.filter((project) => project.cover);
 export const totalProjects = projects.length;

@@ -248,10 +248,18 @@ function renderDirectorsCut() {
   }
   const more = work.filter((project) => !featured.includes(project));
 
+  const setSectionCount = (selector, count, label) => {
+    const node = document.querySelector(selector);
+    if (node) node.textContent = `${String(count).padStart(2, '0')} ${label}`;
+  };
+  setSectionCount('[data-work-count]', work.length, 'projects');
+  setSectionCount('[data-more-count]', more.length, 'projects');
+  setSectionCount('[data-lab-count]', lab.length, 'experiments');
+
   featuredRoot.innerHTML = featured.map(renderFeaturedSpread).join('');
   moreRoot.innerHTML = `
     ${more.map(renderMoreCard).join('')}
-    <aside class="dc-more-cta dc-reveal-item" aria-label="More work">
+    <aside class="dc-more-cta${more.length % 2 === 0 ? ' dc-more-cta--wide' : ''} dc-reveal-item" aria-label="More work">
       <div>
         <p class="dc-more-cta__eyebrow">Built in the open</p>
         <h3 class="dc-more-cta__title">The rest of the work is public.</h3>
