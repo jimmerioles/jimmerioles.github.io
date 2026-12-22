@@ -77,8 +77,8 @@ It includes:
 - `/about/` uses the same paper, ink, hairline, grid, and type system as the
   home and projects pages. A split hero pairs the day/night headline with a
   faceless operator badge and the Work with me actions. Product engineering
-  leads the Day section, AI Maxxing and agentic engineering sit in a quiet
-  inset Night panel built on the theme's paper-2 surface, the Thread section
+  leads the Day section, agentic engineering sits in a quiet inset Night
+  panel built on the theme's paper-2 surface, the Thread section
   carries experience, principles and personal development, and a closing Work
   with me section offers email plus LinkedIn and Upwork. The operator badge is a
   small, lazily loaded Three.js object with a static monogram fallback,
