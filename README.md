@@ -82,10 +82,12 @@ It includes:
   status, static monogram, and four facts: 10+ years, Upwork Top-Rated Plus
   in the top 3% for seven straight years (2018–2025), 21 public projects, and
   agentic engineering since Q1 2026. A short story and three outcome-led offers
-  share a left-rail grid, four selected client outcomes run as compact
-  editorial rows, and a closing spread pairs a note on working together with
-  the email, Upwork, and LinkedIn links. The page is static HTML and CSS with
-  no 3D badge or canvas.
+  share a left-rail grid, with a compact Then and Now contrast below them.
+  Four selected client outcomes pair editorial rows with serif result metrics,
+  a How I Work section pairs the off-clock note with four working traits, and
+  a closing spread pairs the steady-teammate invitation with availability,
+  email, Upwork, and LinkedIn links. The page is static HTML and CSS with no
+  3D badge or canvas.
 
 ## Art direction
 
@@ -213,7 +215,7 @@ horizontal rules.
 index.html          claw cover, page structure, copy, dialog
 projects/index.html combined work and lab project index
 thoughts/index.html thoughts journal index
-about/index.html    elevator-pitch about page: hero, story, offers, proof, contact
+about/index.html    about page: hero, story, offers, metrics, how I work, contact
 vite.config.js      multi-page build entries
 src/main.js         renderer, scene, camera, input, sequence, UI wiring
 src/machine.js      the machine model and its moving parts
@@ -226,7 +228,7 @@ src/thoughts-posts.js generated metadata for local Markdown thoughts
 src/thought-detail.js entry script for generated thought pages
 src/pages.js        interior page rendering for projects and thoughts
 src/about.js        about page entry: theme and live project count
-src/about.css       about page layout, masthead, rows, responsive rules
+src/about.css       about page layout, masthead, metrics, how I work, responsive rules
 src/style.css       layout, type, dialog, interior pages, responsive rules
 scripts/build-thoughts.mjs  Markdown parser and static thought page generator
 thoughts/posts/     Markdown source files for essays, notes, and gists

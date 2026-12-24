@@ -1,9 +1,9 @@
 /* --------------------------------------------------------------------------
-   About page: The Elevator Pitch
-   Scoped under .about-page. An editorial one-pager: outcome hero with a
-   typographic at-a-glance masthead, a short story and three outcomes on a
-   left-rail grid, compact proof rows, and a closing spread that ends on the
-   invitation.
+   About page: The Best Of
+   Scoped under .about-page. The elevator-pitch one-pager with outcome metrics
+   from the receipts ledger, a Then and Now contrast, and the How I Work
+   section and warm closing, all in the shared paper, ink, hairline, and type
+   system.
    -------------------------------------------------------------------------- */
 
 .about-page .about-hero {
@@ -347,11 +347,64 @@
   line-height: 1.62;
 }
 
-.about-page .about-stack {
-  margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
+.about-page .about-shift {
+  margin-top: clamp(1.2rem, 2.4vw, 1.75rem);
+  padding-top: clamp(1.1rem, 2.2vw, 1.5rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.about-page .about-shift__title {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.about-page .about-shift__intro {
+  margin-top: 0.35rem;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.about-page .about-shift__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.8vw, 2.25rem);
+  margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+
+.about-page .about-shift__col {
+  min-width: 0;
+}
+
+.about-page .about-shift__col + .about-shift__col {
+  padding-left: clamp(1.25rem, 2.8vw, 2.25rem);
+  border-left: 1px solid var(--line);
+}
+
+.about-page .about-shift__label {
+  margin: 0;
+  color: var(--accent-on-light);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.about-page .about-shift__col p {
+  max-width: 46ch;
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.89rem;
   line-height: 1.62;
+  text-wrap: pretty;
 }
 
 /* Proof in the work */
@@ -360,7 +413,7 @@
   display: grid;
   grid-template-columns: minmax(9.5rem, 0.72fr) minmax(0, 1.6fr);
   gap: 0.35rem clamp(1rem, 2.5vw, 2.25rem);
-  align-items: baseline;
+  align-items: start;
   padding: clamp(1rem, 2.2vw, 1.4rem) 0;
   border-bottom: 1px solid var(--line);
 }
@@ -398,17 +451,129 @@
   text-transform: uppercase;
 }
 
+.about-page .about-proof__detail {
+  min-width: 0;
+}
+
+.about-page .about-proof__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.4rem;
+  margin: 0;
+}
+
+.about-page .about-proof__metric {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.about-page .about-proof__metric dd {
+  margin: 0;
+  color: var(--accent-on-light);
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 2.35vw, 2.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.about-page .about-proof__metric dt {
+  max-width: 24ch;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
 .about-page .about-proof__outcome {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
   color: var(--ink-soft);
   font-size: clamp(0.93rem, 1.05vw, 0.98rem);
   line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .about-page .about-proof__more {
   margin-top: 1rem;
 }
 
-/* Closing invitation and note */
+/* How I work */
+
+.about-page .about-work {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2.75rem, 5.5vw, 4.5rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.about-page .about-work__intro {
+  min-width: 0;
+}
+
+.about-page .about-work__label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.about-page .about-work__title {
+  margin-top: 0.85rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.about-page .about-work__title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.about-page .about-work__off {
+  max-width: 30ch;
+  margin-top: clamp(1.25rem, 2.5vw, 1.8rem);
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+  font-style: italic;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.about-page .about-traits {
+  display: grid;
+  gap: clamp(0.95rem, 1.8vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-page .about-traits li {
+  max-width: 52ch;
+  color: var(--ink-soft);
+  font-size: clamp(0.95rem, 1.08vw, 1rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.about-page .about-traits strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Closing invitation */
 
 .about-page .about-close {
   margin-top: clamp(2.75rem, 5.5vw, 4.5rem);
@@ -418,9 +583,9 @@
 
 .about-page .about-close__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(1.75rem, 4vw, 4rem);
-  align-items: start;
+  align-items: end;
 }
 
 .about-page .about-close__title {
@@ -446,69 +611,64 @@
   line-height: 1.65;
 }
 
-.about-page .about-close__note {
+.about-page .about-close__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
   padding-left: clamp(1.25rem, 2.8vw, 2.5rem);
   border-left: 1px solid var(--line);
 }
 
-.about-page .about-close__note-title {
-  font-family: var(--serif);
-  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-.about-page .about-close__note p {
-  margin-top: 0.75rem;
-  color: var(--ink-soft);
-  font-size: 0.93rem;
-  line-height: 1.65;
-}
-
-.about-page .about-close__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
-  padding-top: clamp(0.9rem, 1.8vw, 1.25rem);
-  border-top: 1px solid var(--line);
-}
-
-.about-page .about-close__actions .about-actions {
+.about-page .about-close__contact .about-availability {
   margin-top: 0;
 }
 
-.about-page .about-close__email {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.05em;
-  line-height: 1.7;
+.about-page .about-close__contact .about-actions {
+  margin-top: 0.1rem;
 }
 
-.about-page .about-close__email span {
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.about-page .about-close__email {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
 }
 
 .about-page .about-close__email a {
-  color: var(--ink-soft);
-  font-size: 0.64rem;
-  letter-spacing: 0.02em;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.3em;
+  padding-bottom: 0.22rem;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
   transition:
     color 0.2s var(--ease-out),
-    text-decoration-color 0.2s var(--ease-out);
+    border-color 0.2s var(--ease-out);
 }
 
 .about-page .about-close__email a:hover {
+  border-color: var(--accent-on-light);
   color: var(--accent-on-light);
-  text-decoration-color: currentColor;
+}
+
+.about-page .about-close__links {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.about-page .about-close__links a {
+  padding-bottom: 0.1rem;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  transition:
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.about-page .about-close__links a:hover {
+  border-color: var(--accent-on-light);
+  color: var(--accent-on-light);
 }
 
 /* Responsive */
@@ -529,11 +689,16 @@
     gap: 1.25rem;
   }
 
+  .about-page .about-work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
   .about-page .about-story__body {
     max-width: 62ch;
   }
 
-  .about-page .about-close__note {
+  .about-page .about-close__contact {
     padding-top: 1.25rem;
     padding-left: 0;
     border-top: 1px solid var(--line);
@@ -556,9 +721,16 @@
     gap: 0.55rem;
   }
 
-  .about-page .about-close__actions {
-    flex-direction: column;
-    align-items: flex-start;
+  .about-page .about-shift__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .about-page .about-shift__col + .about-shift__col {
+    padding-top: 1.15rem;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 }
 
@@ -596,7 +768,8 @@
   .about-page .about-button span,
   .about-page .about-link,
   .about-page .about-link span,
-  .about-page .about-close__email a {
+  .about-page .about-close__email a,
+  .about-page .about-close__links a {
     transition: none;
   }
 
