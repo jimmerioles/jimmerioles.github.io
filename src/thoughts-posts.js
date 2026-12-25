@@ -20,6 +20,25 @@ export const thoughtPosts = [
     "url": "/thoughts/ten-years-of-making-software-that-holds-up/"
   },
   {
+    "slug": "maximize-the-models-intelligence",
+    "type": "gist",
+    "title": "Maximize the model's intelligence",
+    "deck": "The model is already smarter than you and still growing at a rapid rate. The leverage is knowing how to maximize its intelligence.",
+    "thesis": "Consult instead of instruct, give the model the whole context, and automate the bottlenecks around verification and understanding.",
+    "publishedAt": "2026-12-24",
+    "readingTime": 1,
+    "topics": [
+      "Agentic Engineering",
+      "Context",
+      "Workflow"
+    ],
+    "project": null,
+    "cover": null,
+    "source": "https://x.com/jimmerioles/status/2136040947872063804",
+    "featured": false,
+    "url": "/thoughts/maximize-the-models-intelligence/"
+  },
+  {
     "slug": "themes-are-one-attribute",
     "type": "gist",
     "title": "Themes are one attribute",
