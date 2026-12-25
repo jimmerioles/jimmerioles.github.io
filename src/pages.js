@@ -344,6 +344,7 @@ function normalizeJournalEntries() {
       href: post.url,
       dateLabel: formatJournalDate(post.publishedAt),
       sortDate: post.publishedAt,
+      order: null,
       projectRecord: resolveJournalProject(post.project),
       topics: Array.isArray(post.topics) ? post.topics : [],
       originalIndex: -1,
@@ -362,6 +363,7 @@ function normalizeJournalEntries() {
       readingTime: item.readingTime || 0,
       dateLabel: year,
       sortDate: year ? `${year}-01-01` : '',
+      order: Number.isFinite(item.order) ? item.order : null,
       projectRecord,
       topics: item.topics || [item.category].filter(Boolean),
       originalIndex: index,
@@ -473,6 +475,16 @@ function renderThoughts() {
       if (byDate !== 0) return byDate;
       return (a.originalIndex ?? -1) - (b.originalIndex ?? -1);
     });
+
+  // Optional order pins an entry to an overall journal position, with the lead at 1.
+  for (const entry of rest
+    .filter((item) => Number.isFinite(item.order) && item.order > 1)
+    .sort((a, b) => a.order - b.order)) {
+    const current = rest.indexOf(entry);
+    if (current !== -1) rest.splice(current, 1);
+    const target = Math.max(0, Math.min(rest.length, entry.order - 2));
+    rest.splice(target, 0, entry);
+  }
 
   const counts = new Map();
   for (const entry of all) {

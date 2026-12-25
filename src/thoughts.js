@@ -6,6 +6,7 @@ export const thoughts = [
     project: 'Throughline',
     category: 'Design engineering',
     year: '2026',
+    order: 3,
     summary:
       'HTML-in-Canvas, ten live DOM cards, native controls, and a flat fallback for a spatial narrative board.',
     href: 'https://jimmerioles.github.io/throughline/#/case-study',
