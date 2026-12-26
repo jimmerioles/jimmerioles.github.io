@@ -9,6 +9,7 @@
     "dev": "vite --port 4322 --strictPort",
     "prebuild": "node scripts/build-thoughts.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/build-sitemap.mjs",
     "preview": "vite preview --port 4322 --strictPort"
   },
   "dependencies": {

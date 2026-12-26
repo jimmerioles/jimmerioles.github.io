@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { siteUrl } from '../src/site.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const postsDir = path.join(root, 'thoughts', 'posts');
@@ -17,6 +18,8 @@ const TYPE_LABELS = {
   'case-study': 'Case study',
 };
 const GENERATOR_MARK = '<meta name="generator" content="build-thoughts" />';
+const DEFAULT_SHARE_IMAGE_ALT =
+  'The Claw cover: Pick your next favorite, with a claw machine full of project prizes.';
 
 function escapeHtml(value) {
   return String(value)
@@ -258,6 +261,42 @@ function loadPosts() {
   return posts;
 }
 
+function renderThoughtMeta(post) {
+  const title = `${post.title} | Thoughts | Jim Merioles`;
+  const canonical = siteUrl(`/thoughts/${post.slug}/`);
+  const image = siteUrl(post.cover || '/og-image.jpg');
+  const imageAlt = post.cover ? post.title : DEFAULT_SHARE_IMAGE_ALT;
+  const lines = [
+    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    '<meta property="og:type" content="article" />',
+    '<meta property="og:site_name" content="Jim Merioles" />',
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(post.deck)}" />`,
+    `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
+    `<meta property="og:image" content="${escapeHtml(image)}" />`,
+    ...(post.cover
+      ? []
+      : [
+          '<meta property="og:image:type" content="image/jpeg" />',
+          '<meta property="og:image:width" content="1200" />',
+          '<meta property="og:image:height" content="630" />',
+        ]),
+    `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />`,
+    `<meta property="article:published_time" content="${escapeHtml(post.publishedAt)}" />`,
+    ...post.topics.map(
+      (topic) => `<meta property="article:tag" content="${escapeHtml(topic)}" />`,
+    ),
+    '<meta name="twitter:card" content="summary_large_image" />',
+    '<meta name="twitter:site" content="@jimmerioles" />',
+    '<meta name="twitter:creator" content="@jimmerioles" />',
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(post.deck)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />`,
+  ];
+  return lines.map((line) => `    ${line}`).join('\n');
+}
+
 function buildPage(post, source) {
   const headMatch = source.match(/<head>([\s\S]*?)<\/head>/);
   const headerMatch = source.match(/<header class="page-header">[\s\S]*?<\/header>/);
@@ -274,6 +313,14 @@ function buildPage(post, source) {
   head = head.replace(
     /<meta\s+name="description"[\s\S]*?\/>/,
     `<meta name="description" content="${escapeHtml(post.deck)}" />\n    ${GENERATOR_MARK}`,
+  );
+  const metaPattern = /[ \t]*<!-- thought-meta:start -->[\s\S]*?<!-- thought-meta:end -->/;
+  if (!metaPattern.test(head)) {
+    throw new Error('thoughts/index.html is missing the thought-meta block');
+  }
+  head = head.replace(
+    metaPattern,
+    `    <!-- thought-meta:start -->\n${renderThoughtMeta(post)}\n    <!-- thought-meta:end -->`,
   );
 
   const label = TYPE_LABELS[post.type];

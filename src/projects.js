@@ -1,3 +1,5 @@
+import { siteUrl } from './site.js';
+
 export const projects = [
   {
     id: 'throughline',
@@ -12,8 +14,8 @@ export const projects = [
     shape: 'cube',
     poster: '/media/projects/throughline-poster.webp',
     video: '/media/projects/throughline-explainer.mp4',
-    live: 'https://jimmerioles.github.io/throughline/',
-    caseStudy: 'https://jimmerioles.github.io/throughline/#/case-study',
+    live: siteUrl('/throughline/'),
+    caseStudy: siteUrl('/throughline/#/case-study'),
     repo: 'https://github.com/jimmerioles/throughline',
   },
   {
@@ -29,8 +31,8 @@ export const projects = [
     shape: 'octahedron',
     poster: '/media/projects/morph-poster.webp',
     video: '/media/projects/morph-explainer.mp4',
-    live: 'https://jimmerioles.github.io/morph/',
-    caseStudy: 'https://jimmerioles.github.io/morph/case-study/',
+    live: siteUrl('/morph/'),
+    caseStudy: siteUrl('/morph/case-study/'),
     repo: 'https://github.com/jimmerioles/morph',
   },
   {
@@ -46,8 +48,8 @@ export const projects = [
     shape: 'torus',
     poster: '/media/projects/cinnabar-gba-poster.webp',
     video: '/media/projects/cinnabar-gba-explainer.mp4',
-    live: 'https://jimmerioles.github.io/cinnabar-gba/',
-    caseStudy: 'https://jimmerioles.github.io/cinnabar-gba/case-study.html',
+    live: siteUrl('/cinnabar-gba/'),
+    caseStudy: siteUrl('/cinnabar-gba/case-study.html'),
     repo: 'https://github.com/jimmerioles/cinnabar-gba',
   },
   {
@@ -76,7 +78,7 @@ export const projects = [
     color: '#6cb9c8',
     shape: 'icosahedron',
     poster: '/media/projects/progressive-weather-app-poster.webp',
-    live: 'https://jimmerioles.github.io/progressive-weather-app/',
+    live: siteUrl('/progressive-weather-app/'),
     repo: 'https://github.com/jimmerioles/progressive-weather-app',
   },
   {
@@ -106,8 +108,8 @@ export const projects = [
     shape: 'box',
     poster: '/media/projects/run-poster.webp',
     video: '/media/projects/run-explainer.mp4',
-    live: 'https://jimmerioles.github.io/run/',
-    caseStudy: 'https://jimmerioles.github.io/run/case-study/',
+    live: siteUrl('/run/'),
+    caseStudy: siteUrl('/run/case-study/'),
     repo: 'https://github.com/jimmerioles/run',
   },
   {
@@ -122,7 +124,7 @@ export const projects = [
     color: '#2f4bd8',
     shape: 'cone',
     poster: '/media/projects/screen-print-poster.webp',
-    live: 'https://jimmerioles.github.io/screen-print/',
+    live: siteUrl('/screen-print/'),
     repo: 'https://github.com/jimmerioles/screen-print',
   },
   {
@@ -138,8 +140,8 @@ export const projects = [
     shape: 'dodecahedron',
     poster: '/media/projects/kaiju-pinball-poster.webp',
     video: '/media/projects/kaiju-pinball-explainer.mp4',
-    live: 'https://jimmerioles.github.io/kaiju-pinball/',
-    caseStudy: 'https://jimmerioles.github.io/kaiju-pinball/case-study.html',
+    live: siteUrl('/kaiju-pinball/'),
+    caseStudy: siteUrl('/kaiju-pinball/case-study.html'),
     repo: 'https://github.com/jimmerioles/kaiju-pinball',
   },
   {
@@ -155,8 +157,8 @@ export const projects = [
     shape: 'sphere',
     poster: '/media/projects/wave-poster.webp',
     video: '/media/projects/wave-explainer.mp4',
-    live: 'https://jimmerioles.github.io/wave/',
-    caseStudy: 'https://jimmerioles.github.io/wave/case-study.html',
+    live: siteUrl('/wave/'),
+    caseStudy: siteUrl('/wave/case-study.html'),
     repo: 'https://github.com/jimmerioles/wave',
   },
   {
@@ -172,8 +174,8 @@ export const projects = [
     shape: 'knot',
     poster: '/media/projects/papercoaster-poster.webp',
     video: '/media/projects/papercoaster-explainer.mp4',
-    live: 'https://jimmerioles.github.io/papercoaster/',
-    caseStudy: 'https://jimmerioles.github.io/papercoaster/#/case-study',
+    live: siteUrl('/papercoaster/'),
+    caseStudy: siteUrl('/papercoaster/#/case-study'),
     repo: 'https://github.com/jimmerioles/papercoaster',
   },
   {
@@ -189,8 +191,8 @@ export const projects = [
     shape: 'tetrahedron',
     poster: '/media/projects/capture-poster.webp',
     video: '/media/projects/capture-explainer.mp4',
-    live: 'https://jimmerioles.github.io/capture/',
-    caseStudy: 'https://jimmerioles.github.io/capture/case-study/',
+    live: siteUrl('/capture/'),
+    caseStudy: siteUrl('/capture/case-study/'),
     repo: 'https://github.com/jimmerioles/capture',
   },
   {
@@ -227,7 +229,7 @@ export const projects = [
     tags: ['Mini app', 'JavaScript', 'JSON:API', '2017'],
     color: '#c85a5a',
     poster: '/media/projects/random-stoic-quotes-poster.webp',
-    live: 'https://jimmerioles.github.io/random-stoic-quotes/',
+    live: siteUrl('/random-stoic-quotes/'),
     repo: 'https://github.com/jimmerioles/random-stoic-quotes',
   },
   {
@@ -240,7 +242,7 @@ export const projects = [
     tags: ['Tribute', 'HTML', 'CSS Grid', '2017'],
     color: '#9b7b4f',
     poster: '/media/projects/sergeant-stubby-poster.webp',
-    live: 'https://jimmerioles.github.io/sergeant-stubby/',
+    live: siteUrl('/sergeant-stubby/'),
     repo: 'https://github.com/jimmerioles/sergeant-stubby',
   },
   {
@@ -265,7 +267,7 @@ export const projects = [
     tags: ['Cover study', 'Three.js', 'WebGL2', '2026'],
     color: '#c9a86a',
     poster: '/media/projects/zoetrope-poster.webp',
-    live: 'https://jimmerioles.github.io/zoetrope/',
+    live: siteUrl('/zoetrope/'),
     repo: 'https://github.com/jimmerioles/zoetrope',
   },
   {
@@ -278,7 +280,7 @@ export const projects = [
     tags: ['Cover study', 'Three.js', 'Shaders', '2026'],
     color: '#d9a441',
     poster: '/media/projects/weather-dome-poster.webp',
-    live: 'https://jimmerioles.github.io/weather-dome/',
+    live: siteUrl('/weather-dome/'),
     repo: 'https://github.com/jimmerioles/weather-dome',
   },
   {
@@ -291,7 +293,7 @@ export const projects = [
     tags: ['Cover study', 'Three.js', 'Physics', '2026'],
     color: '#e15d43',
     poster: '/media/projects/pachinko-poster.webp',
-    live: 'https://jimmerioles.github.io/pachinko/',
+    live: siteUrl('/pachinko/'),
     repo: 'https://github.com/jimmerioles/pachinko',
   },
   {
@@ -304,7 +306,7 @@ export const projects = [
     tags: ['Cover study', 'Three.js', 'Shaders', '2026'],
     color: '#c4c0b8',
     poster: '/media/projects/camera-poster.webp',
-    live: 'https://jimmerioles.github.io/camera/',
+    live: siteUrl('/camera/'),
     repo: 'https://github.com/jimmerioles/camera',
   },
 ];

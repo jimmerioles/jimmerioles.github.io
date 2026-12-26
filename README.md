@@ -194,10 +194,24 @@ horizontal rules.
   dialog closes.
 - Theme choice persists in `localStorage`, defaults to System, and is applied
   before CSS paint to avoid a theme flash.
+- The canonical origin is `https://jimmerioles.com`, defined once in
+  `src/site.js`. Project links, case-study links, canonical tags, and social
+  metadata build from it.
+- Every entry page and generated thought page carries canonical, Open Graph,
+  and Twitter card metadata. The default 1200x630 share image is
+  `public/og-image.jpg`; the thought generator rewrites the metadata block per
+  post, including published time and topic tags.
+- `scripts/build-sitemap.mjs` runs as `postbuild` and writes `dist/sitemap.xml`
+  with the four static routes and every generated thought. `public/robots.txt`
+  points crawlers to it.
+- The site is published on GitHub Pages with the custom domain
+  `jimmerioles.com`, configured in repository settings rather than a `CNAME`
+  file because deployment uses a GitHub Actions workflow. The user-site custom
+  domain also serves the account's project sites at
+  `jimmerioles.com/<project>/`.
 
 ## What the next pass needs
 
-- A site-level Open Graph image and social card metadata.
 - Sound design, off by default: motor, cable, grip, chute thud, marquee hum.
 - A proper device tier: drop cube-probe reflections and shadow detail on low-end
   mobile, cap at 30fps, and swap to a still poster if WebGL is unavailable.
@@ -230,10 +244,14 @@ src/pages.js        interior page rendering for projects and thoughts
 src/about.js        about page entry: theme and live project count
 src/about.css       about page layout, masthead, metrics, how I work, responsive rules
 src/style.css       layout, type, dialog, interior pages, responsive rules
+src/site.js         canonical origin and absolute URL helper
 scripts/build-thoughts.mjs  Markdown parser and static thought page generator
+scripts/build-sitemap.mjs   post-build sitemap generator
 thoughts/posts/     Markdown source files for essays, notes, and gists
 thoughts/<slug>/    generated local thought pages
 src/stats.js        live frame, render, page, and device diagnostics
 src/theme.js        system, light, and dark theme switching and persistence
+public/og-image.jpg 1200x630 social share image
+public/robots.txt   crawler policy and sitemap pointer
 public/media/       project posters and compressed explainer videos
 ```
