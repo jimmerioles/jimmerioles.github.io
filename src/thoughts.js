@@ -11,7 +11,7 @@ export const thoughts = [
     order: 3,
     summary:
       'HTML-in-Canvas, ten live DOM cards, native controls, and a flat fallback for a spatial narrative board.',
-    href: siteUrl('/throughline/#/case-study'),
+    href: siteUrl('/throughline/case-study/'),
     linkLabel: 'Read case study',
   },
   {
@@ -71,7 +71,7 @@ export const thoughts = [
     year: '2026',
     summary:
       'Turning a drawn line into a drop, loop, or flat run through a procedural paper diorama and first-person ride.',
-    href: siteUrl('/papercoaster/#/case-study'),
+    href: siteUrl('/papercoaster/case-study/'),
     linkLabel: 'Read case study',
   },
   {

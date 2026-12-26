@@ -15,7 +15,7 @@ export const projects = [
     poster: '/media/projects/throughline-poster.webp',
     video: '/media/projects/throughline-explainer.mp4',
     live: siteUrl('/throughline/'),
-    caseStudy: siteUrl('/throughline/#/case-study'),
+    caseStudy: siteUrl('/throughline/case-study/'),
     repo: 'https://github.com/jimmerioles/throughline',
   },
   {
@@ -175,7 +175,7 @@ export const projects = [
     poster: '/media/projects/papercoaster-poster.webp',
     video: '/media/projects/papercoaster-explainer.mp4',
     live: siteUrl('/papercoaster/'),
-    caseStudy: siteUrl('/papercoaster/#/case-study'),
+    caseStudy: siteUrl('/papercoaster/case-study/'),
     repo: 'https://github.com/jimmerioles/papercoaster',
   },
   {
