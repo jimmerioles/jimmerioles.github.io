@@ -202,8 +202,22 @@ horizontal rules.
   `public/og-image.jpg`; the thought generator rewrites the metadata block per
   post, including published time and topic tags.
 - `scripts/build-sitemap.mjs` runs as `postbuild` and writes `dist/sitemap.xml`
-  with the four static routes and every generated thought. `public/robots.txt`
+  with the four static routes, every generated thought, and the indexable
+  project and case-study URLs under `jimmerioles.com`. `public/robots.txt`
   points crawlers to it.
+- `src/page-markup.js` owns the pure markup for the project and thought lists.
+  The Vite `seo-static-enhancements` plugin in `vite.config.js` prerenders both
+  lists into the exported HTML at build time, so crawlers and no-JS visitors
+  see every card, heading, and link. `src/pages.js` keeps the interactive
+  filtering, video reveal, and scroll-reveal bindings.
+- `src/site-schema.js` builds JSON-LD for the home page (`WebSite` and
+  `Person`), About (`ProfilePage`), Projects (`CollectionPage` and `ItemList`),
+  Thoughts (`Blog`), and each generated thought (`BlogPosting` and
+  `BreadcrumbList`). Thought pages also carry a visible byline to About and
+  two related-thought links for internal discovery.
+- The home page entrance animation keeps `.hero__copy` at full opacity so the
+  headline paints immediately for LCP; the hero copy moves only on the Y axis
+  while the chrome and controls use the full fade.
 - The site is published on GitHub Pages with the custom domain
   `jimmerioles.com`, configured in repository settings rather than a `CNAME`
   file because deployment uses a GitHub Actions workflow. The user-site custom
@@ -230,7 +244,7 @@ index.html          claw cover, page structure, copy, dialog
 projects/index.html combined work and lab project index
 thoughts/index.html thoughts journal index
 about/index.html    about page: hero, story, offers, metrics, how I work, contact
-vite.config.js      multi-page build entries
+vite.config.js      multi-page build entries, static list prerender, and JSON-LD injection
 src/main.js         renderer, scene, camera, input, sequence, UI wiring
 src/machine.js      the machine model and its moving parts
 src/prizes.js       the twelve prize objects
@@ -240,11 +254,13 @@ src/projects.js     all project data, cover flags, links, posters, and videos
 src/thoughts.js     case-study thought index data
 src/thoughts-posts.js generated metadata for local Markdown thoughts
 src/thought-detail.js entry script for generated thought pages
-src/pages.js        interior page rendering for projects and thoughts
+src/pages.js        interior page interactions: video reveal, scroll reveal, thought filters
+src/page-markup.js  pure project and thought markup shared by the build and browser
 src/about.js        about page entry: theme and live project count
 src/about.css       about page layout, masthead, metrics, how I work, responsive rules
 src/style.css       layout, type, dialog, interior pages, responsive rules
 src/site.js         canonical origin and absolute URL helper
+src/site-schema.js  JSON-LD builders for pages, projects, thoughts, and posts
 scripts/build-thoughts.mjs  Markdown parser and static thought page generator
 scripts/build-sitemap.mjs   post-build sitemap generator
 thoughts/posts/     Markdown source files for essays, notes, and gists

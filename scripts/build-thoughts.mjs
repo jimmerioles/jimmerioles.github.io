@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { siteUrl } from '../src/site.js';
+import { buildThoughtPostSchema, renderJsonLd } from '../src/site-schema.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const postsDir = path.join(root, 'thoughts', 'posts');
@@ -262,7 +263,7 @@ function loadPosts() {
 }
 
 function renderThoughtMeta(post) {
-  const title = `${post.title} | Thoughts | Jim Merioles`;
+  const title = `${post.title} | Jim Merioles`;
   const canonical = siteUrl(`/thoughts/${post.slug}/`);
   const image = siteUrl(post.cover || '/og-image.jpg');
   const imageAlt = post.cover ? post.title : DEFAULT_SHARE_IMAGE_ALT;
@@ -297,7 +298,30 @@ function renderThoughtMeta(post) {
   return lines.map((line) => `    ${line}`).join('\n');
 }
 
-function buildPage(post, source) {
+function findRelatedPosts(post, posts) {
+  const scored = posts
+    .filter((candidate) => candidate.slug !== post.slug)
+    .map((candidate) => {
+      const sharedTopics = candidate.topics.filter((topic) =>
+        post.topics.includes(topic),
+      ).length;
+      const sameType = candidate.type === post.type ? 1 : 0;
+      return { post: candidate, score: sharedTopics * 2 + sameType };
+    })
+    .sort(
+      (a, b) =>
+        b.score - a.score || b.post.publishedAt.localeCompare(a.post.publishedAt),
+    );
+
+  const related = scored.filter((item) => item.score > 0).slice(0, 2);
+  for (const item of scored) {
+    if (related.length >= 2) break;
+    if (!related.includes(item)) related.push(item);
+  }
+  return related.map((item) => item.post);
+}
+
+function buildPage(post, source, allPosts = []) {
   const headMatch = source.match(/<head>([\s\S]*?)<\/head>/);
   const headerMatch = source.match(/<header class="page-header">[\s\S]*?<\/header>/);
   const footerMatch = source.match(/<footer class="page-footer">[\s\S]*?<\/footer>/);
@@ -308,7 +332,7 @@ function buildPage(post, source) {
   let head = headMatch[1];
   head = head.replace(
     /<title>[\s\S]*?<\/title>/,
-    `<title>${escapeHtml(post.title)} | Thoughts | Jim Merioles</title>`,
+    `<title>${escapeHtml(post.title)} | Jim Merioles</title>`,
   );
   head = head.replace(
     /<meta\s+name="description"[\s\S]*?\/>/,
@@ -320,7 +344,7 @@ function buildPage(post, source) {
   }
   head = head.replace(
     metaPattern,
-    `    <!-- thought-meta:start -->\n${renderThoughtMeta(post)}\n    <!-- thought-meta:end -->`,
+    `    <!-- thought-meta:start -->\n${renderThoughtMeta(post)}\n${renderJsonLd(buildThoughtPostSchema(post), '    ')}\n    <!-- thought-meta:end -->`,
   );
 
   const label = TYPE_LABELS[post.type];
@@ -341,6 +365,20 @@ function buildPage(post, source) {
   const thesis = post.thesis
     ? `\n          <p class="thought-article__thesis">${renderInline(post.thesis)}</p>`
     : '';
+  const related = findRelatedPosts(post, allPosts);
+  const relatedLinks = related.length
+    ? `\n        <aside class="thought-related" aria-label="Related thoughts">
+          <p class="thought-related__label">Related thoughts</p>
+          <ul class="thought-related__list">
+            ${related
+              .map(
+                (item) =>
+                  `<li><a href="/thoughts/${escapeHtml(item.slug)}/">${escapeHtml(item.title)}</a></li>`,
+              )
+              .join('\n            ')}
+          </ul>
+        </aside>`
+    : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -355,6 +393,7 @@ function buildPage(post, source) {
         <header class="thought-article__head">
           <p class="thought-article__meta">
             <span class="j-type j-type--${escapeHtml(post.type)}">${escapeHtml(label)}</span>
+            <span>By <a href="/about/">Jim Merioles</a></span>
             <time datetime="${escapeHtml(post.publishedAt)}">${escapeHtml(dateLabel)}</time>
             <span>${post.readingTime} min read</span>
           </p>
@@ -363,7 +402,7 @@ function buildPage(post, source) {
         </header>${cover}
         <div class="thought-article__body">
 ${body}
-        </div>
+        </div>${relatedLinks}
         <footer class="thought-article__foot">
           <ul class="thought-topics" aria-label="Topics">${topics}</ul>
           <div class="thought-article__foot-links">${project}${sourceLink}
@@ -410,7 +449,7 @@ function writePages(posts, templateSource) {
   for (const post of posts) {
     const dir = path.join(thoughtsDir, post.slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), buildPage(post, templateSource));
+    fs.writeFileSync(path.join(dir, 'index.html'), buildPage(post, templateSource, posts));
   }
 
   for (const entry of fs.readdirSync(thoughtsDir, { withFileTypes: true })) {

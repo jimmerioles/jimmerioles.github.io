@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_ORIGIN, siteUrl } from '../src/site.js';
+import { projects } from '../src/projects.js';
 import { thoughtPosts } from '../src/thoughts-posts.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,13 +27,31 @@ const latestPostDate = thoughtPosts.reduce(
   '',
 );
 
-const entries = [
+const coreEntries = [
   { path: '/' },
   { path: '/about/' },
   { path: '/projects/' },
   { path: '/thoughts/', lastmod: latestPostDate },
   ...thoughtPosts.map((post) => ({ path: post.url, lastmod: post.publishedAt })),
 ];
+
+const projectPaths = new Set();
+for (const project of projects) {
+  for (const url of [project.live, project.caseStudy]) {
+    if (!url || url.includes('#')) continue;
+    const parsed = new URL(url);
+    if (parsed.origin !== SITE_ORIGIN || parsed.search) continue;
+    projectPaths.add(parsed.pathname);
+  }
+}
+
+const corePaths = new Set(coreEntries.map((entry) => entry.path));
+const projectEntries = [...projectPaths]
+  .filter((projectPath) => !corePaths.has(projectPath))
+  .sort()
+  .map((projectPath) => ({ path: projectPath }));
+
+const entries = [...coreEntries, ...projectEntries];
 
 const urls = entries
   .map((entry) => {

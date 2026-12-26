@@ -1138,9 +1138,16 @@ updateCounter();
 dropButton.disabled = true;
 
 if (!reducedMotion) {
-  gsap.from('.masthead, .hero__copy > *, .controls, .theme-toggle, .hero__foot', {
+  gsap.from('.masthead, .controls, .theme-toggle, .hero__foot', {
     y: 14,
     opacity: 0,
+    duration: 0.9,
+    stagger: 0.06,
+    ease: 'power3.out',
+    delay: 0.15,
+  });
+  gsap.from('.hero__copy > *', {
+    y: 14,
     duration: 0.9,
     stagger: 0.06,
     ease: 'power3.out',

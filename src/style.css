@@ -3118,6 +3118,18 @@
   text-transform: uppercase;
 }
 
+.thought-article__meta a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition: color 0.18s var(--ease-out);
+}
+
+.thought-article__meta a:hover {
+  color: var(--ink);
+}
+
 .thought-article__head h1 {
   max-width: 18ch;
   margin-top: 1rem;
@@ -3295,6 +3307,43 @@
   height: auto;
   margin: 1.5rem 0 0;
   border: 1px solid var(--line);
+}
+
+.thought-related {
+  max-width: 46rem;
+  margin-top: clamp(2.2rem, 4vw, 3rem);
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.thought-related__label {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.thought-related__list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thought-related__list a {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 0.18s var(--ease-out);
+}
+
+.thought-related__list a:hover {
+  color: var(--accent-on-light);
 }
 
 .thought-article__foot {
